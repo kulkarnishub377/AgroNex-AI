@@ -17,3 +17,6 @@ Thumbs.db
 
 # Staging
 _site/
+
+# Downloaded datasets / eval data
+backend/data/
