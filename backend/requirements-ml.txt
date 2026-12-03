@@ -1,0 +1,5 @@
+# Optional ML dependencies (the API runs with mock models if these are absent)
+-r requirements.txt
+transformers>=4.40
+huggingface_hub>=0.23
+safetensors>=0.4
