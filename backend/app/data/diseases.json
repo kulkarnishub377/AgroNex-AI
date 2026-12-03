@@ -1,0 +1,1435 @@
+{
+ "Tomato___Late_blight": {
+  "classLabel": "Tomato___Late_blight",
+  "cropKey": "tomato",
+  "diseaseKey": "late_blight",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Late blight",
+   "hi": "पछेती झुलसा",
+   "mr": "उशिरा येणारा करपा"
+  },
+  "symptoms": {
+   "en": "Large greasy dark-green to brown patches on leaves and stems, white mould underneath in humid weather, firm brown rot on fruit.",
+   "hi": "पत्तियों और तनों पर बड़े तैलीय गहरे हरे से भूरे धब्बे, नमी में नीचे सफेद फफूंद, फलों पर कठोर भूरा सड़न।",
+   "mr": "पाने व खोडावर मोठे तेलकट गडद हिरवे ते तपकिरी डाग, दमट हवामानात खाली पांढरी बुरशी, फळांवर कडक तपकिरी कूज."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Tomato___Early_blight": {
+  "classLabel": "Tomato___Early_blight",
+  "cropKey": "tomato",
+  "diseaseKey": "early_blight",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Early blight",
+   "hi": "अगेती झुलसा",
+   "mr": "लवकर येणारा करपा"
+  },
+  "symptoms": {
+   "en": "Brown spots with ring-like (target) patterns, first on older lower leaves, with yellowing around them.",
+   "hi": "पुरानी निचली पत्तियों पर पहले छल्लेदार भूरे धब्बे, चारों ओर पीलापन।",
+   "mr": "जुन्या खालच्या पानांवर आधी वलयाकार तपकिरी ठिपके, भोवती पिवळेपणा."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Tomato___Bacterial_spot": {
+  "classLabel": "Tomato___Bacterial_spot",
+  "cropKey": "tomato",
+  "diseaseKey": "bacterial_spot",
+  "isHealthy": false,
+  "group": "bacterial",
+  "name": {
+   "en": "Bacterial spot",
+   "hi": "जीवाणु धब्बा रोग",
+   "mr": "जिवाणूजन्य ठिपके"
+  },
+  "symptoms": {
+   "en": "Small dark, water-soaked, slightly raised spots on leaves and fruit.",
+   "hi": "पत्तियों और फलों पर छोटे गहरे, पानी भीगे, हल्के उभरे धब्बे।",
+   "mr": "पाने व फळांवर लहान गडद, पाणथळ, किंचित उंचवट्याचे ठिपके."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Look for small, dark, water-soaked spots on leaves (and fruit) that may have a yellow halo.",
+     "hi": "पत्तियों (और फलों) पर छोटे, गहरे, पानी भीगे धब्बे देखें जिनके चारों ओर पीला घेरा हो सकता है।",
+     "mr": "पानांवर (व फळांवर) लहान, गडद, पाणथळ ठिपके पाहा, ज्यांच्याभोवती पिवळी कडा असू शकते."
+    },
+    {
+     "en": "Spots often appear after rain or overhead watering; note recent weather.",
+     "hi": "धब्बे अक्सर बारिश या ऊपर से सिंचाई के बाद दिखते हैं; हाल का मौसम नोट करें।",
+     "mr": "ठिपके बहुधा पाऊस किंवा वरून पाणी दिल्यानंतर दिसतात; अलीकडील हवामान नोंदवा."
+    },
+    {
+     "en": "Confirm with your local agriculture office or KVK before treating.",
+     "hi": "उपचार से पहले स्थानीय कृषि कार्यालय/KVK से पुष्टि करें।",
+     "mr": "उपचारापूर्वी स्थानिक कृषी कार्यालय/KVK कडून खात्री करा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy infected leaves or plants; avoid working in the field when plants are wet.",
+     "hi": "संक्रमित पत्तियाँ या पौधे हटाकर नष्ट करें; पौधे गीले हों तब खेत में काम न करें।",
+     "mr": "बाधित पाने किंवा झाडे काढून नष्ट करा; झाडे ओली असताना शेतात काम करू नका."
+    },
+    {
+     "en": "Clean tools and hands between plants.",
+     "hi": "पौधों के बीच औज़ार और हाथ साफ़ करें।",
+     "mr": "झाडांमध्ये अवजारे व हात स्वच्छ करा."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use certified disease-free seed or seedlings.",
+     "hi": "प्रमाणित रोगमुक्त बीज या पौध उपयोग करें।",
+     "mr": "प्रमाणित रोगमुक्त बियाणे किंवा रोपे वापरा."
+    },
+    {
+     "en": "Prefer drip or base watering over sprinklers; rotate with non-host crops.",
+     "hi": "फव्वारे की बजाय ड्रिप या जड़ के पास सिंचाई करें; गैर-पोषी फसलों से चक्र अपनाएँ।",
+     "mr": "तुषार ऐवजी ठिबक किंवा बुंध्याजवळ पाणी द्या; अपोषक पिकांसह फेरपालट करा."
+    }
+   ]
+  }
+ },
+ "Tomato___Leaf_Mold": {
+  "classLabel": "Tomato___Leaf_Mold",
+  "cropKey": "tomato",
+  "diseaseKey": "leaf_mold",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Leaf mold",
+   "hi": "पत्ती फफूंद",
+   "mr": "पानावरील बुरशी (लीफ मोल्ड)"
+  },
+  "symptoms": {
+   "en": "Pale yellow patches on the upper leaf surface with olive-green velvety mould underneath.",
+   "hi": "पत्ती की ऊपरी सतह पर हल्के पीले धब्बे और नीचे जैतूनी हरी मखमली फफूंद।",
+   "mr": "पानाच्या वरच्या बाजूस फिकट पिवळे डाग व खाली जैतुनी हिरवी मखमली बुरशी."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Tomato___Septoria_leaf_spot": {
+  "classLabel": "Tomato___Septoria_leaf_spot",
+  "cropKey": "tomato",
+  "diseaseKey": "septoria_leaf_spot",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Septoria leaf spot",
+   "hi": "सेप्टोरिया पत्ती धब्बा",
+   "mr": "सेप्टोरिया पानांवरील ठिपके"
+  },
+  "symptoms": {
+   "en": "Many small round spots with grey centres and dark edges, mostly on lower leaves.",
+   "hi": "मुख्यतः निचली पत्तियों पर धूसर केंद्र और गहरे किनारे वाले कई छोटे गोल धब्बे।",
+   "mr": "प्रामुख्याने खालच्या पानांवर राखाडी मध्य व गडद कडा असलेले अनेक लहान गोल ठिपके."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Tomato___Spider_mites Two-spotted_spider_mite": {
+  "classLabel": "Tomato___Spider_mites Two-spotted_spider_mite",
+  "cropKey": "tomato",
+  "diseaseKey": "spider_mites",
+  "isHealthy": false,
+  "group": "mite",
+  "name": {
+   "en": "Spider mites",
+   "hi": "मकड़ी माइट",
+   "mr": "कोळी (माइट्स)"
+  },
+  "symptoms": {
+   "en": "Fine yellow speckling, webbing under leaves, leaves turning bronze and dry.",
+   "hi": "महीन पीले चकत्ते, पत्तियों के नीचे जाला, पत्तियाँ कांस्य रंग की होकर सूखती हैं।",
+   "mr": "बारीक पिवळे ठिपके, पानांखाली जाळे, पाने कांस्य रंगाची होऊन वाळतात."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Look under leaves for tiny moving dots and fine webbing; a hand lens helps.",
+     "hi": "पत्तियों के नीचे छोटे हिलते बिंदु और महीन जाला देखें; आवर्धक lens मदद करता है।",
+     "mr": "पानांच्या खाली लहान हलणारे ठिपके व बारीक जाळे पाहा; भिंग उपयुक्त ठरते."
+    },
+    {
+     "en": "Tap a leaf over white paper to see if tiny mites fall off.",
+     "hi": "सफेद कागज पर पत्ती थपथपाएँ और देखें कि छोटे माइट गिरते हैं या नहीं।",
+     "mr": "पांढऱ्या कागदावर पान झटका आणि लहान कोळी पडतात का ते पाहा."
+    },
+    {
+     "en": "Hot, dry, dusty conditions favour mites; note recent weather.",
+     "hi": "गर्म, सूखा और धूल भरा मौसम माइट के लिए अनुकूल है; हाल का मौसम नोट करें।",
+     "mr": "उष्ण, कोरडे व धुळीचे हवामान कोळीला अनुकूल असते; अलीकडील हवामान नोंदवा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Spray plants with a strong jet of water to knock mites off; repeat as needed.",
+     "hi": "तेज पानी की धार से माइट गिराएँ; आवश्यकतानुसार दोहराएँ।",
+     "mr": "जोरदार पाण्याच्या फवाऱ्याने कोळी पाडा; गरजेनुसार पुन्हा करा."
+    },
+    {
+     "en": "Conserve natural predators and consider locally advised neem-based options.",
+     "hi": "प्राकृतिक शत्रु कीटों को बचाएँ और स्थानीय सलाह अनुसार नीम आधारित विकल्प देखें।",
+     "mr": "नैसर्गिक शत्रू कीटक जपा आणि स्थानिक सल्ल्यानुसार निंबोळी आधारित पर्याय विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Avoid water stress and dust; scout weekly in hot dry spells.",
+     "hi": "पानी की कमी और धूल से बचें; गर्म सूखे दौर में साप्ताहिक निरीक्षण करें।",
+     "mr": "पाण्याचा ताण व धूळ टाळा; उष्ण कोरड्या काळात दर आठवड्याला पाहणी करा."
+    }
+   ]
+  }
+ },
+ "Tomato___Target_Spot": {
+  "classLabel": "Tomato___Target_Spot",
+  "cropKey": "tomato",
+  "diseaseKey": "target_spot",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Target spot",
+   "hi": "टारगेट स्पॉट",
+   "mr": "टार्गेट स्पॉट"
+  },
+  "symptoms": {
+   "en": "Brown spots with lighter centres and rings on leaves, sometimes on fruit.",
+   "hi": "पत्तियों (कभी-कभी फलों) पर हल्के केंद्र और छल्लों वाले भूरे धब्बे।",
+   "mr": "पानांवर (कधी फळांवर) फिकट मध्य व वलये असलेले तपकिरी ठिपके."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+  "classLabel": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "cropKey": "tomato",
+  "diseaseKey": "yellow_leaf_curl_virus",
+  "isHealthy": false,
+  "group": "viral",
+  "name": {
+   "en": "Yellow leaf curl virus",
+   "hi": "पीला पत्ती मोड़ विषाणु",
+   "mr": "पिवळा पानवळण विषाणू"
+  },
+  "symptoms": {
+   "en": "Upward curling and yellowing of leaf edges, stunted plants, few fruits; spread by whiteflies.",
+   "hi": "पत्तियों के किनारे ऊपर मुड़ना और पीले होना, बौने पौधे, कम फल; सफेद मक्खी से फैलता है।",
+   "mr": "पानांच्या कडा वर वळणे व पिवळ्या होणे, खुंटलेली झाडे, कमी फळे; पांढऱ्या माशीमुळे पसरतो."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Look for mottled light/dark green leaves, curling, yellowing or stunted growth, often on young leaves first.",
+     "hi": "हल्के/गहरे हरे चितकबरे पत्ते, मुड़ना, पीलापन या बौनापन देखें, अक्सर नई पत्तियों पर पहले।",
+     "mr": "फिकट/गडद हिरवी ठिपकेदार पाने, वळणे, पिवळेपणा किंवा खुंटलेली वाढ पाहा, बहुधा आधी कोवळ्या पानांवर."
+    },
+    {
+     "en": "Check the underside of leaves for tiny whiteflies or aphids that can spread the virus.",
+     "hi": "पत्तियों के नीचे छोटी सफेद मक्खी या माहू देखें जो विषाणु फैला सकते हैं।",
+     "mr": "विषाणू पसरवणाऱ्या लहान पांढरी माशी किंवा मावा यांसाठी पानांच्या खालची बाजू तपासा."
+    },
+    {
+     "en": "Viral symptoms can look like nutrient problems; confirm with a local expert.",
+     "hi": "विषाणु के लक्षण पोषक तत्वों की कमी जैसे लग सकते हैं; स्थानीय विशेषज्ञ से पुष्टि करें।",
+     "mr": "विषाणूची लक्षणे अन्नद्रव्य कमतरतेसारखी दिसू शकतात; स्थानिक तज्ज्ञाकडून खात्री करा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy infected plants early; there is no cure once a plant is infected.",
+     "hi": "संक्रमित पौधे जल्दी हटाकर नष्ट करें; संक्रमण के बाद इलाज संभव नहीं है।",
+     "mr": "बाधित झाडे लवकर काढून नष्ट करा; एकदा लागण झाल्यावर इलाज नाही."
+    },
+    {
+     "en": "Reduce insect vectors: yellow sticky traps, weed control and locally advised neem-based options.",
+     "hi": "वाहक कीट कम करें: पीले चिपचिपे जाल, खरपतवार नियंत्रण और स्थानीय सलाह अनुसार नीम आधारित विकल्प।",
+     "mr": "वाहक कीड कमी करा: पिवळे चिकट सापळे, तण नियंत्रण आणि स्थानिक सल्ल्यानुसार निंबोळी आधारित पर्याय."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use virus-free seedlings and tolerant varieties; protect nurseries with fine nets.",
+     "hi": "विषाणु-मुक्त पौध और सहनशील किस्में लें; नर्सरी को महीन जाली से ढकें।",
+     "mr": "विषाणूमुक्त रोपे व सहनशील वाण वापरा; रोपवाटिका बारीक जाळीने झाका."
+    },
+    {
+     "en": "Wash hands and tools after handling plants, and control weeds around the field.",
+     "hi": "पौधों को छूने के बाद हाथ और औज़ार धोएँ, और खेत के आसपास खरपतवार नियंत्रित करें।",
+     "mr": "झाडे हाताळल्यानंतर हात व अवजारे धुवा आणि शेताभोवती तण नियंत्रित करा."
+    }
+   ]
+  }
+ },
+ "Tomato___Tomato_mosaic_virus": {
+  "classLabel": "Tomato___Tomato_mosaic_virus",
+  "cropKey": "tomato",
+  "diseaseKey": "mosaic_virus",
+  "isHealthy": false,
+  "group": "viral",
+  "name": {
+   "en": "Mosaic virus",
+   "hi": "मोज़ेक विषाणु",
+   "mr": "मोझॅक विषाणू"
+  },
+  "symptoms": {
+   "en": "Light and dark green mottling, distorted narrow leaves, reduced growth.",
+   "hi": "हल्के-गहरे हरे चितकबरे निशान, विकृत संकरी पत्तियाँ, कम बढ़वार।",
+   "mr": "फिकट-गडद हिरवे ठिपके, विकृत अरुंद पाने, कमी वाढ."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Look for mottled light/dark green leaves, curling, yellowing or stunted growth, often on young leaves first.",
+     "hi": "हल्के/गहरे हरे चितकबरे पत्ते, मुड़ना, पीलापन या बौनापन देखें, अक्सर नई पत्तियों पर पहले।",
+     "mr": "फिकट/गडद हिरवी ठिपकेदार पाने, वळणे, पिवळेपणा किंवा खुंटलेली वाढ पाहा, बहुधा आधी कोवळ्या पानांवर."
+    },
+    {
+     "en": "Check the underside of leaves for tiny whiteflies or aphids that can spread the virus.",
+     "hi": "पत्तियों के नीचे छोटी सफेद मक्खी या माहू देखें जो विषाणु फैला सकते हैं।",
+     "mr": "विषाणू पसरवणाऱ्या लहान पांढरी माशी किंवा मावा यांसाठी पानांच्या खालची बाजू तपासा."
+    },
+    {
+     "en": "Viral symptoms can look like nutrient problems; confirm with a local expert.",
+     "hi": "विषाणु के लक्षण पोषक तत्वों की कमी जैसे लग सकते हैं; स्थानीय विशेषज्ञ से पुष्टि करें।",
+     "mr": "विषाणूची लक्षणे अन्नद्रव्य कमतरतेसारखी दिसू शकतात; स्थानिक तज्ज्ञाकडून खात्री करा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy infected plants early; there is no cure once a plant is infected.",
+     "hi": "संक्रमित पौधे जल्दी हटाकर नष्ट करें; संक्रमण के बाद इलाज संभव नहीं है।",
+     "mr": "बाधित झाडे लवकर काढून नष्ट करा; एकदा लागण झाल्यावर इलाज नाही."
+    },
+    {
+     "en": "Reduce insect vectors: yellow sticky traps, weed control and locally advised neem-based options.",
+     "hi": "वाहक कीट कम करें: पीले चिपचिपे जाल, खरपतवार नियंत्रण और स्थानीय सलाह अनुसार नीम आधारित विकल्प।",
+     "mr": "वाहक कीड कमी करा: पिवळे चिकट सापळे, तण नियंत्रण आणि स्थानिक सल्ल्यानुसार निंबोळी आधारित पर्याय."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use virus-free seedlings and tolerant varieties; protect nurseries with fine nets.",
+     "hi": "विषाणु-मुक्त पौध और सहनशील किस्में लें; नर्सरी को महीन जाली से ढकें।",
+     "mr": "विषाणूमुक्त रोपे व सहनशील वाण वापरा; रोपवाटिका बारीक जाळीने झाका."
+    },
+    {
+     "en": "Wash hands and tools after handling plants, and control weeds around the field.",
+     "hi": "पौधों को छूने के बाद हाथ और औज़ार धोएँ, और खेत के आसपास खरपतवार नियंत्रित करें।",
+     "mr": "झाडे हाताळल्यानंतर हात व अवजारे धुवा आणि शेताभोवती तण नियंत्रित करा."
+    }
+   ]
+  }
+ },
+ "Tomato___healthy": {
+  "classLabel": "Tomato___healthy",
+  "cropKey": "tomato",
+  "diseaseKey": "healthy",
+  "isHealthy": true,
+  "group": "healthy",
+  "name": {
+   "en": "Healthy",
+   "hi": "स्वस्थ",
+   "mr": "निरोगी"
+  },
+  "symptoms": {
+   "en": "Leaves look evenly green with no spots, lesions or mould.",
+   "hi": "पत्तियाँ समान हरी हैं, कोई धब्बा, घाव या फफूंद नहीं।",
+   "mr": "पाने एकसारखी हिरवी, कोणतेही ठिपके, जखमा किंवा बुरशी नाही."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check more leaves from different plants; one photo may not show everything.",
+     "hi": "अलग-अलग पौधों की और पत्तियाँ जाँचें; एक फोटो में सब कुछ नहीं दिखता।",
+     "mr": "वेगवेगळ्या झाडांची आणखी पाने तपासा; एका फोटोत सर्व दिसत नाही."
+    }
+   ],
+   "organic": [
+    {
+     "en": "No treatment suggested; keep up regular scouting.",
+     "hi": "किसी उपचार की आवश्यकता नहीं दिखती; नियमित निरीक्षण जारी रखें।",
+     "mr": "उपचाराची गरज दिसत नाही; नियमित पाहणी सुरू ठेवा."
+    }
+   ],
+   "chemical": [],
+   "prevention": [
+    {
+     "en": "Maintain balanced nutrition, good drainage and field hygiene.",
+     "hi": "संतुलित पोषण, अच्छा जल निकास और खेत की स्वच्छता बनाए रखें।",
+     "mr": "संतुलित अन्नद्रव्ये, चांगला निचरा व शेताची स्वच्छता ठेवा."
+    }
+   ]
+  }
+ },
+ "Potato___Early_blight": {
+  "classLabel": "Potato___Early_blight",
+  "cropKey": "potato",
+  "diseaseKey": "early_blight",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Early blight",
+   "hi": "अगेती झुलसा",
+   "mr": "लवकर येणारा करपा"
+  },
+  "symptoms": {
+   "en": "Dark brown spots with concentric rings on older leaves, leaves yellow and dry.",
+   "hi": "पुरानी पत्तियों पर संकेंद्री छल्लों वाले गहरे भूरे धब्बे, पत्तियाँ पीली होकर सूखती हैं।",
+   "mr": "जुन्या पानांवर वलयांसह गडद तपकिरी ठिपके, पाने पिवळी होऊन वाळतात."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Potato___Late_blight": {
+  "classLabel": "Potato___Late_blight",
+  "cropKey": "potato",
+  "diseaseKey": "late_blight",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Late blight",
+   "hi": "पछेती झुलसा",
+   "mr": "उशिरा येणारा करपा"
+  },
+  "symptoms": {
+   "en": "Water-soaked dark patches that spread fast in cool wet weather, white mould underneath, tubers may rot.",
+   "hi": "ठंडे गीले मौसम में तेजी से फैलने वाले पानी भीगे गहरे धब्बे, नीचे सफेद फफूंद, कंद सड़ सकते हैं।",
+   "mr": "थंड ओल्या हवामानात वेगाने पसरणारे पाणथळ गडद डाग, खाली पांढरी बुरशी, कंद कुजू शकतात."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Potato___healthy": {
+  "classLabel": "Potato___healthy",
+  "cropKey": "potato",
+  "diseaseKey": "healthy",
+  "isHealthy": true,
+  "group": "healthy",
+  "name": {
+   "en": "Healthy",
+   "hi": "स्वस्थ",
+   "mr": "निरोगी"
+  },
+  "symptoms": {
+   "en": "Leaves look evenly green with no spots or lesions.",
+   "hi": "पत्तियाँ समान हरी हैं, कोई धब्बा या घाव नहीं।",
+   "mr": "पाने एकसारखी हिरवी, ठिपके किंवा जखमा नाहीत."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check more leaves from different plants; one photo may not show everything.",
+     "hi": "अलग-अलग पौधों की और पत्तियाँ जाँचें; एक फोटो में सब कुछ नहीं दिखता।",
+     "mr": "वेगवेगळ्या झाडांची आणखी पाने तपासा; एका फोटोत सर्व दिसत नाही."
+    }
+   ],
+   "organic": [
+    {
+     "en": "No treatment suggested; keep up regular scouting.",
+     "hi": "किसी उपचार की आवश्यकता नहीं दिखती; नियमित निरीक्षण जारी रखें।",
+     "mr": "उपचाराची गरज दिसत नाही; नियमित पाहणी सुरू ठेवा."
+    }
+   ],
+   "chemical": [],
+   "prevention": [
+    {
+     "en": "Maintain balanced nutrition, good drainage and field hygiene.",
+     "hi": "संतुलित पोषण, अच्छा जल निकास और खेत की स्वच्छता बनाए रखें।",
+     "mr": "संतुलित अन्नद्रव्ये, चांगला निचरा व शेताची स्वच्छता ठेवा."
+    }
+   ]
+  }
+ },
+ "Corn_(maize)___Common_rust_": {
+  "classLabel": "Corn_(maize)___Common_rust_",
+  "cropKey": "maize",
+  "diseaseKey": "common_rust",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Common rust",
+   "hi": "सामान्य रतुआ",
+   "mr": "तांबेरा"
+  },
+  "symptoms": {
+   "en": "Small reddish-brown raised pustules scattered on both leaf surfaces.",
+   "hi": "दोनों सतहों पर बिखरे छोटे लाल-भूरे उभरे दाने।",
+   "mr": "पानांच्या दोन्ही बाजूंवर विखुरलेले लहान तांबूस-तपकिरी उंचवटे."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Corn_(maize)___Northern_Leaf_Blight": {
+  "classLabel": "Corn_(maize)___Northern_Leaf_Blight",
+  "cropKey": "maize",
+  "diseaseKey": "northern_leaf_blight",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Northern leaf blight",
+   "hi": "उत्तरी पत्ती झुलसा",
+   "mr": "उत्तरेकडील पान करपा"
+  },
+  "symptoms": {
+   "en": "Long cigar-shaped grey-green to tan lesions on leaves.",
+   "hi": "पत्तियों पर लंबे सिगार जैसे धूसर-हरे से भूरे घाव।",
+   "mr": "पानांवर लांब सिगारच्या आकाराचे राखाडी-हिरवे ते तपकिरी चट्टे."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+  "classLabel": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+  "cropKey": "maize",
+  "diseaseKey": "gray_leaf_spot",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Gray leaf spot",
+   "hi": "धूसर पत्ती धब्बा",
+   "mr": "राखाडी पान ठिपके"
+  },
+  "symptoms": {
+   "en": "Narrow rectangular tan-grey lesions running between leaf veins.",
+   "hi": "शिराओं के बीच संकरे आयताकार भूरे-धूसर घाव।",
+   "mr": "शिरांमध्ये अरुंद आयताकृती तपकिरी-राखाडी चट्टे."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Corn_(maize)___healthy": {
+  "classLabel": "Corn_(maize)___healthy",
+  "cropKey": "maize",
+  "diseaseKey": "healthy",
+  "isHealthy": true,
+  "group": "healthy",
+  "name": {
+   "en": "Healthy",
+   "hi": "स्वस्थ",
+   "mr": "निरोगी"
+  },
+  "symptoms": {
+   "en": "Leaves look evenly green with no lesions or pustules.",
+   "hi": "पत्तियाँ समान हरी हैं, कोई घाव या दाने नहीं।",
+   "mr": "पाने एकसारखी हिरवी, चट्टे किंवा उंचवटे नाहीत."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check more leaves from different plants; one photo may not show everything.",
+     "hi": "अलग-अलग पौधों की और पत्तियाँ जाँचें; एक फोटो में सब कुछ नहीं दिखता।",
+     "mr": "वेगवेगळ्या झाडांची आणखी पाने तपासा; एका फोटोत सर्व दिसत नाही."
+    }
+   ],
+   "organic": [
+    {
+     "en": "No treatment suggested; keep up regular scouting.",
+     "hi": "किसी उपचार की आवश्यकता नहीं दिखती; नियमित निरीक्षण जारी रखें।",
+     "mr": "उपचाराची गरज दिसत नाही; नियमित पाहणी सुरू ठेवा."
+    }
+   ],
+   "chemical": [],
+   "prevention": [
+    {
+     "en": "Maintain balanced nutrition, good drainage and field hygiene.",
+     "hi": "संतुलित पोषण, अच्छा जल निकास और खेत की स्वच्छता बनाए रखें।",
+     "mr": "संतुलित अन्नद्रव्ये, चांगला निचरा व शेताची स्वच्छता ठेवा."
+    }
+   ]
+  }
+ },
+ "Apple___Apple_scab": {
+  "classLabel": "Apple___Apple_scab",
+  "cropKey": "apple",
+  "diseaseKey": "apple_scab",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Apple scab",
+   "hi": "सेब का स्कैब",
+   "mr": "सफरचंद खपली रोग"
+  },
+  "symptoms": {
+   "en": "Olive-green to dark scabby spots on leaves and fruit, leaves may curl and drop.",
+   "hi": "पत्तियों और फलों पर जैतूनी हरे से गहरे खुरदरे धब्बे, पत्तियाँ मुड़कर गिर सकती हैं।",
+   "mr": "पाने व फळांवर जैतुनी हिरवे ते गडद खरबरीत ठिपके, पाने वळून गळू शकतात."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Apple___healthy": {
+  "classLabel": "Apple___healthy",
+  "cropKey": "apple",
+  "diseaseKey": "healthy",
+  "isHealthy": true,
+  "group": "healthy",
+  "name": {
+   "en": "Healthy",
+   "hi": "स्वस्थ",
+   "mr": "निरोगी"
+  },
+  "symptoms": {
+   "en": "Leaves look evenly green with no scabs or spots.",
+   "hi": "पत्तियाँ समान हरी हैं, कोई स्कैब या धब्बा नहीं।",
+   "mr": "पाने एकसारखी हिरवी, खपल्या किंवा ठिपके नाहीत."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check more leaves from different plants; one photo may not show everything.",
+     "hi": "अलग-अलग पौधों की और पत्तियाँ जाँचें; एक फोटो में सब कुछ नहीं दिखता।",
+     "mr": "वेगवेगळ्या झाडांची आणखी पाने तपासा; एका फोटोत सर्व दिसत नाही."
+    }
+   ],
+   "organic": [
+    {
+     "en": "No treatment suggested; keep up regular scouting.",
+     "hi": "किसी उपचार की आवश्यकता नहीं दिखती; नियमित निरीक्षण जारी रखें।",
+     "mr": "उपचाराची गरज दिसत नाही; नियमित पाहणी सुरू ठेवा."
+    }
+   ],
+   "chemical": [],
+   "prevention": [
+    {
+     "en": "Maintain balanced nutrition, good drainage and field hygiene.",
+     "hi": "संतुलित पोषण, अच्छा जल निकास और खेत की स्वच्छता बनाए रखें।",
+     "mr": "संतुलित अन्नद्रव्ये, चांगला निचरा व शेताची स्वच्छता ठेवा."
+    }
+   ]
+  }
+ },
+ "Grape___Black_rot": {
+  "classLabel": "Grape___Black_rot",
+  "cropKey": "grapes",
+  "diseaseKey": "black_rot",
+  "isHealthy": false,
+  "group": "fungal",
+  "name": {
+   "en": "Black rot",
+   "hi": "ब्लैक रॉट",
+   "mr": "काळी कूज"
+  },
+  "symptoms": {
+   "en": "Brown leaf spots with dark borders, and berries that shrivel into hard black mummies.",
+   "hi": "गहरे किनारे वाले भूरे पत्ती धब्बे, और अंगूर सिकुड़कर कठोर काले हो जाते हैं।",
+   "mr": "गडद कडा असलेले तपकिरी पानांवरील ठिपके, आणि द्राक्षे आकसून कडक काळी होतात."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check both sides of several leaves and note whether spots have rings, fuzzy growth or yellow halos.",
+     "hi": "कई पत्तियों के दोनों ओर देखें कि धब्बों में छल्ले, रोएँदार फफूंद या पीला घेरा है या नहीं।",
+     "mr": "अनेक पानांच्या दोन्ही बाजू तपासा आणि ठिपक्यांभोवती वलये, बुरशीची लव किंवा पिवळी कडा आहे का ते पाहा."
+    },
+    {
+     "en": "Compare with a trusted photo guide, or show the plant to your local agriculture office or KVK before acting.",
+     "hi": "कार्रवाई से पहले किसी भरोसेमंद फोटो गाइड से मिलान करें, या पौधा स्थानीय कृषि कार्यालय/KVK को दिखाएँ।",
+     "mr": "कृती करण्यापूर्वी विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा किंवा रोप स्थानिक कृषी कार्यालय/KVK ला दाखवा."
+    },
+    {
+     "en": "Look at nearby plants to see how widely it has spread.",
+     "hi": "आसपास के पौधों को देखें कि यह कितना फैला है।",
+     "mr": "जवळची झाडे पाहून तो किती पसरला आहे ते तपासा."
+    }
+   ],
+   "organic": [
+    {
+     "en": "Remove and destroy badly affected leaves; do not put them in compost.",
+     "hi": "ज्यादा प्रभावित पत्तियाँ तोड़कर नष्ट करें; खाद के गड्ढे में न डालें।",
+     "mr": "जास्त बाधित पाने काढून नष्ट करा; कंपोस्टमध्ये टाकू नका."
+    },
+    {
+     "en": "Improve air flow by proper spacing and pruning; water at the base in the morning, not on the leaves.",
+     "hi": "उचित दूरी और छँटाई से हवा का प्रवाह बढ़ाएँ; पानी सुबह जड़ के पास दें, पत्तियों पर नहीं।",
+     "mr": "योग्य अंतर व छाटणी करून हवा खेळती ठेवा; पाणी सकाळी बुंध्याजवळ द्या, पानांवर नको."
+    },
+    {
+     "en": "Consider locally recommended bio-control options (for example Trichoderma-based products) after checking with local guidance.",
+     "hi": "स्थानीय सलाह लेकर जैविक नियंत्रण विकल्पों (जैसे ट्राइकोडर्मा आधारित) पर विचार करें।",
+     "mr": "स्थानिक सल्ला घेऊन जैविक नियंत्रणाचे पर्याय (उदा. ट्रायकोडर्मा आधारित) विचारात घ्या."
+    }
+   ],
+   "chemical": [
+    {
+     "en": "If the problem is confirmed and spreading, consult your local agriculture officer or Krishi Vigyan Kendra (KVK) for approved products and safe use. No product names or dosages are given here.",
+     "hi": "यदि समस्या पुष्टि हो और फैल रही हो, तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए अपने स्थानीय कृषि अधिकारी या कृषि विज्ञान केंद्र (KVK) से सलाह लें। यहाँ कोई उत्पाद नाम या मात्रा नहीं दी गई है।",
+     "mr": "समस्येची खात्री झाल्यास व ती पसरत असल्यास, मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा कृषी विज्ञान केंद्राचा (KVK) सल्ला घ्या. येथे उत्पादनांची नावे किंवा मात्रा दिलेली नाही."
+    }
+   ],
+   "prevention": [
+    {
+     "en": "Use healthy seed or seedlings and resistant varieties where available.",
+     "hi": "स्वस्थ बीज/पौध और उपलब्ध होने पर प्रतिरोधी किस्में उपयोग करें।",
+     "mr": "निरोगी बियाणे/रोपे व उपलब्ध असल्यास प्रतिकारक्षम वाण वापरा."
+    },
+    {
+     "en": "Rotate crops and avoid watering late in the day.",
+     "hi": "फसल चक्र अपनाएँ और दिन में देर से सिंचाई न करें।",
+     "mr": "पीक फेरपालट करा आणि दिवसाच्या उशिरा पाणी देणे टाळा."
+    },
+    {
+     "en": "Keep the field free of crop residue and weeds.",
+     "hi": "खेत को फसल अवशेष और खरपतवार से मुक्त रखें।",
+     "mr": "शेत पीक अवशेष व तणमुक्त ठेवा."
+    }
+   ]
+  }
+ },
+ "Grape___healthy": {
+  "classLabel": "Grape___healthy",
+  "cropKey": "grapes",
+  "diseaseKey": "healthy",
+  "isHealthy": true,
+  "group": "healthy",
+  "name": {
+   "en": "Healthy",
+   "hi": "स्वस्थ",
+   "mr": "निरोगी"
+  },
+  "symptoms": {
+   "en": "Leaves and berries look normal with no spots or rot.",
+   "hi": "पत्तियाँ और अंगूर सामान्य हैं, कोई धब्बा या सड़न नहीं।",
+   "mr": "पाने व द्राक्षे सामान्य, ठिपके किंवा कूज नाही."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check more leaves from different plants; one photo may not show everything.",
+     "hi": "अलग-अलग पौधों की और पत्तियाँ जाँचें; एक फोटो में सब कुछ नहीं दिखता।",
+     "mr": "वेगवेगळ्या झाडांची आणखी पाने तपासा; एका फोटोत सर्व दिसत नाही."
+    }
+   ],
+   "organic": [
+    {
+     "en": "No treatment suggested; keep up regular scouting.",
+     "hi": "किसी उपचार की आवश्यकता नहीं दिखती; नियमित निरीक्षण जारी रखें।",
+     "mr": "उपचाराची गरज दिसत नाही; नियमित पाहणी सुरू ठेवा."
+    }
+   ],
+   "chemical": [],
+   "prevention": [
+    {
+     "en": "Maintain balanced nutrition, good drainage and field hygiene.",
+     "hi": "संतुलित पोषण, अच्छा जल निकास और खेत की स्वच्छता बनाए रखें।",
+     "mr": "संतुलित अन्नद्रव्ये, चांगला निचरा व शेताची स्वच्छता ठेवा."
+    }
+   ]
+  }
+ },
+ "Soybean___healthy": {
+  "classLabel": "Soybean___healthy",
+  "cropKey": "soybean",
+  "diseaseKey": "healthy",
+  "isHealthy": true,
+  "group": "healthy",
+  "name": {
+   "en": "Healthy",
+   "hi": "स्वस्थ",
+   "mr": "निरोगी"
+  },
+  "symptoms": {
+   "en": "Leaves look evenly green with no spots or lesions.",
+   "hi": "पत्तियाँ समान हरी हैं, कोई धब्बा या घाव नहीं।",
+   "mr": "पाने एकसारखी हिरवी, ठिपके किंवा जखमा नाहीत."
+  },
+  "advice": {
+   "confirmSteps": [
+    {
+     "en": "Check more leaves from different plants; one photo may not show everything.",
+     "hi": "अलग-अलग पौधों की और पत्तियाँ जाँचें; एक फोटो में सब कुछ नहीं दिखता।",
+     "mr": "वेगवेगळ्या झाडांची आणखी पाने तपासा; एका फोटोत सर्व दिसत नाही."
+    }
+   ],
+   "organic": [
+    {
+     "en": "No treatment suggested; keep up regular scouting.",
+     "hi": "किसी उपचार की आवश्यकता नहीं दिखती; नियमित निरीक्षण जारी रखें।",
+     "mr": "उपचाराची गरज दिसत नाही; नियमित पाहणी सुरू ठेवा."
+    }
+   ],
+   "chemical": [],
+   "prevention": [
+    {
+     "en": "Maintain balanced nutrition, good drainage and field hygiene.",
+     "hi": "संतुलित पोषण, अच्छा जल निकास और खेत की स्वच्छता बनाए रखें।",
+     "mr": "संतुलित अन्नद्रव्ये, चांगला निचरा व शेताची स्वच्छता ठेवा."
+    }
+   ]
+  }
+ }
+}
