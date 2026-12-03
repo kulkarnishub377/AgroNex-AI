@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AgroNex decision engine tests</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; background: #022c22; color: #ecfdf5; margin: 2rem; }
+    h1 { font-size: 1.3rem; }
+    .pass { color: #34d399; } .fail { color: #f87171; font-weight: 600; }
+    li { margin: .15rem 0; }
+    #summary { margin: 1rem 0; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>AgroNex AI - decision engine tests</h1>
+  <div id="summary">Running...</div>
+  <ul id="results"></ul>
+
+  <script>window.AgroNex = window.AgroNex || {};</script>
+  <script src="../js/data/soils.js"></script>
+  <script src="../js/data/crops-catalog.js"></script>
+  <script src="../js/data/diseases.js"></script>
+  <script src="../js/engine/irrigation.js"></script>
+  <script src="../js/engine/calendar.js"></script>
+  <script src="../js/engine/decision.js"></script>
+
+  <!-- This block is also executed under node (extracted by id) by the scratchpad runner. -->
+  <script id="tests">
+  (function () {
+    var G = (typeof window !== 'undefined') ? window : globalThis;
+    var A = G.AgroNex, D = A.engine.decision;
+    var results = [];
+    function test(name, fn) {
+      try { fn(); results.push({ name: name, ok: true }); }
+      catch (e) { results.push({ name: name, ok: false, msg: e && e.message ? e.message : String(e) }); }
+    }
+    function assert(c, m) { if (!c) throw new Error(m || 'assertion failed'); }
+    function eq(a, b, m) { if (a !== b) throw new Error((m || 'expected equal') + ': got ' + a + ', expected ' + b); }
+    function near(a, b, tol, m) { if (Math.abs(a - b) > tol) throw new Error((m || 'expected near') + ': got ' + a + ', expected ' + b); }
+    function rec(rep, ruleId) { return rep.recommendations.filter(function (r) { return r.ruleId === ruleId; })[0]; }
+
+    var TODAY = '2026-06-10';
+    function day(i) { return new Date(Date.UTC(2026, 5, 10 + i)).toISOString().slice(0, 10); }
+    function weather(source, rain) {
+      rain = rain || [];
+      return {
+        location: { lat: 20, lon: 73 }, source: source, fetchedAt: '2026-06-10T06:00:00Z',
+        current: { temp: 30, humidity: 60, windKmh: 8, code: 1, isDay: true },
+        daily: [0, 1, 2, 3, 4, 5, 6].map(function (i) {
+          var r = rain[i] || [0, 0];
+          return { date: day(i), tmax: 32, tmin: 21, rainMm: r[0], rainProbPct: r[1], et0Mm: 5, windMaxKmh: 9, code: 1 };
+        })
+      };
+    }
+    function irrigationResult(o) {
+      return {
+        today: { date: TODAY, stage: 'mid', kc: 1.1, etoMmDay: 5, etcMmDay: 5.5, depletionMm: o.dep, tawMm: 60, rawMm: o.raw,
+          decision: o.decision, depthMm: o.dep, litres: Math.round(o.dep * 4046.86), nextCheckDate: day(1), reasons: [] },
+        strategies: [], comparison: {}, assumptions: [], missingInputs: [], weatherSource: o.src || 'remote'
+      };
+    }
+    var farm = { id: 'f1', name: 'Test farm', soilType: 'loam', areaAcres: 1 };
+    var planting = { id: 'p1', farmId: 'f1', cropKey: 'tomato', areaAcres: 1, sowingDate: '2026-05-01', status: 'growing', soilMoisturePct: 20 };
+    var soil = { N: 90, P: 40, K: 60, ph: 6.8, testedOn: '2026-01-01' };
+    function base(over) {
+      var ctx = {
+        farm: farm, planting: planting, cropDef: A.data.cropsCatalog.tomato, today: TODAY,
+        weather: weather('remote'), irrigation: irrigationResult({ dep: 22, raw: 20, decision: 'irrigate' }),
+        latestDisease: null, calendar: A.engine.calendar.generate('tomato', '2026-05-01', { today: TODAY, assumePastDone: true }), soilTest: soil
+      };
+      for (var k in over) ctx[k] = over[k];
+      return ctx;
+    }
+    function disease(p, mock, label) {
+      return {
+        id: 'd1', createdAt: TODAY + 'T05:00:00Z', cropHint: 'tomato', model: { name: 'm', version: '1', isMock: !!mock },
+        topK: [{ classLabel: label || 'Tomato___Late_blight', cropKey: 'tomato', diseaseKey: 'late_blight', isHealthy: false, probability: p },
+               { classLabel: 'Tomato___Early_blight', cropKey: 'tomato', diseaseKey: 'early_blight', isHealthy: false, probability: 0.2 }],
+        uncertainty: { level: 'medium', margin: 0.1, note: '' }, explanation: [], advice: {}, disclaimer: ''
+      };
+    }
+
+    test('fallback weather lowers irrigation confidence by x0.6', function () {
+      var live = rec(D.evaluate(base()), 'R_IRRIGATE');
+      var fb = rec(D.evaluate(base({ weather: weather('fallback'), irrigation: irrigationResult({ dep: 22, raw: 20, decision: 'irrigate', src: 'fallback' }) })), 'R_IRRIGATE');
+      assert(live && fb, 'both reports have R_IRRIGATE');
+      near(fb.confidence / live.confidence, 0.6, 0.005, 'confidence ratio');
+      assert(fb.caveats.some(function (c) { return c.code === 'fallback_weather'; }), 'fallback caveat present');
+    });
+
+    test('no soil test gives a missingInfo entry (and a soil-test recommendation)', function () {
+      var rep = D.evaluate(base({ soilTest: null, farm: { id: 'f1', name: 'x' } }));
+      assert(rep.missingInfo.some(function (m) { return m.code === 'soilTest'; }), 'missingInfo has soilTest');
+      assert(rec(rep, 'R_SOIL_TEST'), 'R_SOIL_TEST recommended');
+      var withTest = D.evaluate(base());
+      assert(!withTest.missingInfo.some(function (m) { return m.code === 'soilTest'; }), 'no entry when soil test present');
+    });
+
+    test('rain forecast + depletion above RAW: one irrigation recommendation, other in alternativesConsidered', function () {
+      var w = weather('remote', [[0, 0], [15, 90], [10, 70]]);
+      var rep = D.evaluate(base({ weather: w, irrigation: irrigationResult({ dep: 22, raw: 20, decision: 'irrigate' }) }));
+      var irr = rec(rep, 'R_IRRIGATE'), delay = rec(rep, 'R_DELAY_RAIN');
+      assert(irr && !delay, 'exactly one of the pair is recommended (irrigate wins: crop already past RAW)');
+      eq(irr.alternativesConsidered.length, 1, 'alternatives count');
+      eq(irr.alternativesConsidered[0].ruleId, 'R_DELAY_RAIN', 'alternative is the delay rule');
+      assert(irr.alternativesConsidered[0].whyNotChosen.text.length > 10, 'explains why not chosen');
+    });
+
+    test('rain fully covers a not-yet-stressed deficit: delay wins, irrigate becomes the alternative', function () {
+      var w = weather('remote', [[0, 0], [25, 95], [10, 80]]);
+      var rep = D.evaluate(base({ weather: w, irrigation: irrigationResult({ dep: 12, raw: 20, decision: 'delay_for_rain' }) }));
+      var delay = rec(rep, 'R_DELAY_RAIN');
+      assert(delay && !rec(rep, 'R_IRRIGATE'), 'delay recommended only');
+      eq(delay.alternativesConsidered[0].ruleId, 'R_IRRIGATE');
+    });
+
+    test('sample/mock disease result caps confidence at 0.5', function () {
+      var mock = rec(D.evaluate(base({ latestDisease: disease(0.85, true) })), 'R_DISEASE_CONF');
+      var real = rec(D.evaluate(base({ latestDisease: disease(0.85, false) })), 'R_DISEASE_CONF');
+      assert(mock.confidence <= 0.5, 'mock capped: ' + mock.confidence);
+      assert(real.confidence > 0.5, 'non-mock not capped: ' + real.confidence);
+      assert(mock.caveats.some(function (c) { return c.code === 'sample_model'; }), 'sample-model caveat');
+    });
+
+    test('disease top1 0.45 is "uncertain", never "diagnosed"', function () {
+      var r = rec(D.evaluate(base({ latestDisease: disease(0.45, false) })), 'R_DISEASE_CONF');
+      eq(r.state, 'uncertain');
+      var blob = JSON.stringify(r).toLowerCase();
+      assert(!/diagnosed|diagnosis":\s*true/.test(blob), 'no "diagnosed" wording');
+      assert(r.caveats.some(function (c) { return /not a diagnosis/i.test(c.text) && /KVK|expert/i.test(c.text); }), 'confirm-with-expert caveat');
+      eq(rec(D.evaluate(base({ latestDisease: disease(0.8, false) })), 'R_DISEASE_CONF').state, 'inspect');
+      eq(rec(D.evaluate(base({ latestDisease: disease(0.2, false) })), 'R_DISEASE_CONF').state, 'inconclusive');
+    });
+
+    test('missing required input skips the rule and reports it', function () {
+      var rep = D.evaluate(base({ weather: null, irrigation: null }));
+      assert(!rec(rep, 'R_IRRIGATE') && !rec(rep, 'R_DELAY_RAIN'), 'irrigation rules skipped');
+      assert(rep.missingInfo.some(function (m) { return m.code === 'weather'; }), 'weather listed');
+      assert(rep.missingInfo.some(function (m) { return m.code === 'irrigation'; }), 'irrigation listed');
+    });
+
+    test('absent optional input: confidence x0.85 plus caveat and missingInfo', function () {
+      var withM = rec(D.evaluate(base()), 'R_IRRIGATE');
+      var noM = rec(D.evaluate(base({ planting: { id: 'p1', cropKey: 'tomato', sowingDate: '2026-05-01', status: 'growing' } })), 'R_IRRIGATE');
+      near(noM.confidence / withM.confidence, 0.85, 0.005, 'ratio');
+      assert(noM.caveats.some(function (c) { return c.code === 'optional_missing'; }), 'caveat');
+    });
+
+    test('score = severity x urgency x confidence; priority thresholds; confidence never above 0.99', function () {
+      var rep = D.evaluate(base({ latestDisease: disease(0.9, false) }));
+      rep.recommendations.forEach(function (r) {
+        assert(r.confidence <= 0.99, 'conf cap ' + r.ruleId);
+        assert(r.priority === (r.score >= 2 ? 'high' : r.score >= 1 ? 'medium' : 'low'), 'priority ' + r.ruleId);
+        assert(r.reasoning.length && r.evidence.length && r.actions.length, 'explained ' + r.ruleId);
+        r.evidence.forEach(function (e) { assert(e.source, 'evidence source ' + r.ruleId); });
+      });
+      for (var i = 1; i < rep.recommendations.length; i++) assert(rep.recommendations[i - 1].score >= rep.recommendations[i].score, 'sorted');
+      assert(rep.overallConfidence > 0 && rep.overallConfidence <= 0.99, 'overall in range');
+    });
+
+    test('heat stress fires at flowering (mid stage) with tmax >= 38, not otherwise', function () {
+      var w = weather('remote'); w.daily[1].tmax = 40;
+      // choose a sowing date that puts today inside the mid stage
+      var s0 = new Date(Date.UTC(2026, 5, 10) - 80 * 86400000).toISOString().slice(0, 10);
+      var calMid = A.engine.calendar.generate('tomato', s0, { today: TODAY });
+      assert(rec(D.evaluate(base({ weather: w, calendar: calMid })), 'R_HEAT_STRESS'), 'fires in mid stage');
+      var s1 = new Date(Date.UTC(2026, 5, 10) - 10 * 86400000).toISOString().slice(0, 10);
+      var calIni = A.engine.calendar.generate('tomato', s1, { today: TODAY });
+      assert(!rec(D.evaluate(base({ weather: w, calendar: calIni })), 'R_HEAT_STRESS'), 'silent in initial stage');
+    });
+
+    test('no-spray advice only when spraying is relevant; fertilizer postponed on heavy rain', function () {
+      var windy = weather('remote'); windy.daily[0].windMaxKmh = 22;
+      var noTasks = { cropKey: 'tomato', sowingDate: '2026-05-01', stages: [], tasks: [] };
+      assert(!rec(D.evaluate(base({ weather: windy, calendar: noTasks })), 'R_NO_SPRAY'), 'silent without a reason to spray');
+      assert(rec(D.evaluate(base({ weather: windy, calendar: noTasks, latestDisease: disease(0.8, false) })), 'R_NO_SPRAY'), 'fires with an actionable scan');
+      var wet = weather('remote', [[10, 90], [12, 90], [5, 80]]);
+      var cal = { cropKey: 'tomato', sowingDate: '2026-05-01', stages: [], tasks: [{ id: 't1', date: TODAY, type: 'fertilizer', titleKey: 'cal.task.top_dress_30', title: { en: 'Top-dressing timing' }, status: 'due' }] };
+      assert(rec(D.evaluate(base({ weather: wet, calendar: cal })), 'R_FERT_TIMING'), 'fertilizer postponed');
+    });
+
+    test('evaluate is deterministic for identical input (ignoring generatedAt)', function () {
+      var a = D.evaluate(base({ latestDisease: disease(0.6, true) })), b = D.evaluate(base({ latestDisease: disease(0.6, true) }));
+      a.generatedAt = b.generatedAt = '';
+      eq(JSON.stringify(a), JSON.stringify(b));
+    });
+
+    var failed = results.filter(function (r) { return !r.ok; }).length;
+    var summary = (results.length - failed) + '/' + results.length + ' passed' + (failed ? ', ' + failed + ' FAILED' : '');
+    if (typeof document !== 'undefined') {
+      var ul = document.getElementById('results');
+      results.forEach(function (r) {
+        var li = document.createElement('li');
+        li.className = r.ok ? 'pass' : 'fail';
+        li.textContent = (r.ok ? 'PASS  ' : 'FAIL  ') + r.name + (r.ok ? '' : '  -> ' + r.msg);
+        ul.appendChild(li);
+      });
+      var s = document.getElementById('summary');
+      s.textContent = summary; s.className = failed ? 'fail' : 'pass';
+      document.title = (failed ? 'FAIL ' : 'PASS ') + summary;
+    }
+    G.AgroNexTestResults = { results: results, failed: failed, summary: summary };
+  })();
+  </script>
+</body>
+</html>
