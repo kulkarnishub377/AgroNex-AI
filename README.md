@@ -103,12 +103,23 @@ This is an active build. See [docs/PLAN.md](docs/PLAN.md) for the task list. Upd
 
 | Area | Status |
 |---|---|
-| Backend: auth, farms, crops (SQLite) | Built, smoke-tested |
-| Backend: model / irrigation / decision / weather endpoints | In progress |
-| Front-end shell, i18n, router | In progress |
-| Seed data and calculation engines | In progress |
-| Feature views | Not started |
-| Model download + evaluation scripts | Not started |
+| Backend: auth, farms, crops (SQLite) | Built, tested |
+| Backend: weather, irrigation, crop rules, decision, assistant, notifications, admin | Built, 90 backend tests pass |
+| Backend: disease CNN + crop Random Forest | Built; real models downloaded and evaluated (below) |
+| Front end: shell, i18n (en/hi/mr), demo mode, all 17 pages | Written; scripts load cleanly and logic is node-tested, **not yet checked in a real browser** |
+| Marketplace, schemes, expert role, IoT | Future work |
+
+### Measured model results
+
+Reports and per-class numbers are in [docs/evaluation/](docs/evaluation/). These are measurements on benchmark data, **not field accuracy**.
+
+| Model | Data | Result |
+|---|---|---|
+| Crop Random Forest (300 trees) | Kaggle Crop Recommendation, 2,200 rows, stratified 80/20, 440 held-out | accuracy 0.993, macro F1 0.993 (clean dataset; field accuracy will be lower) |
+| Disease MobileNetV2 (downloaded checkpoint, 38 PlantVillage classes) | 988-image stratified sample of the PlantVillage test split | top-1 0.948, top-3 0.994. The checkpoint was trained on an augmented copy of the same images, so images are not guaranteed unseen; field photos will do worse. |
+| Irrigation (simulation) | 20 scenarios, fixed vs threshold vs weather-aware | A simulation, not a field measurement; see the report for what it does and does not show. |
+
+Download the models yourself: `python backend/scripts/download_models.py --all --verify` (needs `pip install -r backend/requirements-ml.txt`). The disease checkpoint's licence is "other"; check the terms before commercial use.
 
 ## Security notes
 
