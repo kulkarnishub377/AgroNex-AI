@@ -67,3 +67,31 @@ for _name in ("weather", "irrigation", "crop", "disease", "decision", "assistant
     except ModuleNotFoundError as _e:
         if _e.name != f"app.routers.{_name}":
             raise
+
+
+# ---- Serve the static front end (same origin as the API) ---------------------------------------
+# Only the website files are exposed - never backend/, .git, secrets or the database.
+from pathlib import Path  # noqa: E402
+
+from fastapi.responses import FileResponse  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
+
+_ROOT = Path(__file__).resolve().parent.parent.parent
+_SINGLE_FILES = ("favicon.svg", "favicon.ico", "site.webmanifest")
+
+if (_ROOT / "index.html").exists():
+    @app.get("/", include_in_schema=False)
+    def _index():
+        return FileResponse(_ROOT / "index.html")
+
+    def _single(name: str):
+        def _h():
+            return FileResponse(_ROOT / name)
+        return _h
+
+    for _f in _SINGLE_FILES:
+        if (_ROOT / _f).exists():
+            app.add_api_route("/" + _f, _single(_f), include_in_schema=False)
+    for _d in ("assets", "js", "tests"):
+        if (_ROOT / _d).is_dir():
+            app.mount("/" + _d, StaticFiles(directory=_ROOT / _d), name=_d)

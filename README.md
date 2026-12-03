@@ -29,7 +29,7 @@ On Pages there is no backend, so it runs in demo mode. (A browser on the hosted 
 
 ## Run the backend
 
-**One click:** double-click [run.bat](run.bat) (Windows) or run `./run.sh` (macOS/Linux/Git Bash). It creates a JWT secret on first run, starts the backend on <http://127.0.0.1:8000> and opens the app. Needs Python 3.10+ and `pip install -r backend/requirements.txt` once.
+**One command:** `python run.py` (any OS) opens the whole app - website and API - at <http://127.0.0.1:8000/>. Or double-click [run.bat](run.bat) (Windows) / run `./run.sh`. It creates a JWT secret on first run, starts the backend on <http://127.0.0.1:8000> and opens the app. Needs Python 3.10+ and `pip install -r backend/requirements.txt` once.
 
 **Manually** (the server must be started from the `backend` folder, otherwise Python cannot find the `app` package):
 

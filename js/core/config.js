@@ -19,7 +19,7 @@
 
     // API adapter settings (consumed by js/api/api.js, written later).
     API: {
-      baseUrl: 'http://localhost:8000',
+      baseUrl: (/^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? location.origin : 'http://localhost:8000',
       healthPath: '/api/health',
       // true: at boot ping baseUrl+healthPath. Reachable -> modes become 'remote'
       // (for modules whose configured mode is 'auto'); unreachable -> 'mock' (demo mode).
