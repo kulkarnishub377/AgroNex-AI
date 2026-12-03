@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AgroNex AI">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ee7b7"/><stop offset="0.55" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#022c22"/>
+  <path d="M256 96 C360 150 400 250 330 350 C300 392 270 410 256 416 C242 410 212 392 182 350 C112 250 152 150 256 96 Z" fill="url(#g)"/>
+  <g stroke="#022c22" stroke-width="12" stroke-linecap="round" fill="none"><path d="M256 416 L256 170"/><path d="M256 330 L320 280"/><path d="M256 330 L192 280"/><path d="M256 270 L310 222"/><path d="M256 270 L202 222"/><path d="M256 215 L292 178"/><path d="M256 215 L220 178"/></g>
+  <g fill="#F59E0B"><circle cx="320" cy="280" r="11"/><circle cx="192" cy="280" r="11"/><circle cx="310" cy="222" r="11"/><circle cx="202" cy="222" r="11"/><circle cx="292" cy="178" r="11"/><circle cx="220" cy="178" r="11"/><circle cx="256" cy="170" r="14"/></g>
+</svg>
