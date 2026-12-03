@@ -1,0 +1,90 @@
+import uuid
+from datetime import datetime, timezone
+
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .db import Base
+
+
+def _id() -> str:
+    return uuid.uuid4().hex[:12]
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    name: Mapped[str] = mapped_column(String(120))
+    phone: Mapped[str] = mapped_column(String(20), unique=True, index=True)
+    password_hash: Mapped[str] = mapped_column(String(100))
+    role: Mapped[str] = mapped_column(String(20), default="farmer")
+    village: Mapped[str] = mapped_column(String(120), default="")
+    district: Mapped[str] = mapped_column(String(120), default="")
+    state: Mapped[str] = mapped_column(String(120), default="")
+    preferred_lang: Mapped[str] = mapped_column(String(5), default="en")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    farms: Mapped[list["Farm"]] = relationship(back_populates="owner", cascade="all, delete-orphan")
+
+
+class Farm(Base):
+    __tablename__ = "farms"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    owner_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    village: Mapped[str] = mapped_column(String(120), default="")
+    district: Mapped[str] = mapped_column(String(120), default="")
+    lat: Mapped[float] = mapped_column(Float)
+    lon: Mapped[float] = mapped_column(Float)
+    area_acres: Mapped[float] = mapped_column(Float)
+    soil_type: Mapped[str] = mapped_column(String(20), default="loam")
+    irrigation_method: Mapped[str] = mapped_column(String(20), default="flood")
+    water_source: Mapped[str] = mapped_column(String(60), default="")
+    soil_test: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    owner: Mapped[User] = relationship(back_populates="farms")
+    crops: Mapped[list["CropPlanting"]] = relationship(back_populates="farm", cascade="all, delete-orphan")
+
+
+class CropPlanting(Base):
+    __tablename__ = "farm_crops"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    farm_id: Mapped[str] = mapped_column(ForeignKey("farms.id"), index=True)
+    crop_key: Mapped[str] = mapped_column(String(40))
+    variety: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    area_acres: Mapped[float] = mapped_column(Float)
+    sowing_date: Mapped[str] = mapped_column(String(10))  # ISO date
+    status: Mapped[str] = mapped_column(String(12), default="growing")
+    last_irrigation_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    soil_moisture_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
+    farm: Mapped[Farm] = relationship(back_populates="crops")
+
+
+class DiseaseRecord(Base):
+    __tablename__ = "disease_records"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    farm_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    payload: Mapped[dict] = mapped_column(JSON)  # full DiseasePrediction
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    title: Mapped[str] = mapped_column(String(200))
+    body: Mapped[str] = mapped_column(Text, default="")
+    read: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    action: Mapped[str] = mapped_column(String(80))
+    detail: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)

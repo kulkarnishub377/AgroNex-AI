@@ -1,0 +1,57 @@
+from contextlib import asynccontextmanager
+from datetime import date, timedelta
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import select
+
+from . import models  # noqa: F401  (register tables)
+from .config import SEED_DEMO
+from .db import Base, SessionLocal, engine
+from .envelope import install_handlers, ok
+from .models import CropPlanting, Farm, User
+from .routers import auth, farms
+from .security import hash_password
+
+
+def seed_demo() -> None:
+    """Two demo accounts + one sample farm, matching the front-end demo data. Dev only (AGRONEX_SEED_DEMO=0 disables)."""
+    with SessionLocal() as db:
+        if db.scalar(select(User).limit(1)):
+            return
+        farmer = User(name="Demo Farmer", phone="9999900001", password_hash=hash_password("demo123"),
+                      village="Baramati", district="Pune", state="Maharashtra", preferred_lang="mr")
+        admin = User(name="Admin", phone="9999900000", password_hash=hash_password("admin123"), role="admin")
+        db.add_all([farmer, admin])
+        db.flush()
+        farm = Farm(owner_id=farmer.id, name="Demo Farm", village="Baramati", district="Pune", lat=18.15,
+                    lon=74.58, area_acres=3.0, soil_type="black", irrigation_method="drip", water_source="Well")
+        db.add(farm)
+        db.flush()
+        db.add(CropPlanting(farm_id=farm.id, crop_key="tomato", area_acres=1.0, status="growing",
+                            sowing_date=(date.today() - timedelta(days=40)).isoformat()))
+        db.commit()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    Base.metadata.create_all(engine)
+    if SEED_DEMO:
+        seed_demo()
+    yield
+
+
+app = FastAPI(title="AgroNex AI API", version="0.1.0", lifespan=lifespan)
+# Bearer-token auth (no cookies), so a wildcard origin is safe and also covers file:// (origin "null").
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+                   allow_credentials=False)
+install_handlers(app)
+
+
+@app.get("/api/health")
+def health():
+    return ok({"status": "up", "version": app.version})
+
+
+app.include_router(auth.router)
+app.include_router(farms.router)
