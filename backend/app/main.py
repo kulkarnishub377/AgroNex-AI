@@ -55,3 +55,13 @@ def health():
 
 app.include_router(auth.router)
 app.include_router(farms.router)
+
+# Optional routers: included when their module exists (each exposes `router`). Keeps parallel work conflict-free.
+import importlib  # noqa: E402
+
+for _name in ("weather", "irrigation", "crop", "disease", "decision", "assistant", "notifications", "admin"):
+    try:
+        app.include_router(importlib.import_module(f"app.routers.{_name}").router)
+    except ModuleNotFoundError as _e:
+        if _e.name != f"app.routers.{_name}":
+            raise
