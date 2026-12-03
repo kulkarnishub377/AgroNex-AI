@@ -11,6 +11,7 @@ from .db import Base, SessionLocal, engine
 from .envelope import install_handlers, ok
 from .models import CropPlanting, Farm, User
 from .routers import auth, farms
+from .services import model_registry
 from .security import hash_password
 
 
@@ -36,6 +37,7 @@ def seed_demo() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(engine)
+    model_registry.load_all()  # never raises; falls back to labelled mock models
     if SEED_DEMO:
         seed_demo()
     yield
@@ -50,7 +52,7 @@ install_handlers(app)
 
 @app.get("/api/health")
 def health():
-    return ok({"status": "up", "version": app.version})
+    return ok({"status": "up", "version": app.version, "models": model_registry.status()})
 
 
 app.include_router(auth.router)
