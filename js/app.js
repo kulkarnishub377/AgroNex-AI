@@ -43,10 +43,7 @@
     AN.i18n.applyDom(document);
     registerRoutes();
 
-    shell.setBanner(function () {
-      return AN.config.runtime.backendMode === 'remote' ? '' :
-        '<div class="an-banner an-banner-info" role="note">' + AN.ui.icon('info') + '<div><strong>' + AN.th('common.demoMode') + '</strong> ' + AN.th('common.demoModeHint') + '</div></div>';
-    });
+    // Demo-mode status lives only in the top-bar badge (shell.renderTopbar); no per-page banner.
 
     AN.events.on('langchange', function () { AN.router.reload(); });
     AN.events.on('auth:expired', function () {
