@@ -1,0 +1,19 @@
+# Python / backend
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/*.db
+backend/models/
+backend/data/*.csv
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Staging
+_site/
