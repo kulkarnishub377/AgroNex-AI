@@ -1,0 +1,94 @@
+{
+ "location": {
+  "lat": 20.17,
+  "lon": 73.99,
+  "tz": "Asia/Kolkata"
+ },
+ "current": {
+  "temp": 27,
+  "humidity": 62,
+  "windKmh": 10,
+  "code": 1,
+  "isDay": true
+ },
+ "daily": [
+  {
+   "dayOffset": 0,
+   "date": "2026-12-03",
+   "tmax": 31,
+   "tmin": 19,
+   "rainMm": 0,
+   "rainProbPct": 5,
+   "et0Mm": 4.8,
+   "windMaxKmh": 14,
+   "code": 1
+  },
+  {
+   "dayOffset": 1,
+   "date": "2026-12-04",
+   "tmax": 32,
+   "tmin": 20,
+   "rainMm": 0,
+   "rainProbPct": 10,
+   "et0Mm": 5,
+   "windMaxKmh": 16,
+   "code": 2
+  },
+  {
+   "dayOffset": 2,
+   "date": "2026-12-05",
+   "tmax": 30,
+   "tmin": 20,
+   "rainMm": 1.2,
+   "rainProbPct": 35,
+   "et0Mm": 4.4,
+   "windMaxKmh": 15,
+   "code": 3
+  },
+  {
+   "dayOffset": 3,
+   "date": "2026-12-06",
+   "tmax": 28,
+   "tmin": 21,
+   "rainMm": 12.5,
+   "rainProbPct": 80,
+   "et0Mm": 3.2,
+   "windMaxKmh": 20,
+   "code": 61
+  },
+  {
+   "dayOffset": 4,
+   "date": "2026-12-07",
+   "tmax": 27,
+   "tmin": 21,
+   "rainMm": 6,
+   "rainProbPct": 55,
+   "et0Mm": 3.5,
+   "windMaxKmh": 18,
+   "code": 80
+  },
+  {
+   "dayOffset": 5,
+   "date": "2026-12-08",
+   "tmax": 29,
+   "tmin": 20,
+   "rainMm": 0,
+   "rainProbPct": 15,
+   "et0Mm": 4.3,
+   "windMaxKmh": 12,
+   "code": 2
+  },
+  {
+   "dayOffset": 6,
+   "date": "2026-12-09",
+   "tmax": 31,
+   "tmin": 19,
+   "rainMm": 0,
+   "rainProbPct": 5,
+   "et0Mm": 4.9,
+   "windMaxKmh": 11,
+   "code": 1
+  }
+ ],
+ "source": "fallback"
+}
