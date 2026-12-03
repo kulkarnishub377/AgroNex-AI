@@ -51,17 +51,57 @@ def mark_svg(with_bg: bool = True, rounded: int = 112) -> str:
 '''
 
 
+# Horizontal logo layout (canvas 1240 x 512). Text widths are measured and then pinned with
+# SVG textLength, so a substituted font on another machine is squeezed to the same width and
+# can never overflow the canvas or collide with the mark.
+LW, LH = 1240, 512
+TEXT_X = 540
+WORD_SIZE, AI_SIZE, TAG_SIZE = 128, 60, 29
+TAG = "Intelligent Agriculture. Smarter Decisions."
+
+
+def _measure(text, size, bold):
+    return ImageFont.truetype(_font_path(bold), size).getlength(text) if _font_path(bold) else len(text) * size * 0.55
+
+
+def _font_path(bold=True):
+    for name in (("segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf") if bold else ("segoeui.ttf", "arial.ttf", "DejaVuSans.ttf")):
+        try:
+            ImageFont.truetype(name, 10)
+            return name
+        except OSError:
+            continue
+    return None
+
+
 def logo_svg() -> str:
+    word_w = _measure("AgroNex", WORD_SIZE, True)
+    tag_w = _measure(TAG, TAG_SIZE, False)
     inner = mark_svg(with_bg=False).split("<defs>")[1].split("</svg>")[0]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 512" role="img" aria-label="AgroNex AI - Intelligent Agriculture. Smarter Decisions.">
+    fam = "'Segoe UI', Inter, Arial, sans-serif"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LW} {LH}" role="img" aria-label="AgroNex AI - Intelligent Agriculture. Smarter Decisions.">
   <defs>{inner.split("</defs>")[0]}</defs>
-  <rect width="1080" height="512" rx="56" fill="{BG}"/>
-  <g transform="translate(20 0)">{inner.split("</defs>")[1]}</g>
-  <text x="500" y="268" font-family="Outfit, Inter, 'Segoe UI', Arial, sans-serif" font-size="150" font-weight="800" fill="{WHITE}">Agro<tspan fill="{EMERALD}">Nex</tspan></text>
-  <text x="504" y="350" font-family="Outfit, Inter, 'Segoe UI', Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="14" fill="{AMBER}">AI</text>
-  <text x="504" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="34" fill="{EMERALD_LT}">Intelligent Agriculture. Smarter Decisions.</text>
+  <rect width="{LW}" height="{LH}" rx="56" fill="{BG}"/>
+  <g transform="translate(40 0)">{inner.split("</defs>")[1]}</g>
+  <text x="{TEXT_X}" y="262" font-family="{fam}" font-size="{WORD_SIZE}" font-weight="700" textLength="{word_w:.0f}" lengthAdjust="spacingAndGlyphs" fill="{WHITE}">Agro<tspan fill="{EMERALD}">Nex</tspan></text>
+  <text x="{TEXT_X + 4}" y="334" font-family="{fam}" font-size="{AI_SIZE}" font-weight="700" letter-spacing="10" fill="{AMBER}">AI</text>
+  <text x="{TEXT_X + 4}" y="404" font-family="{fam}" font-size="{TAG_SIZE}" textLength="{tag_w:.0f}" lengthAdjust="spacingAndGlyphs" fill="{EMERALD_LT}">{TAG}</text>
 </svg>
 '''
+
+
+def logo_png():
+    img = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, LW - 1, LH - 1], radius=56, fill=BG)
+    mark = render_mark(512, with_bg=False)
+    img.alpha_composite(mark, (40, 0))
+    wf = font(WORD_SIZE)
+    d.text((TEXT_X, 262), "Agro", font=wf, fill=WHITE, anchor="ls")
+    d.text((TEXT_X + d.textlength("Agro", font=wf), 262), "Nex", font=wf, fill=EMERALD, anchor="ls")
+    d.text((TEXT_X + 4, 334), "AI", font=font(AI_SIZE), fill=AMBER, anchor="ls")
+    d.text((TEXT_X + 4, 404), TAG, font=font(TAG_SIZE, bold=False), fill=EMERALD_LT, anchor="ls")
+    return img
 
 
 # ---- raster drawing (Pillow) ---------------------------------------------------
@@ -158,6 +198,7 @@ def social_image():
 def main():
     (IMG / "logo-mark.svg").write_text(mark_svg(), encoding="utf-8")
     (IMG / "logo.svg").write_text(logo_svg(), encoding="utf-8")
+    logo_png().save(IMG / "logo.png")
     (ROOT / "favicon.svg").write_text(mark_svg(), encoding="utf-8")
 
     sizes = {"favicon-16.png": 16, "favicon-32.png": 32, "apple-touch-icon.png": 180,
