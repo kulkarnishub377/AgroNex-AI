@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgroNex AI – i18n audit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; background: #022c22; color: #ecfdf5; margin: 0; padding: 24px; }
+  h1 { margin-top: 0; } code { background: #064e3b; padding: 1px 6px; border-radius: 4px; }
+  .ok { color: #6ee7b7; } .bad { color: #fca5a5; } .card { background: #064e3b66; border: 1px solid #065f46; border-radius: 12px; padding: 16px; margin: 12px 0; }
+  table { border-collapse: collapse; } td, th { padding: 4px 12px; text-align: left; border-bottom: 1px solid #065f46; }
+  ul { margin: 6px 0; columns: 2; }
+</style>
+</head>
+<body>
+<h1>i18n audit</h1>
+<p>Compares every registered key in <code>hi</code> and <code>mr</code> against <code>en</code> (the source language). Open by double-click.</p>
+<div id="out">Running…</div>
+
+<!-- same order as index.html (dictionaries only) -->
+<script src="../js/core/namespace.js"></script>
+<script src="../js/core/config.js"></script>
+<script src="../js/core/util.js"></script>
+<script src="../js/core/store.js"></script>
+<script src="../js/core/i18n.js"></script>
+<script src="../js/i18n/en.js"></script>
+<script src="../js/i18n/hi.js"></script>
+<script src="../js/i18n/mr.js"></script>
+<script src="../js/i18n/ext-api.js"></script>
+<script src="../js/i18n/ext-tools.js"></script>
+<script src="../js/i18n/ext-farmer.js"></script>
+<script>
+(function () {
+  var I = window.AgroNex.i18n;
+  var base = I.keys('en'), baseSet = {};
+  base.forEach(function (k) { baseSet[k] = 1; });
+  var html = '<div class="card"><b>Source language en:</b> ' + base.length + ' keys</div>';
+  var failures = 0;
+
+  ['hi', 'mr'].forEach(function (code) {
+    var keys = I.keys(code), set = {};
+    keys.forEach(function (k) { set[k] = 1; });
+    var missing = base.filter(function (k) { return !set[k]; });
+    var extra = keys.filter(function (k) { return !baseSet[k]; });
+    failures += missing.length + extra.length;
+    function list(a) { return a.length ? '<ul>' + a.map(function (k) { return '<li><code>' + k.replace(/</g, '&lt;') + '</code></li>'; }).join('') + '</ul>' : ''; }
+    html += '<div class="card"><h2>' + code + '</h2><table>' +
+      '<tr><td>keys</td><td>' + keys.length + '</td></tr>' +
+      '<tr><td>missing vs en</td><td class="' + (missing.length ? 'bad' : 'ok') + '">' + missing.length + '</td></tr>' +
+      '<tr><td>extra (not in en)</td><td class="' + (extra.length ? 'bad' : 'ok') + '">' + extra.length + '</td></tr></table>' +
+      (missing.length ? '<h3>Missing</h3>' + list(missing) : '') + (extra.length ? '<h3>Extra</h3>' + list(extra) : '') + '</div>';
+  });
+
+  // Hindi/Marathi must not contain Arabic-script letters (a bug in the original JalTantra dictionary).
+  var arabic = /[؀-ۿ]/;
+  ['hi', 'mr'].forEach(function (code) {
+    var prev = I.getLang(); // read-only audit: use t() under each language, then restore
+    I.setLang(code, { silent: true });
+    var bad = I.keys(code).filter(function (k) { return arabic.test(String(I.t(k))); });
+    I.setLang(prev, { silent: true });
+    failures += bad.length;
+    html += '<div class="card">Arabic-script letters in <b>' + code + '</b>: <span class="' + (bad.length ? 'bad' : 'ok') + '">' + bad.length + '</span>' +
+      (bad.length ? ' (' + bad.join(', ') + ')' : '') + '</div>';
+  });
+
+  document.title = (failures ? 'FAIL' : 'PASS') + ' – i18n audit';
+  document.getElementById('out').innerHTML =
+    '<h2 class="' + (failures ? 'bad' : 'ok') + '">' + (failures ? failures + ' problem(s)' : 'All dictionaries consistent') + '</h2>' + html;
+})();
+</script>
+</body>
+</html>
