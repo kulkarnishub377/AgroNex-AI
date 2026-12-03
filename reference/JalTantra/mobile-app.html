@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>JalTantra Pro</title>
+    
+    <!-- External Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Pro Assets -->
+    <link rel="stylesheet" href="assets/css/mobile-style.css">
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen">
+        <div class="w-24 h-24 bg-emerald-50 rounded-3xl flex items-center justify-center mb-6 shadow-glow animate-bounce">
+            <i class="fa-solid fa-leaf text-5xl text-emerald-600"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-800">JalTantra</h1>
+        <p class="text-xs font-medium text-slate-400 mt-2 uppercase tracking-widest">Smart Farming OS</p>
+    </div>
+
+    <!-- APP SHELL -->
+    <div id="app-shell" style="display: none; opacity: 0; transition: opacity 0.5s ease;">
+        
+        <!-- STATUS BAR -->
+        <header class="status-bar">
+            <span id="status-time">--:--</span>
+            <div class="flex gap-3 items-center">
+                <i class="fa-solid fa-signal text-xs"></i>
+                <i class="fa-solid fa-wifi text-xs"></i>
+                <div class="flex items-center gap-1">
+                    <span id="battery-level" class="text-[10px] font-mono">100%</span>
+                    <i id="battery-icon" class="fa-solid fa-battery-full text-emerald-600"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- APP HEADER -->
+        <div class="app-header">
+            <div>
+                <p id="greeting" class="text-xs text-slate-500 font-medium">Good Morning,</p>
+                <h2 class="text-lg font-bold text-slate-900">Ramesh Patil</h2>
+            </div>
+            <button type="button" onclick="openTool('profile')" class="w-10 h-10 rounded-full bg-emerald-100 ring-2 ring-white shadow-sm overflow-hidden active:scale-95 transition-transform">
+                <img src="https://img.freepik.com/free-photo/3d-farmer-mascot-character_69443-577.jpg" class="w-full h-full object-cover">
+            </button>
+        </div>
+
+        <!-- MAIN SCROLLABLE CONTENT -->
+        <main id="main-content">
+            
+            <!-- SECTION: DASHBOARD -->
+            <section id="tab-home" class="grid-dashboard animate-enter">
+                
+                <!-- Weather Card -->
+                <article class="card weather-widget grid-full-width-on-mobile">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fa-solid fa-location-dot text-emerald-600 text-xs"></i>
+                                <span class="text-xs font-bold text-slate-500">Pune Farm</span>
+                            </div>
+                            <h3 class="text-4xl font-bold text-slate-800 tracking-tight">28°C</h3>
+                            <p class="text-xs text-slate-500 font-medium mt-1">Partly Cloudy • H:32° L:22°</p>
+                        </div>
+                        <div class="text-right">
+                             <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-cloud-sun text-2xl text-amber-500"></i>
+                             </div>
+                             <p class="text-[10px] text-blue-600 font-bold mt-2 bg-blue-50 px-2 py-1 rounded-full">Rain: 10%</p>
+                        </div>
+                    </div>
+                    <!-- Hourly Forecast -->
+                    <div class="flex justify-between border-t border-slate-100 pt-4">
+                        <div class="text-center">
+                            <p class="text-[10px] text-slate-400 mb-1">Now</p>
+                            <i class="fa-solid fa-cloud-sun text-amber-500 text-xs"></i>
+                            <p class="text-xs font-bold mt-1">28°</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-[10px] text-slate-400 mb-1">1 PM</p>
+                            <i class="fa-solid fa-sun text-amber-500 text-xs"></i>
+                            <p class="text-xs font-bold mt-1">30°</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-[10px] text-slate-400 mb-1">2 PM</p>
+                            <i class="fa-solid fa-sun text-amber-500 text-xs"></i>
+                            <p class="text-xs font-bold mt-1">31°</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-[10px] text-slate-400 mb-1">3 PM</p>
+                            <i class="fa-solid fa-cloud text-slate-400 text-xs"></i>
+                            <p class="text-xs font-bold mt-1">29°</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-[10px] text-slate-400 mb-1">4 PM</p>
+                            <i class="fa-solid fa-cloud-rain text-blue-500 text-xs"></i>
+                            <p class="text-xs font-bold mt-1">27°</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Motor Control -->
+                <article class="card motor-widget grid-full-width-on-mobile">
+                    <div class="flex justify-between items-center mb-6 px-2">
+                        <div class="text-left">
+                            <h3 class="font-bold text-lg text-slate-800">Main Pump</h3>
+                            <p class="text-xs text-slate-500">Borewell 1 • 5HP</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center cursor-pointer hover:bg-slate-100 transition-colors">
+                            <i class="fa-solid fa-gear text-slate-400 text-sm"></i>
+                        </div>
+                    </div>
+
+                    <button type="button" id="motor-btn" onclick="toggleMotor()" class="motor-btn">
+                        <i class="fa-solid fa-power-off"></i>
+                    </button>
+                    
+                    <p id="motor-status" class="font-bold text-slate-400 mt-4 tracking-widest text-sm">OFFLINE</p>
+
+                    <div class="grid grid-cols-3 gap-3 mt-8">
+                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase">Voltage</p>
+                            <p class="font-bold text-emerald-600 text-lg">230<span class="text-xs text-slate-400 font-normal">V</span></p>
+                        </div>
+                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase">Current</p>
+                            <p class="font-bold text-blue-600 text-lg">12<span class="text-xs text-slate-400 font-normal">A</span></p>
+                        </div>
+                         <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase">Power</p>
+                            <p class="font-bold text-amber-500 text-lg">4.5<span class="text-xs text-slate-400 font-normal">kW</span></p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Quick Actions (Grid) -->
+                <div class="grid grid-cols-2 gap-3 grid-full-width-on-mobile">
+                    <div onclick="openTool('disease-scan')" class="card !p-4 !mb-0 flex flex-col justify-center items-center gap-2 cursor-pointer hover:border-emerald-500 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-700">Scan Crop</span>
+                    </div>
+                    <div onclick="openTool('market-prices')" class="card !p-4 !mb-0 flex flex-col justify-center items-center gap-2 cursor-pointer hover:border-blue-500 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                             <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-700">Check Rates</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SECTION: MARKET -->
+            <section id="tab-market" class="grid-dashboard hidden animate-enter">
+                <h3 class="font-bold text-xl mb-2 px-1 text-slate-800">Live Mandi Prices</h3>
+                
+                <!-- Ticker -->
+                <!-- Ticker -->
+                <div class="bg-slate-900 text-white p-3 rounded-xl mb-4 overflow-hidden grid-full-width-on-mobile shadow-lg marquee-container">
+                     <div class="animate-marquee flex gap-8 items-center">
+                        <span class="text-xs font-mono">ONION: ₹2400 ▲</span>
+                        <span class="text-xs font-mono">COTTON: ₹8200 ▼</span>
+                        <span class="text-xs font-mono">WHEAT: ₹2100 ▲</span>
+                        <span class="text-xs font-mono">SOYBEAN: ₹4600 ▲</span>
+                        <span class="text-xs font-mono">MAIZE: ₹2100 ▼</span>
+                        <!-- Duplicate for Loop -->
+                        <span class="text-xs font-mono">ONION: ₹2400 ▲</span>
+                        <span class="text-xs font-mono">COTTON: ₹8200 ▼</span>
+                        <span class="text-xs font-mono">WHEAT: ₹2100 ▲</span>
+                        <span class="text-xs font-mono">SOYBEAN: ₹4600 ▲</span>
+                        <span class="text-xs font-mono">MAIZE: ₹2100 ▼</span>
+                     </div>
+                </div>
+
+                <!-- Price Cards -->
+                <div onclick="openMarketDetail('Red Onion', 'Lasalgaon', '2450', '+50', 'text-emerald-500')" class="card flex justify-between items-center !mb-0 active:scale-95 transition-transform cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs">ON</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Red Onion</h4>
+                            <p class="text-[10px] text-slate-400">Lasalgaon</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-800">₹2,450</p>
+                        <p class="text-[10px] text-emerald-500 font-bold">▲ +50</p>
+                    </div>
+                </div>
+                 <div onclick="openMarketDetail('Cotton', 'Akola', '8100', '-120', 'text-red-500')" class="card flex justify-between items-center !mb-0 active:scale-95 transition-transform cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold text-xs">CT</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Cotton</h4>
+                            <p class="text-[10px] text-slate-400">Akola</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-800">₹8,100</p>
+                        <p class="text-[10px] text-red-500 font-bold">▼ -120</p>
+                    </div>
+                </div>
+                 <div onclick="openMarketDetail('Vanilla', 'Cochin', '42000', '+500', 'text-emerald-500')" class="card flex justify-between items-center !mb-0 active:scale-95 transition-transform cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xs">VN</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Vanilla</h4>
+                            <p class="text-[10px] text-slate-400">Cochin</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-800">₹42,000</p>
+                        <p class="text-[10px] text-emerald-500 font-bold">▲ +500</p>
+                    </div>
+                </div>
+                 <div onclick="openMarketDetail('Soybean', 'Latur', '4600', '+15', 'text-emerald-500')" class="card flex justify-between items-center !mb-0 active:scale-95 transition-transform cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xs">SB</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Soybean</h4>
+                            <p class="text-[10px] text-slate-400">Latur</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-800">₹4,600</p>
+                        <p class="text-[10px] text-emerald-500 font-bold">▲ +15</p>
+                    </div>
+                </div>
+                 <div onclick="openMarketDetail('Maize', 'Sangli', '2100', '-10', 'text-red-500')" class="card flex justify-between items-center !mb-0 active:scale-95 transition-transform cursor-pointer">
+                    <div class="flex gap-3 items-center">
+                        <div class="w-10 h-10 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center font-bold text-xs">MZ</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Maize</h4>
+                            <p class="text-[10px] text-slate-400">Sangli</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-800">₹2,100</p>
+                        <p class="text-[10px] text-red-500 font-bold">▼ -10</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: DEVICES -->
+             <section id="tab-devices" class="hidden animate-enter">
+                <h3 class="font-bold text-xl mb-4 px-1 text-slate-800">My Devices</h3>
+                 <div class="card flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-xl"><i class="fa-solid fa-water"></i></div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-slate-800">Main Pump</h4>
+                        <p class="text-xs text-slate-500">Active • 5HP • Auto-Mode</p>
+                    </div>
+                    <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                </div>
+                <button type="button" onclick="openTool('add-device')" class="w-full py-4 border-2 border-dashed border-slate-300 rounded-2xl text-slate-400 hover:border-emerald-500 hover:text-emerald-500 transition-colors flex items-center justify-center gap-2 bg-slate-50 active:scale-95">
+                    <i class="fa-solid fa-plus"></i> <span class="font-bold text-sm">Add Device</span>
+                </button>
+             </section>
+
+            <!-- SECTION: MENU (Tools) -->
+            <section id="tab-menu" class="hidden animate-enter pb-20">
+                <h3 class="font-bold text-xl mb-4 px-1 text-slate-800">AI Farming Suite</h3>
+                
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- Tool 1: Crop Doctor -->
+                    <button type="button" onclick="openTool('crop-doctor')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Crop<br>Doctor</span>
+                    </button>
+
+                    <!-- Tool 2: Soil Health -->
+                    <button type="button" onclick="openTool('soil-test')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Soil<br>Health</span>
+                    </button>
+
+                    <!-- Tool 3: Weather+ -->
+                    <button type="button" onclick="openTool('weather-plus')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-cloud-bolt"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Weather<br>Plus</span>
+                    </button>
+
+                    <!-- Tool 4: Gov Schemes -->
+                    <button type="button" onclick="openTool('schemes')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Gov<br>Schemes</span>
+                    </button>
+
+                    <!-- Tool 5: Market View -->
+                    <button type="button" onclick="openTool('market-view')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Market<br>View</span>
+                    </button>
+
+                    <!-- Tool 6: Farm Calc -->
+                    <button type="button" onclick="openTool('calculator')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Profit<br>Calc</span>
+                    </button>
+                    
+                    <!-- Tool 7: Community -->
+                    <button type="button" onclick="openTool('community')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Kisan<br>Sangh</span>
+                    </button>
+
+                    <!-- Tool 8: Shop -->
+                    <button type="button" onclick="openTool('shop')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Agri<br>Shop</span>
+                    </button>
+
+                    <!-- Tool 9: Call Expert -->
+                    <button type="button" onclick="openTool('expert-call')" class="card !p-3 !mb-0 flex flex-col items-center justify-center gap-2 aspect-square active:scale-95 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Expert<br>Call</span>
+                    </button>
+                </div>
+
+                <!-- Settings Link -->
+                <div class="mt-6 pt-6 border-t border-slate-200">
+                    <button type="button" onclick="toggleLang()" class="w-full flex justify-between items-center p-4 bg-white rounded-xl border border-slate-200 active:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <span class="font-bold text-slate-700 text-sm">App Language</span>
+                        </div>
+                        <span id="lang-display" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">English</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FLOATING SCAN BUTTON (CENTER) -->
+        <!-- FLOATING SCAN BUTTON (CENTER) -->
+        <div class="scan-btn-wrapper z-[60]">
+            <button type="button" onclick="openScanner()" class="scan-btn">
+                <i class="fa-solid fa-qrcode"></i>
+            </button>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+            <button type="button" onclick="switchTab('home')" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+            <button type="button" onclick="switchTab('market')" class="nav-item">
+                <i class="fa-solid fa-shop"></i>
+                <span>Market</span>
+            </button>
+            
+            <div style="width: 60px;"></div> <!-- Spacer -->
+
+            <button type="button" onclick="switchTab('devices')" class="nav-item">
+                <i class="fa-solid fa-wrench"></i>
+                <span>Devices</span>
+            </button>
+            <button type="button" onclick="switchTab('menu')" class="nav-item">
+                <i class="fa-solid fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </nav>
+        
+    </div>
+
+    <!-- GENERIC BOTTOM SHEET MODAL (Moved outside shell for correct z-index) -->
+    <div id="tool-modal" class="modal-backdrop">
+        <!-- Dynamic Content Container -->
+        <div id="modal-container" class="modal-sheet shadow-2xl relative">
+            <!-- Content injected by JS -->
+        </div>
+    </div>
+
+    <!-- Logic Script -->
+    <script src="assets/js/mobile-script.js"></script>
+</body>
+</html>
