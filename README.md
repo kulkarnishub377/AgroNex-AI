@@ -29,16 +29,18 @@ On Pages there is no backend, so it runs in demo mode. (A browser on the hosted 
 
 ## Run the backend
 
-Requires Python 3.10+.
+**One click:** double-click [run.bat](run.bat) (Windows) or run `./run.sh` (macOS/Linux/Git Bash). It creates a JWT secret on first run, starts the backend on <http://127.0.0.1:8000> and opens the app. Needs Python 3.10+ and `pip install -r backend/requirements.txt` once.
+
+**Manually** (the server must be started from the `backend` folder, otherwise Python cannot find the `app` package):
 
 ```bash
 cd backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 export AGRONEX_JWT_SECRET="change-me-to-a-long-random-string"   # PowerShell: $env:AGRONEX_JWT_SECRET="..."
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
+
+From the repo root you can instead run `python -m uvicorn app.main:app --app-dir backend --port 8000`.
 
 - API docs (Swagger): <http://127.0.0.1:8000/docs>
 - Health check: <http://127.0.0.1:8000/api/health>
