@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AgroNex engine tests</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; background: #022c22; color: #ecfdf5; margin: 2rem; }
+    h1 { font-size: 1.3rem; }
+    .pass { color: #34d399; } .fail { color: #f87171; font-weight: 600; }
+    li { margin: .15rem 0; } code { color: #fbbf24; }
+    #summary { margin: 1rem 0; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>AgroNex AI - engine tests (irrigation, croprec, calendar)</h1>
+  <div id="summary">Running...</div>
+  <ul id="results"></ul>
+
+  <!-- seed data used by the engines -->
+  <script>window.AgroNex = window.AgroNex || {};</script>
+  <script src="../js/data/soils.js"></script>
+  <script src="../js/data/crops-catalog.js"></script>
+  <script src="../js/data/weather-fallback.js"></script>
+  <script src="../js/data/calendars.js"></script>
+  <script src="../js/data/diseases.js"></script>
+  <script src="../js/data/farms.js"></script>
+  <!-- engines -->
+  <script src="../js/engine/irrigation.js"></script>
+  <script src="../js/engine/croprec.js"></script>
+  <script src="../js/engine/calendar.js"></script>
+
+  <!-- The block below is also executed under node by the scratchpad runner (it is extracted by id). -->
+  <script id="tests">
+  (function () {
+    var G = (typeof window !== 'undefined') ? window : globalThis;
+    var A = G.AgroNex, E = A.engine, I = E.irrigation, C = E.croprec, K = E.calendar;
+    var results = [];
+
+    function test(name, fn) {
+      try { fn(); results.push({ name: name, ok: true }); }
+      catch (e) { results.push({ name: name, ok: false, msg: e && e.message ? e.message : String(e) }); }
+    }
+    function assert(cond, msg) { if (!cond) throw new Error(msg || 'assertion failed'); }
+    function eq(a, b, msg) { if (a !== b) throw new Error((msg || 'expected equal') + ': got ' + a + ', expected ' + b); }
+    function near(a, b, tol, msg) { if (Math.abs(a - b) > (tol || 1e-6)) throw new Error((msg || 'expected near') + ': got ' + a + ', expected ' + b); }
+
+    var D = I.dateUtil;
+    var BASE = '2026-06-01';
+    function mkWeather(n, eto, rain, prob) {
+      var daily = [];
+      for (var i = 0; i < n; i++) {
+        var r = typeof rain === 'function' ? rain(i) : (rain || 0);
+        var p = typeof prob === 'function' ? prob(i) : (prob == null ? 0 : prob);
+        daily.push({ date: D.addDays(BASE, i), tmax: 32, tmin: 20, rainMm: r, rainProbPct: p, et0Mm: eto, windMaxKmh: 10, code: 1 });
+      }
+      return { location: { lat: 20, lon: 73, tz: 'Asia/Kolkata' }, daily: daily, source: 'remote' };
+    }
+
+    /* ---- catalog / data sanity ---- */
+    test('catalog has 22 Kaggle crops + tomato, potato, wheat, sugarcane, soybean', function () {
+      var kaggle = 'rice maize chickpea kidneybeans pigeonpeas mothbeans mungbean blackgram lentil pomegranate banana mango grapes watermelon muskmelon apple orange papaya coconut cotton jute coffee'.split(' ');
+      var extra = 'tomato potato wheat sugarcane soybean'.split(' ');
+      kaggle.concat(extra).forEach(function (k) {
+        var c = A.data.cropsCatalog[k];
+        assert(c, 'missing crop ' + k);
+        assert(c.name.en && c.name.hi && c.name.mr, 'names for ' + k);
+        assert(c.idealRanges && c.idealRanges.rainfall.length === 2, 'idealRanges for ' + k);
+        assert(c.stageDays.length === 4 && c.rootDepthM.length === 2, 'stage/root for ' + k);
+      });
+      eq(Object.keys(A.data.cropsCatalog).length, 27, 'crop count');
+    });
+    test('diseases: at least 15 classes with trilingual names and advice', function () {
+      var keys = Object.keys(A.data.diseases);
+      assert(keys.length >= 15, 'only ' + keys.length);
+      keys.forEach(function (k) {
+        var d = A.data.diseases[k];
+        assert(d.name.en && d.name.hi && d.name.mr, 'name ' + k);
+        assert(A.data.cropsCatalog[d.cropKey], 'cropKey in catalog ' + k);
+        assert(d.advice.confirmSteps.length && d.advice.prevention.length, 'advice ' + k);
+        if (!d.isHealthy) assert(d.advice.chemical.length === 1, 'chemical guidance ' + k);
+      });
+    });
+
+    /* ---- irrigation ---- */
+    test('taw(loam, 1.0) = 150 mm', function () { near(I.taw('loam', 1.0), 150, 1e-9); });
+    test('taw rejects unknown soil', function () {
+      var threw = false; try { I.taw('moon', 1); } catch (e) { threw = true; }
+      assert(threw, 'should throw');
+    });
+    test('effectiveRain: <5 -> 0, else 0.8P', function () {
+      eq(I.effectiveRain(4.9), 0); near(I.effectiveRain(10), 8, 1e-9);
+    });
+    test('kcAt at mid-season = kcMid (tomato, cotton, soybean)', function () {
+      ['tomato', 'cotton', 'soybean'].forEach(function (k) {
+        var c = A.data.cropsCatalog[k], s = c.stageDays;
+        var midStart = s[0] + s[1], midEnd = midStart + s[2] - 1;
+        near(I.kcAt(c, midStart), c.kcMid, 1e-9, k + ' start of mid');
+        near(I.kcAt(c, Math.floor((midStart + midEnd) / 2)), c.kcMid, 1e-9, k + ' middle of mid');
+        near(I.kcAt(c, midEnd), c.kcMid, 1e-9, k + ' end of mid');
+        near(I.kcAt(c, 0), c.kcIni, 1e-9, k + ' ini');
+        eq(I.stageAt(c, midStart + 1), 'mid');
+      });
+    });
+    function constEtDays() {
+      var days = [];
+      for (var i = 0; i < 7; i++) days.push({ date: D.addDays(BASE, i), etcMm: 5, rainMm: 0, rainProbPct: 0, tawMm: 150, rawMm: 60 });
+      return days;
+    }
+    test('constant ETc 5 mm/day, no rain: threshold stressDays = 0', function () {
+      var r = I.simulate('threshold', constEtDays(), 30, { acres: 1 });
+      eq(r.stressDays, 0, 'stressDays');
+      assert(r.events >= 1, 'should irrigate at least once, got ' + r.events);
+    });
+    test('constant ETc 5 mm/day, no rain: weather_aware also stressDays = 0', function () {
+      eq(I.simulate('weather_aware', constEtDays(), 30, { acres: 1 }).stressDays, 0);
+    });
+    test('fixed strategy events = ceil(7 / interval) for intervals 1..7', function () {
+      for (var n = 1; n <= 7; n++) {
+        var r = I.simulate('fixed', constEtDays(), 30, { fixedIntervalDays: n, fixedDepthMm: 40, acres: 1 });
+        eq(r.events, Math.ceil(7 / n), 'interval ' + n);
+        near(r.totalIrrigationMm, 40 * Math.ceil(7 / n), 1e-6, 'total mm interval ' + n);
+      }
+    });
+    test('litres = mm * acres * 4046.86', function () {
+      var r = I.simulate('fixed', constEtDays(), 30, { fixedIntervalDays: 7, fixedDepthMm: 10, acres: 2 });
+      eq(r.litres, Math.round(10 * 2 * 4046.86));
+    });
+    function heavyRainReq() {
+      return {
+        cropKey: 'tomato', sowingDate: D.addDays(BASE, -60), soilType: 'black', areaAcres: 1, method: 'drip',
+        soilMoisturePct: 33, today: BASE,
+        weather: mkWeather(7, 5, function (i) { return (i === 1 || i === 2) ? 50 : 0; }, function (i) { return (i === 1 || i === 2) ? 90 : 0; })
+      };
+    }
+    test('heavy forecast rain: weather_aware uses less water than threshold', function () {
+      var r = I.recommend(heavyRainReq());
+      var thr = r.strategies.filter(function (s) { return s.id === 'threshold'; })[0];
+      var wa = r.strategies.filter(function (s) { return s.id === 'weather_aware'; })[0];
+      assert(thr.totalIrrigationMm > 0, 'threshold should irrigate day 0');
+      assert(wa.totalIrrigationMm < thr.totalIrrigationMm, 'wa ' + wa.totalIrrigationMm + ' vs thr ' + thr.totalIrrigationMm);
+    });
+    test('heavy forecast rain: today decision is delay_for_rain', function () {
+      var r = I.recommend(heavyRainReq());
+      eq(r.today.decision, 'delay_for_rain'); eq(r.today.depthMm, 0);
+    });
+    test('dry forecast, near-RAW depletion: today decision is irrigate with litres', function () {
+      var q = heavyRainReq(); q.weather = mkWeather(7, 5, 0, 0); q.areaAcres = 2;
+      var r = I.recommend(q);
+      eq(r.today.decision, 'irrigate');
+      assert(r.today.depthMm > 0 && r.today.litres === Math.round(r.today.depthMm * 2 * 4046.86), 'litres');
+    });
+    test('wet soil: today decision is wait; comparison is labelled simulated', function () {
+      var q = heavyRainReq(); q.weather = mkWeather(7, 4, 0, 0); q.soilMoisturePct = 39;
+      var r = I.recommend(q);
+      eq(r.today.decision, 'wait');
+      assert(/simulated/.test(r.comparison.label), 'label');
+      eq(r.strategies.length, 3);
+    });
+    test('missing soil moisture is reported in missingInputs and assumptions', function () {
+      var q = heavyRainReq(); delete q.soilMoisturePct;
+      var r = I.recommend(q);
+      assert(r.missingInputs.indexOf('soilMoisturePct') >= 0, 'missingInputs');
+      assert(r.assumptions.length > 0, 'assumptions');
+    });
+    test('recommend works for all seeded farm plantings with fallback weather', function () {
+      A.data.farms.forEach(function (f) {
+        f.crops.forEach(function (c) {
+          var r = I.recommend({ cropKey: c.cropKey, sowingDate: c.sowingDate, soilType: f.soilType, areaAcres: c.areaAcres,
+            method: f.irrigationMethod, soilMoisturePct: c.soilMoisturePct, lastIrrigationDate: c.lastIrrigationDate });
+          assert(['irrigate', 'wait', 'delay_for_rain'].indexOf(r.today.decision) >= 0, 'decision');
+          eq(r.weatherSource, 'fallback');
+          eq(r.strategies[0].series.length, 7);
+        });
+      });
+    });
+    test('invalid crop throws a VALIDATION error', function () {
+      var code = null; try { I.recommend({ cropKey: 'nope', sowingDate: BASE, soilType: 'loam' }); } catch (e) { code = e.code; }
+      eq(code, 'VALIDATION');
+    });
+
+    /* ---- crop recommendation ---- */
+    test('rice typical input ranks rice in top 2', function () {
+      var r = C.recommend({ N: 80, P: 40, K: 40, temperature: 24, humidity: 82, ph: 6.5, rainfall: 230 });
+      var top2 = r.ranked.slice(0, 2).map(function (x) { return x.cropKey; });
+      assert(top2.indexOf('rice') >= 0, 'top2 = ' + top2.join(','));
+      eq(r.ranked.length, 5); eq(r.inputWarnings.length, 0);
+      eq(r.ranked[0].suitability, 'good');
+      assert(r.model.isMock === true, 'isMock');
+    });
+    test('out-of-domain pH gives an inputWarning', function () {
+      var r = C.recommend({ N: 80, P: 40, K: 40, temperature: 24, humidity: 82, ph: 11.5, rainfall: 230 });
+      var w = r.inputWarnings.filter(function (x) { return x.feature === 'ph'; });
+      assert(w.length === 1 && w[0].code === 'out_of_domain', 'ph warning');
+    });
+    test('croprec: missing value is flagged and scoring still works', function () {
+      var r = C.recommend({ N: 80, P: 40, K: 40, temperature: 24, humidity: 82, ph: 6.5 });
+      assert(r.inputWarnings.some(function (x) { return x.feature === 'rainfall' && x.code === 'missing'; }), 'missing warning');
+      assert(r.ranked.length === 5, 'ranked');
+    });
+    test('croprec: fit() is 1 inside range and decays linearly outside', function () {
+      eq(C.fit(5, [0, 10]), 1); near(C.fit(15, [0, 10]), 0.5, 1e-9); eq(C.fit(100, [0, 10]), 0);
+    });
+    test('croprec: weights sum to 1', function () {
+      var s = 0; for (var k in C.WEIGHTS) s += C.WEIGHTS[k]; near(s, 1, 1e-9);
+    });
+
+    /* ---- calendar ---- */
+    test('calendar: stage bands are contiguous and match stageDays', function () {
+      var c = A.data.cropsCatalog.tomato, cal = K.generate('tomato', '2026-03-01', { today: '2026-03-20' });
+      eq(cal.stages.length, 4);
+      eq(cal.stages[0].start, '2026-03-01');
+      for (var i = 1; i < 4; i++) eq(cal.stages[i].start, D.addDays(cal.stages[i - 1].end, 1), 'contiguous ' + i);
+      eq(D.diffDays(cal.stages[3].end, cal.stages[0].start) + 1, c.stageDays.reduce(function (a, b) { return a + b; }, 0));
+      near(cal.stages[2].kc, c.kcMid, 1e-9);
+    });
+    test('calendar: task statuses follow today / completedIds', function () {
+      var cal = K.generate('tomato', '2026-03-01', { today: '2026-03-20', completedIds: ['tomato:basal_fert'] });
+      var byId = {}; cal.tasks.forEach(function (t) { byId[t.id] = t; });
+      eq(byId['tomato:basal_fert'].status, 'done');
+      assert(cal.tasks.some(function (t) { return t.status === 'overdue'; }), 'some overdue');
+      assert(cal.tasks.some(function (t) { return t.status === 'upcoming'; }), 'some upcoming');
+      assert(cal.tasks.some(function (t) { return t.status === 'due'; }), 'some due');
+      cal.tasks.forEach(function (t) { assert(t.titleKey && t.title.en && t.date, 'task fields ' + t.id); });
+      for (var i = 1; i < cal.tasks.length; i++) assert(cal.tasks[i - 1].date <= cal.tasks[i].date, 'sorted');
+    });
+    test('calendar: crop without template uses _default and ends with harvest', function () {
+      var cal = K.generate('rice', '2026-06-15', { today: '2026-06-15' });
+      var last = cal.tasks[cal.tasks.length - 1];
+      eq(last.type, 'harvest');
+    });
+
+    /* ---- report ---- */
+    var failed = results.filter(function (r) { return !r.ok; }).length;
+    var summary = (results.length - failed) + '/' + results.length + ' passed' + (failed ? ', ' + failed + ' FAILED' : '');
+    if (typeof document !== 'undefined') {
+      var ul = document.getElementById('results');
+      results.forEach(function (r) {
+        var li = document.createElement('li');
+        li.className = r.ok ? 'pass' : 'fail';
+        li.textContent = (r.ok ? 'PASS  ' : 'FAIL  ') + r.name + (r.ok ? '' : '  -> ' + r.msg);
+        ul.appendChild(li);
+      });
+      var s = document.getElementById('summary');
+      s.textContent = summary; s.className = failed ? 'fail' : 'pass';
+      document.title = (failed ? 'FAIL ' : 'PASS ') + summary;
+    }
+    G.AgroNexTestResults = { results: results, failed: failed, summary: summary };
+  })();
+  </script>
+</body>
+</html>
