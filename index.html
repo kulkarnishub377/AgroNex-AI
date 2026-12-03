@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#022c22">
+  <meta name="description" content="AgroNex AI - smart farming decision support prototype (sample data)">
+  <title>AgroNex AI – Intelligent Agriculture. Smarter Decisions.</title>
+  <meta name="description" content="AI-assisted smart agriculture: crop disease detection, irrigation and crop recommendations, weather and farm planning in English, Hindi and Marathi.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:title" content="AgroNex AI">
+  <meta property="og:description" content="Intelligent Agriculture. Smarter Decisions.">
+  <meta property="og:image" content="assets/img/social-card.png">
+  <!-- Apply saved theme/lang before first paint (dark is the default) -->
+  <script>
+    (function () {
+      try {
+        var th = JSON.parse(localStorage.getItem('agronex_theme'));
+        if (th === 'light') document.documentElement.classList.remove('dark');
+        var lg = JSON.parse(localStorage.getItem('agronex_lang'));
+        if (lg === 'hi' || lg === 'mr' || lg === 'en') document.documentElement.setAttribute('lang', lg);
+      } catch (e) { /* default dark/en */ }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CDN libs (the app still loads without them; charts fall back to tables, layout falls back to theme.css) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: { extend: {
+          colors: {
+            brand: { DEFAULT: '#059669', dark: '#047857' }, accent: '#F59E0B',
+            bg: 'var(--bg)', surface: 'var(--surface)', surface2: 'var(--surface2)', ink: 'var(--text)', muted: 'var(--muted)', line: 'var(--border)'
+          },
+          fontFamily: { sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'], display: ['Outfit', 'Noto Sans Devanagari', 'sans-serif'] }
+        } }
+      };
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>AgroNex AI needs JavaScript enabled.</noscript>
+
+  <!-- Script order per docs/PLAN.md. Files not built yet simply 404 and are skipped. -->
+  <script src="js/core/namespace.js"></script>
+  <script src="js/core/config.js"></script>
+  <script src="js/core/util.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/i18n.js"></script>
+  <script src="js/i18n/en.js"></script>
+  <script src="js/i18n/hi.js"></script>
+  <script src="js/i18n/mr.js"></script>
+  <script src="js/data/users.js"></script>
+  <script src="js/data/farms.js"></script>
+  <script src="js/data/crops-catalog.js"></script>
+  <script src="js/data/soils.js"></script>
+  <script src="js/data/diseases.js"></script>
+  <script src="js/data/disease-history.js"></script>
+  <script src="js/data/weather-fallback.js"></script>
+  <script src="js/data/calendars.js"></script>
+  <script src="js/data/notifications.js"></script>
+  <script src="js/data/knowledge.js"></script>
+  <script src="js/data/admin-stats.js"></script>
+  <script src="js/data/chat-canned.js"></script>
+  <script src="js/engine/irrigation.js"></script>
+  <script src="js/engine/croprec.js"></script>
+  <script src="js/engine/calendar.js"></script>
+  <script src="js/engine/decision.js"></script>
+  <script src="js/api/http.js"></script>
+  <script src="js/api/mock/auth.js"></script>
+  <script src="js/api/mock/farms.js"></script>
+  <script src="js/api/mock/disease.js"></script>
+  <script src="js/api/mock/crop.js"></script>
+  <script src="js/api/mock/irrigation.js"></script>
+  <script src="js/api/mock/weather.js"></script>
+  <script src="js/api/mock/calendar.js"></script>
+  <script src="js/api/mock/assistant.js"></script>
+  <script src="js/api/mock/admin.js"></script>
+  <script src="js/api/mock/misc.js"></script>
+  <script src="js/api/api.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/charts.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/layout/shell.js"></script>
+  <script src="js/views/login.js"></script>
+  <script src="js/views/register.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/farms.js"></script>
+  <script src="js/views/farm-detail.js"></script>
+  <script src="js/views/disease.js"></script>
+  <script src="js/views/croprec.js"></script>
+  <script src="js/views/weather.js"></script>
+  <script src="js/views/irrigation.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/advisor.js"></script>
+  <script src="js/views/admin.js"></script>
+  <script src="js/views/chat.js"></script>
+  <script src="js/views/health.js"></script>
+  <script src="js/views/notifications.js"></script>
+  <script src="js/views/knowledge.js"></script>
+  <script src="js/views/notfound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
