@@ -13,7 +13,7 @@
   root.AgroNex.data.farms = [
     {
       id: 'farm_nashik', ownerId: 'user_farmer1', name: 'Patil Tomato Plot',
-      village: 'Pimpalgaon Baswant', district: 'Nashik', lat: 20.17, lon: 73.99,
+      village: 'Shrirampur', district: 'Ahilyanagar', lat: 19.62, lon: 74.65,
       areaAcres: 2.5, soilType: 'black', irrigationMethod: 'drip', waterSource: 'Well',
       soilTest: { N: 95, P: 42, K: 60, ph: 7.2, testedOn: dayStr(-200) },
       crops: [

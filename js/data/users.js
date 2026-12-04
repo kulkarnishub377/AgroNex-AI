@@ -14,7 +14,7 @@
     },
     {
       id: 'user_farmer1', name: 'Ramesh Patil', phone: '9999900001', role: 'farmer',
-      village: 'Pimpalgaon Baswant', district: 'Nashik', state: 'Maharashtra', preferredLang: 'mr',
+      village: 'Shrirampur', district: 'Ahilyanagar', state: 'Maharashtra', preferredLang: 'mr',
       createdAt: iso(60), password: 'demo123'
     }
   ];

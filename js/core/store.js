@@ -90,12 +90,35 @@
       });
       return seeded;
     },
+    /** Bring demo data saved by an older seed up to date (location of the sample farm and farmer).
+        Only touches records still holding the old seed values, so user edits are kept. */
+    migrateSeed: function () {
+      var ver = (AN.config && AN.config.SEED_VERSION) || 1;
+      if (S.get('seedVersion', 1) >= ver) return false;
+      var L = AN.config.DEFAULT_LOCATION, OLD = 'Pimpalgaon Baswant';
+      var farms = S.get('db.farms', null);
+      if (farms && farms.length) {
+        farms.forEach(function (f) {
+          if (f.id === 'farm_nashik' && f.village === OLD) { f.village = L.village; f.district = L.district; f.lat = L.lat; f.lon = L.lon; }
+        });
+        S.set('db.farms', farms);
+      }
+      var users = S.get('db.users', null);
+      var fix = function (u) { if (u && u.id === 'user_farmer1' && u.village === OLD) { u.village = L.village; u.district = L.district; } return u; };
+      if (users && users.length) { users.forEach(fix); S.set('db.users', users); }
+      var sess = S.get('session', null);
+      if (sess && sess.user) { fix(sess.user); S.set('session', sess); }
+      S.keys('cache.weather.').forEach(function (k) { S.remove(k); });
+      S.set('seedVersion', ver);
+      return true;
+    },
     /** Wipe demo databases, caches and session (keeps lang/theme), then re-seed. */
     resetDemo: function () {
       S.keys().forEach(function (k) {
         if (k.indexOf('db.') === 0 || k.indexOf('cache.') === 0 || k === 'session' || k === 'activeFarmId') S.remove(k);
       });
       S.seedIfEmpty();
+      S.set('seedVersion', (AN.config && AN.config.SEED_VERSION) || 1);
       if (AN.events) AN.events.emit('store:reset');
     }
   };

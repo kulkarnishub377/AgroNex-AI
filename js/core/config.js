@@ -46,6 +46,11 @@
     THUMB_QUALITY: 0.6,
     WEATHER_CACHE_MIN: 60,
 
+    // Default location: demo farm, weather without a farm, and new-farm form defaults.
+    DEFAULT_LOCATION: { village: 'Shrirampur', district: 'Ahilyanagar', state: 'Maharashtra', lat: 19.62, lon: 74.65 },
+    // Bump when seed data changes; app.js migrates existing browsers (see store.migrateSeed).
+    SEED_VERSION: 2,
+
     DEMO_ACCOUNTS: [
       { role: 'farmer', phone: '9999900001', password: 'demo123' },
       { role: 'admin', phone: '9999900000', password: 'admin123' }

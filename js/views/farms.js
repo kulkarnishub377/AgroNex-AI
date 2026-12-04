@@ -114,6 +114,10 @@
 
   fv.farmFormHtml = function (f) {
     f = f || {};
+    if (!f.id) { // new farm: prefill the default location (editable, and "Use my location" replaces it)
+      var L = (AN.config && AN.config.DEFAULT_LOCATION) || {};
+      f = Object.assign({ village: L.village, district: L.district, lat: L.lat, lon: L.lon }, f);
+    }
     var st = f.soilTest || {};
     var grid = function (a, b) { return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">' + a + b + '</div>'; };
     return '<form id="fm-farm-form" novalidate><div id="fm-form-banner"></div>' +

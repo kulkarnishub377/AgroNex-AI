@@ -62,9 +62,11 @@
       ui.card({ title: t('wx.chartTitle'), subtitle: t('wx.chartHint'), html: '<div id="wx-chart" aria-label="' + esc(t('wx.chartTitle')) + '"></div>' });
   }
 
+  function place(farm) { return farm ? [farm.village, farm.district].filter(Boolean).join(', ') : ''; }
+
   function shellHtml(farm, body, loading) {
     return '<div class="flex flex-wrap items-center justify-between gap-2 mb-3"><div><h1 class="text-2xl font-bold">' + esc(t('weather.title')) + '</h1>' +
-      '<p class="an-muted">' + esc(t('weather.subtitle', { farm: farm ? farm.name : '' })) + '</p></div>' +
+      '<p class="an-muted">' + esc(t('weather.subtitle', { farm: farm ? farm.name : '' })) + (place(farm) && place(farm) !== (farm && farm.name) ? ' · ' + esc(place(farm)) : '') + '</p></div>' +
       '<button type="button" class="an-btn an-btn-sm" data-action="refresh">' + ui.icon('refresh') + esc(t('weather.refresh')) + '</button></div>' +
       '<div id="wx-body">' + (loading ? ui.loading() : body) + '</div>';
   }
@@ -125,12 +127,15 @@
     render: function (el) {
       var farm = AN.shell && AN.shell.activeFarm ? AN.shell.activeFarm() : null;
       state.el = el; state.farm = farm;
-      if (!farm) {
-        el.innerHTML = '<h1 class="text-2xl font-bold mb-3">' + esc(t('weather.title')) + '</h1>' +
-          ui.emptyState({ icon: 'farm', title: t('common.noFarm'), text: t('farms.emptyText'), actionHtml: '<a class="an-btn an-btn-primary" href="#/farms">' + esc(t('dashboard.addFarm')) + '</a>' });
-        return;
+      var note = '';
+      if (!farm) { // no farm yet: show the default location so the page is still useful
+        var L = AN.config.DEFAULT_LOCATION;
+        farm = { name: L.village + ', ' + L.district, village: L.village, district: L.district, lat: L.lat, lon: L.lon };
+        state.farm = farm;
+        note = '<div class="an-banner an-banner-info" role="note">' + ui.icon('info') + '<div>' + esc(t('wx.defaultPlace')) +
+          ' <a href="#/farms">' + esc(t('dashboard.addFarm')) + '</a></div></div>';
       }
-      el.innerHTML = shellHtml(farm, '', true);
+      el.innerHTML = note + shellHtml(farm, '', true);
       state.unbind = U.bindActions(el, { refresh: function () { load(el, farm); } });
       return load(el, farm);
     },

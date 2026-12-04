@@ -36,7 +36,9 @@
 
   function boot() {
     var store = AN.store, shell = AN.shell;
+    var hadData = store.has('db.farms');
     store.seedIfEmpty();
+    if (hadData) store.migrateSeed(); else store.set('seedVersion', AN.config.SEED_VERSION || 1);
     AN.i18n.init();
     shell.applyTheme(store.get('theme', AN.config.DEFAULT_THEME));
     shell.mount(document.getElementById('app'));

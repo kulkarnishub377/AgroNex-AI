@@ -1,4 +1,4 @@
-/* AgroNex AI - offline weather fallback (Weather shape, Nashik area). SAMPLE numbers, not a real forecast. Dates start today. */
+/* AgroNex AI - offline weather fallback (Weather shape, Shrirampur, Ahilyanagar area). SAMPLE numbers, not a real forecast. Dates start today. */
 (function (root) {
   'use strict';
   root.AgroNex = root.AgroNex || {};
@@ -20,7 +20,7 @@
     [31, 19, 0, 5, 4.9, 11, 1]
   ];
   root.AgroNex.data.weatherFallback = {
-    location: { lat: 20.17, lon: 73.99, tz: 'Asia/Kolkata' },
+    location: { lat: 19.62, lon: 74.65, tz: 'Asia/Kolkata' },
     current: { temp: 27, humidity: 62, windKmh: 10, code: 1, isDay: true },
     daily: ROWS.map(function (r, i) {
       return { date: dayStr(i), tmax: r[0], tmin: r[1], rainMm: r[2], rainProbPct: r[3], et0Mm: r[4], windMaxKmh: r[5], code: r[6] };
