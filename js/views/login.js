@@ -15,8 +15,7 @@
       return '<button type="button" class="an-btn an-btn-sm" data-action="fillDemo" data-phone="' + esc(a.phone) + '" data-password="' + esc(a.password) +
         '" aria-label="' + esc(t('auth.demoFill', { label: label })) + '">' + ui.icon(a.role === 'admin' ? 'shield' : 'user') + '<span>' + esc(label) + '</span></button>';
     }).join(' ');
-    return '<div class="an-banner an-banner-info mt-4" role="note">' + ui.icon('info') + '<div>' + esc(t('auth.demoInsecure')) + '</div></div>' +
-      '<div class="mt-4"><h2 class="an-section-title">' + esc(t('auth.demoTitle')) + '</h2><p class="an-muted text-sm mb-2">' + esc(t('auth.demoHint')) + '</p>' +
+    return '<div class="mt-4"><h2 class="an-section-title">' + esc(t('auth.demoTitle')) + '</h2><p class="an-muted text-sm mb-2">' + esc(t('auth.demoHint')) + '</p>' +
       '<div class="flex flex-wrap gap-2">' + accts + '</div></div>';
   }
 
@@ -38,7 +37,7 @@
       var busy = false;
 
       function paint(vals, errs, topError) {
-        el.innerHTML = '<div class="an-auth"><section class="an-card"><h1 class="text-2xl font-bold mb-1" tabindex="-1">' + esc(t('auth.loginTitle')) + '</h1>' +
+        el.innerHTML = '<div class="an-auth">' + ui.authAside() + '<section class="an-card"><h1 class="text-2xl font-bold mb-1" tabindex="-1">' + esc(t('auth.loginTitle')) + '</h1>' +
           '<p class="an-muted mb-4">' + esc(t('auth.loginSubtitle')) + '</p>' +
           (next ? '<p class="an-muted text-xs mb-3">' + esc(t('auth.nextHint')) + '</p>' : '') +
           '<div id="login_form">' + formHtml(vals, errs, topError) + '</div><div id="login_demo">' + demoHtml() + '</div>' +

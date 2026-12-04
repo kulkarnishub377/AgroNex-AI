@@ -21,3 +21,4 @@ _site/
 # Downloaded datasets / eval data
 backend/data/
 backend/.jwt_secret
+.deck_tmp

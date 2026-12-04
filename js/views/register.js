@@ -40,7 +40,7 @@
           '<button type="submit" class="an-btn an-btn-primary w-full mt-2" id="reg_submit">' + esc(t('auth.registerBtn')) + '</button></form>';
       }
       function paint(vals, errs, top) {
-        el.innerHTML = '<div class="an-auth"><section class="an-card"><h1 class="text-2xl font-bold mb-1" tabindex="-1">' + esc(t('auth.registerTitle')) + '</h1>' +
+        el.innerHTML = '<div class="an-auth">' + ui.authAside() + '<section class="an-card"><h1 class="text-2xl font-bold mb-1" tabindex="-1">' + esc(t('auth.registerTitle')) + '</h1>' +
           '<p class="an-muted mb-4">' + esc(t('auth.registerSubtitle')) + '</p>' + form(vals, errs, top) +
           '<p class="mt-4 text-sm">' + esc(t('auth.haveAccount')) + ' <a href="#/login' + (next ? '?next=' + encodeURIComponent(next) : '') + '">' + esc(t('auth.loginLink')) + '</a></p></section></div>';
       }

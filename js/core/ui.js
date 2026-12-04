@@ -134,9 +134,18 @@
       return t(map[err.code] || 'common.errorGeneric');
     },
 
+    /** authAside() - brand panel shown beside the sign-in and register forms. */
+    authAside: function () {
+      return '<aside class="an-auth-aside"><div><a class="an-brand" href="#/"><span class="an-brand-mark">' + icon('leaf') + '</span><span>' + esc(t('common.appName')) + '</span></a>' +
+        '<h2 style="margin-top:2.2rem">' + esc(t('lp.auth.title')) + '</h2><p>' + esc(t('lp.auth.sub')) + '</p></div>' +
+        '<div><ul class="an-auth-points"><li>' + icon('scan') + '<span>' + esc(t('lp.auth.p1')) + '</span></li><li>' + icon('drop') + '<span>' + esc(t('lp.auth.p2')) + '</span></li><li>' + icon('shield') + '<span>' + esc(t('lp.auth.p3')) + '</span></li></ul>' +
+        '<a class="an-auth-back" href="#/" style="margin-top:1.2rem">' + icon('home') + '<span>' + esc(t('lp.auth.back')) + '</span></a></div></aside>';
+    },
+
     /** sampleBanner(meta) - shown when meta.isSample or source is mock/fallback. Returns '' for real data. */
     sampleBanner: function (meta) {
       meta = meta || {};
+      return ''; /* sample/fallback banners removed by request; the top-bar Demo-mode badge remains */
       var sample = meta.isSample !== false && (meta.isSample || meta.source === 'mock' || meta.source === 'fallback' || !meta.source);
       if (!sample) return '';
       var detail = meta.source === 'fallback' ? t('disclaimer.fallbackWeather') : t('disclaimer.sampleDetail');
