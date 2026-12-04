@@ -100,7 +100,6 @@
     var banner = ui.sampleBanner(env.meta);
     if (!banner && fl.isSample) banner = ui.sampleBanner({ isSample: true, source: fl.fallbackWeather ? 'fallback' : 'mock' });
     var h = banner;
-    if (fl.sampleDiseaseModel) h += '<div class="an-banner an-banner-info" role="note">' + ui.icon('info') + '<div>' + esc(t('fm.sampleScanNote')) + '</div></div>';
     h += '<div class="an-grid an-grid-3 mb-4">' +
       '<div class="an-stat"><div class="an-stat-label">' + esc(t('advisor.overallConfidence')) + '</div>' + ui.confidenceMeter(r.overallConfidence || 0) +
       '<div class="an-stat-hint">' + esc(t('fm.completeness', { pct: Math.round((r.completeness || 0) * 100) })) + '</div></div>' +

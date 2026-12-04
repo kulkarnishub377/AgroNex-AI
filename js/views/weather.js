@@ -54,7 +54,6 @@
     var w = env.data, fb = isFallback(env);
     var src = ui.sourceTag({ name: fb ? t('weather.sourceFallback') : t('weather.sourceLive'), fetchedAt: w.fetchedAt });
     return ui.sampleBanner(env.meta) +
-      (fb && !(env.meta && (env.meta.isSample || env.meta.source === 'fallback')) ? '<div class="an-banner an-banner-sample" role="note">' + ui.icon('info') + '<div>' + esc(t('weather.sourceFallback')) + '</div></div>' : '') +
       '<div class="mb-3">' + src + '</div>' +
       ui.card({ title: t('weather.current'), html: currentTiles(w) }) +
       '<div class="mt-4"></div>' +

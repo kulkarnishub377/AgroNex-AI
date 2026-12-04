@@ -58,7 +58,7 @@
     render: function (el) {
       dead = false; host = el;
       el.innerHTML = '<div class="flex flex-wrap items-center gap-2 mb-4"><h1 tabindex="-1">' + esc(t('stub.notifications.title')) + '</h1>' + ui.badge(t('common.preview'), 'info') + '</div>' +
-        '<div class="an-banner an-banner-info" role="note">' + ui.icon('info') + '<div>' + esc(t('stub.previewNote')) + '</div></div><div id="nt-body"></div>';
+        '<div id="nt-body"></div>';
       unbind = U.bindActions(el, {
         retry: function () { load(); },
         markRead: function (b) { mark([b.getAttribute('data-id')]); },

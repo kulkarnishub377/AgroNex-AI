@@ -76,7 +76,6 @@
     render: function (el) {
       dead = false; host = el; busy = false;
       el.innerHTML = '<div class="flex flex-wrap items-center gap-2"><h1 tabindex="-1">' + esc(t('fm.chat.title')) + '</h1>' + ui.badge(t('common.preview'), 'info') + '</div>' +
-        '<div class="an-banner an-banner-info mt-2" role="note">' + ui.icon('info') + '<div>' + esc(t('stub.previewNote')) + ' ' + esc(t('fm.chat.previewNote')) + '</div></div>' +
         '<div class="an-card"><div id="ch-log" style="min-height:14rem;max-height:55vh;overflow-y:auto" aria-live="polite"></div>' +
         '<div id="ch-chips" class="flex flex-wrap gap-2 my-2"></div>' +
         '<form class="flex gap-2" data-action="send" autocomplete="off"><label class="sr-only" for="ch-input">' + esc(t('stub.chat.placeholder')) + '</label>' +

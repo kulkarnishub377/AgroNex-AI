@@ -50,7 +50,6 @@
     render: function (el) {
       dead = false; host = el; filter = { q: '', cat: '' };
       el.innerHTML = '<div class="flex flex-wrap items-center gap-2 mb-4"><h1 tabindex="-1">' + esc(t('stub.knowledge.title')) + '</h1>' + ui.badge(t('common.preview'), 'info') + '</div>' +
-        '<div class="an-banner an-banner-info" role="note">' + ui.icon('info') + '<div>' + esc(t('fm.kb.note')) + '</div></div>' +
         '<div class="an-grid an-grid-2 mb-4">' +
         ui.formField({ id: 'kb-q', name: 'q', label: t('stub.knowledge.search'), type: 'search', attrs: 'data-action="search" data-on="input"' }) +
         ui.formField({ id: 'kb-cat', name: 'cat', label: t('fm.kb.category'), type: 'select', value: '', attrs: 'data-action="category"',

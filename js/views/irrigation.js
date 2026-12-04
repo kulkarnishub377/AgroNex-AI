@@ -171,7 +171,6 @@
     var missing = (r.missingInputs || []).map(function (k) { return AN.i18n.has('irr.missing.' + k) ? t('irr.missing.' + k) : k; });
     var fb = r.weatherSource === 'fallback';
     return ui.sampleBanner(env.meta) +
-      (fb ? '<div class="an-banner an-banner-sample" role="note">' + ui.icon('info') + '<div>' + esc(t('disclaimer.fallbackWeather')) + '</div></div>' : '') +
       todayCard(r) + '<div class="mt-4"></div>' + strategyTable(r) + '<div class="mt-4"></div>' +
       ui.card({ title: t('irrigation.chartTitle'), html: '<div id="irr-chart" aria-label="' + esc(t('irrigation.chartTitle')) + '"></div>' }) + '<div class="mt-4"></div>' +
       ui.card({

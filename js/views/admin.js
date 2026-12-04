@@ -20,7 +20,7 @@
     var langs = Object.keys(s.languages || {});
     var total = days.reduce(function (a, d) { return a + (d.count || 0); }, 0);
     var sample = s.sampleOnly || (env.meta && env.meta.isSample);
-    var h = (sample ? '<div class="an-banner an-banner-sample" role="note">' + ui.icon('info') + '<div><strong>' + esc(t('disclaimer.sample')) + '</strong> ' + esc(t('admin.sampleOnly')) + '</div></div>' : '');
+    var h = '';
     h += '<div class="an-grid an-grid-4 mb-4">' +
       ui.statTile({ label: t('admin.users'), value: U.formatNumber(s.users, { maximumFractionDigits: 0 }), icon: 'user' }) +
       ui.statTile({ label: t('admin.farms'), value: U.formatNumber(s.farms, { maximumFractionDigits: 0 }), icon: 'farm' }) +

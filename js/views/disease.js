@@ -49,7 +49,6 @@
 
   function pageHtml(selectedCrop) {
     return '<h1 class="text-2xl font-bold">' + esc(t('disease.title')) + '</h1><p class="an-muted mb-3">' + esc(t('disease.subtitle')) + '</p>' +
-      '<div class="an-banner an-banner-sample" role="note">' + ui.icon('alert') + '<div><strong>' + esc(t('disclaimer.notDiagnosis')) + '</strong> ' + esc(t('disease.notDiagnosis')) + '</div></div>' +
       '<div class="an-grid an-grid-2">' +
       ui.card({
         title: t('disease.upload'),
@@ -125,8 +124,7 @@
           (inconclusive ? '<div class="an-banner an-banner-error" role="note">' + ui.icon('alert') + '<div>' + esc(t('disclaimer.lowConfidence')) + '</div></div>' : '') +
           ui.reasoningList(expl, t('disease.explanation')) + advicePanels(p.advice) +
           '<div class="mt-3"><button type="button" class="an-btn an-btn-sm" data-action="compare-current">' + esc(t('dz.compare')) + '</button></div><div id="dz-compare-current" class="mt-2"></div>',
-        footerHtml: '<div class="an-banner an-banner-sample" role="note">' + ui.icon('info') + '<div><strong>' + esc(t('disclaimer.notDiagnosis')) + '</strong> ' + esc(p.disclaimer || t('disease.notDiagnosis')) + ' ' + esc(t('disclaimer.notAgronomic')) + '</div></div>' +
-          '<p class="an-muted text-xs mt-2">' + esc(t('common.confidenceCapped')) + '</p>'
+        footerHtml: '<p class="an-muted text-xs">' + esc(t('common.confidenceCapped')) + '</p>'
       });
   }
 
