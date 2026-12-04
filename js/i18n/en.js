@@ -248,6 +248,7 @@ AgroNex.i18n.register('en', {
   'disease.imageType': 'Please choose a JPG or PNG image.',
   'disease.notDiagnosis': 'This is a possible match, not a diagnosis. Confirm with a local agriculture officer before spraying.',
   'disease.model': 'Model',
+  'crop.modelRuleBased': 'Rule-based estimate from typical crop ranges (sample)',
   'disease.sampleModel': 'Sample model - results are not real predictions',
   'disease.scanAnother': 'Scan another leaf',
   'disease.saved': 'Scan saved to history',

@@ -248,6 +248,7 @@ AgroNex.i18n.register('mr', {
   'disease.imageType': 'कृपया JPG किंवा PNG प्रतिमा निवडा.',
   'disease.notDiagnosis': 'ही फक्त संभाव्य जुळणी आहे, निदान नाही. फवारणीपूर्वी स्थानिक कृषी अधिकाऱ्याकडून खात्री करा.',
   'disease.model': 'मॉडेल',
+  'crop.modelRuleBased': 'सामान्य पीक श्रेणींवर आधारित नियम-आधारित अंदाज (नमुना)',
   'disease.sampleModel': 'नमुना मॉडेल - निकाल खरे अंदाज नाहीत',
   'disease.scanAnother': 'दुसरे पान तपासा',
   'disease.saved': 'तपासणी इतिहासात जतन केली',

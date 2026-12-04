@@ -2,7 +2,9 @@
 
 **Intelligent Agriculture. Smarter Decisions.**
 
-A software-only, AI-assisted smart-agriculture and farmer decision-support platform (English / हिन्दी / मराठी). Built as an MCA research project for the SPPU Avishkar research convention, on top of the earlier [JalTantra](reference/JalTantra) prototype.
+**Live demo:** <https://shubhamkulkarni.me/AgroNex-AI/> (demo mode, sample results) · **Slides:** [docs/presentation/AgroNex_AI_Presentation_v4.pptx](docs/presentation/AgroNex_AI_Presentation_v4.pptx)
+
+A software-only, AI-assisted smart-agriculture and farmer decision-support platform (English / हिन्दी / मराठी). Built as a research project on top of the earlier [JalTantra](reference/JalTantra) prototype.
 
 > **Prototype notice.** Results from the disease and crop models are decision-support estimates, not diagnoses or guarantees. Irrigation figures are *simulated estimates*, not measured water savings. While a model is not installed the app shows clearly labelled **sample** results.
 
@@ -108,7 +110,7 @@ This is an active build. See [docs/PLAN.md](docs/PLAN.md) for the task list. Upd
 | Backend: auth, farms, crops (SQLite) | Built, tested |
 | Backend: weather, irrigation, crop rules, decision, assistant, notifications, admin | Built, 90 backend tests pass |
 | Backend: disease CNN + crop Random Forest | Built; real models downloaded and evaluated (below) |
-| Front end: shell, i18n (en/hi/mr), demo mode, all 17 pages | Written; scripts load cleanly and logic is node-tested, **not yet checked in a real browser** |
+| Front end: shell, i18n (en/hi/mr), demo mode, all 17 pages | Built; live on GitHub Pages in demo mode, checked in the browser (screenshots in `assets/img/screens/`) |
 | Marketplace, schemes, expert role, IoT | Future work |
 
 ### Measured model results

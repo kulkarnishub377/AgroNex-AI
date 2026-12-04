@@ -112,7 +112,7 @@
     return banner + inputWarningList(d.inputWarnings) +
       (missing ? '<p class="an-muted text-sm mb-2">' + esc(t('cr.noGuess')) + '</p>' : '') +
       ui.card({
-        title: t('crop.results'), subtitle: d.model ? t('disease.model') + ': ' + d.model.name + ' ' + (d.model.version || '') : '',
+        title: t('crop.results'), subtitle: d.model ? t('disease.model') + ': ' + (d.model.isMock ? t('crop.modelRuleBased') : d.model.name + ' ' + (d.model.version || '')) : '',
         html: ranked.length ? '<ol style="padding:0;margin:0">' + ranked.map(rankCard).join('') + '</ol>' : ui.emptyState({ icon: 'sprout', title: t('common.notAvailable') }),
         footerHtml: '<p class="an-muted text-sm">' + esc(d.disclaimer || t('crop.disclaimer')) + '</p><p class="an-muted text-sm">' + esc(t('crop.disclaimer')) + '</p>'
       });

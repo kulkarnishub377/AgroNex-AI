@@ -248,6 +248,7 @@ AgroNex.i18n.register('hi', {
   'disease.imageType': 'कृपया JPG या PNG चित्र चुनें।',
   'disease.notDiagnosis': 'यह केवल संभावित मिलान है, निदान नहीं। छिड़काव से पहले स्थानीय कृषि अधिकारी से पुष्टि करें।',
   'disease.model': 'मॉडल',
+  'crop.modelRuleBased': 'सामान्य फसल सीमाओं पर आधारित नियम-आधारित अनुमान (नमूना)',
   'disease.sampleModel': 'नमूना मॉडल - नतीजे असली पूर्वानुमान नहीं हैं',
   'disease.scanAnother': 'दूसरी पत्ती जाँचें',
   'disease.saved': 'जाँच इतिहास में सहेजी गई',
