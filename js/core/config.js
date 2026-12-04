@@ -8,7 +8,7 @@
     STORAGE_PREFIX: 'agronex_',
     VIEW_SELECTOR: '#app-view',
     DEFAULT_LANG: 'en',
-    DEFAULT_THEME: 'dark',
+    DEFAULT_THEME: 'light',
     LANGS: [
       { code: 'en', short: 'EN', name: 'English', locale: 'en-IN' },
       { code: 'hi', short: 'हिं', name: 'हिन्दी', locale: 'hi-IN' },

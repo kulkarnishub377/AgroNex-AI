@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#022c22">
+  <meta name="theme-color" content="#1b2a41">
   <meta name="description" content="AgroNex AI - smart farming decision support prototype (sample data)">
   <title>AgroNex AI – Intelligent Agriculture. Smarter Decisions.</title>
   <meta name="description" content="AI-assisted smart agriculture: crop disease detection, irrigation and crop recommendations, weather and farm planning in English, Hindi and Marathi.">
@@ -29,7 +29,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- CDN libs (the app still loads without them; charts fall back to tables, layout falls back to theme.css) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -39,16 +39,17 @@
         darkMode: 'class',
         theme: { extend: {
           colors: {
-            brand: { DEFAULT: '#059669', dark: '#047857' }, accent: '#F59E0B',
+            brand: { DEFAULT: '#3f8f1f', dark: '#2f7a16' }, accent: '#f5b301',
             bg: 'var(--bg)', surface: 'var(--surface)', surface2: 'var(--surface2)', ink: 'var(--text)', muted: 'var(--muted)', line: 'var(--border)'
           },
-          fontFamily: { sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'], display: ['Outfit', 'Noto Sans Devanagari', 'sans-serif'] }
+          fontFamily: { sans: ['Figtree', 'Noto Sans Devanagari', 'sans-serif'], display: ['Bricolage Grotesque', 'Noto Sans Devanagari', 'sans-serif'] }
         } }
       };
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
   <div id="app"></div>
@@ -66,6 +67,7 @@
   <script src="js/i18n/ext-api.js"></script>
   <script src="js/i18n/ext-tools.js"></script>
   <script src="js/i18n/ext-farmer.js"></script>
+  <script src="js/i18n/ext-landing.js"></script>
   <script src="js/data/users.js"></script>
   <script src="js/data/farms.js"></script>
   <script src="js/data/crops-catalog.js"></script>
@@ -98,6 +100,7 @@
   <script src="js/core/charts.js"></script>
   <script src="js/core/router.js"></script>
   <script src="js/layout/shell.js"></script>
+  <script src="js/views/landing.js"></script>
   <script src="js/views/login.js"></script>
   <script src="js/views/register.js"></script>
   <script src="js/views/dashboard.js"></script>

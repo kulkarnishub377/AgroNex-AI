@@ -69,7 +69,7 @@
       if (started) return;
       started = true;
       g.addEventListener('hashchange', function () { resolve(); });
-      if (!g.location.hash) g.history.replaceState(null, '', g.location.href.split('#')[0] + '#' + (AN.config.DEFAULT_ROUTE || '/'));
+      if (!g.location.hash) g.history.replaceState(null, '', g.location.href.split('#')[0] + '#/');
       resolve();
     }
   };

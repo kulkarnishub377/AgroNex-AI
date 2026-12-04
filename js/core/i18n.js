@@ -26,6 +26,8 @@
       for (var i = 0; i < cfg.LANGS.length; i++) if (cfg.LANGS[i].code === lang) return cfg.LANGS[i].locale;
       return 'en-IN';
     },
+    /** Translate into a specific language regardless of the active one (falls back to en). */
+    tIn: function (code, key) { var d = dicts[code]; return (d && d[key] !== undefined) ? d[key] : (dicts.en && dicts.en[key] !== undefined ? dicts.en[key] : key); },
     keys: function (code) { return Object.keys(dicts[code] || {}); },
     has: function (key) { return !!((dicts[lang] && dicts[lang][key] !== undefined) || (dicts.en && dicts.en[key] !== undefined)); },
 

@@ -52,7 +52,7 @@
       var dark = name !== 'light';
       document.documentElement.classList.toggle('dark', dark);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', dark ? '#022c22' : '#f3faf6');
+      if (m) m.setAttribute('content', dark ? '#0f172a' : '#f4f7fb');
     },
     toggleTheme: function () {
       var next = theme() === 'dark' ? 'light' : 'dark';
@@ -135,7 +135,7 @@
       var done = function () {
         AN.store.setSession(null);
         ui.toast(t('auth.loggedOut'), 'info');
-        AN.router.navigate(AN.config.LOGIN_ROUTE, { replace: true });
+        AN.router.navigate('/', { replace: true });
       };
       if (AN.api && AN.api.auth && AN.api.auth.logout) {
         Promise.resolve(AN.api.auth.logout()).then(done, done);
@@ -210,19 +210,19 @@
 
     renderFooter: function () {
       var f = document.getElementById('an-footer');
-      if (f) f.textContent = t('disclaimer.footer');
+      if (f) { f.textContent = ''; f.hidden = true; }
     },
 
     /** Toggle chrome: 'auth' hides sidebar/farm selector/user menu (login, register). */
     setLayout: function (layout) {
       var s = document.getElementById('an-shell');
-      if (s) s.setAttribute('data-layout', layout === 'auth' ? 'auth' : 'app');
+      if (s) s.setAttribute('data-layout', layout === 'auth' || layout === 'landing' ? layout : 'app');
     }
   };
 
   AN.events.on('route', function (r) {
     var u = user();
-    Shell.setLayout(!u || (r.def && r.def.layout === 'auth') ? 'auth' : 'app');
+    Shell.setLayout(r.def && r.def.layout === 'landing' ? 'landing' : (!u || (r.def && r.def.layout === 'auth') ? 'auth' : 'app'));
     Shell.renderSidebar();
     Shell.renderTopbar();
     Shell.toggleMenu(false);

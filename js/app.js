@@ -6,7 +6,7 @@
 
   function registerRoutes() {
     var r = AN.router;
-    r.register('/', { redirect: '/dashboard' });
+    r.register('/', { view: 'landing', layout: 'landing', titleKey: 'lp.title' });
     r.register('/login', { view: 'login', guestOnly: true, layout: 'auth', titleKey: 'nav.login' });
     r.register('/register', { view: 'register', guestOnly: true, layout: 'auth', titleKey: 'nav.register' });
     r.register('/dashboard', { view: 'dashboard', auth: true, titleKey: 'nav.dashboard' });
