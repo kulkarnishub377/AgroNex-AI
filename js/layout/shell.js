@@ -149,11 +149,19 @@
       Shell.setBanner(bannerHtml);
     },
 
+    /** Initials avatar for a user. */
+    avatar: function (u) {
+      var parts = String((u && u.name) || '?').trim().split(/\s+/);
+      var ini = (parts[0] || '?').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '');
+      return '<span class="an-avatar" aria-hidden="true">' + esc(ini.toUpperCase()) + '</span>';
+    },
+
     renderSidebar: function () {
       var sb = document.getElementById('an-sidebar');
       if (!sb) return;
       var u = user(), cur = AN.router.current();
-      var h = '<a class="an-brand" href="#/dashboard"><span class="an-brand-mark">' + ui.icon('leaf') + '</span><span>' + esc(t('common.appName')) + '</span></a>' +
+      var h = '<div class="an-side-top"><a class="an-brand" href="#/dashboard"><span class="an-brand-mark">' + ui.icon('leaf') + '</span><span>' + esc(t('common.appName')) + '</span></a>' +
+        '<button type="button" class="an-side-close" data-action="closeMenu" aria-label="' + esc(t('common.close')) + '">' + ui.icon('close') + '</button></div>' +
         '<nav aria-label="' + esc(t('nav.main')) + '">';
       NAV.forEach(function (grp) {
         if (grp.roles && (!u || grp.roles.indexOf(u.role) < 0)) return;
@@ -164,6 +172,13 @@
             '<span>' + esc(t(it.key)) + '</span>' + (it.preview ? '<span class="an-badge an-badge-info">' + esc(t('common.preview')) + '</span>' : '') + '</a>';
         });
       });
+      if (u) {
+        h += '</nav><div class="an-side-foot"><div class="an-account">' + Shell.avatar(u) + '<span class="an-account-text"><strong>' + esc(u.name) + '</strong><small>' + esc(t('auth.role.' + u.role)) + '</small></span></div>' +
+          '<div class="an-side-actions"><button type="button" class="an-side-btn" data-action="resetDemo">' + ui.icon('refresh') + '<span>' + esc(t('common.resetDemo')) + '</span></button>' +
+          '<button type="button" class="an-side-btn" data-action="logout">' + ui.icon('logout') + '<span>' + esc(t('common.logout')) + '</span></button></div></div>';
+        sb.innerHTML = h;
+        return;
+      }
       sb.innerHTML = h + '</nav>';
     },
 
@@ -171,7 +186,7 @@
       var tb = document.getElementById('an-topbar');
       if (!tb) return;
       var u = user(), lang = AN.i18n.getLang();
-      var h = '<button type="button" id="an-menu-btn" class="an-btn an-btn-ghost an-menu-btn" data-action="openMenu" aria-controls="an-sidebar" aria-expanded="false" aria-label="' + esc(t('nav.menu')) + '">' + ui.icon('menu') + '</button>';
+      var h = '<button type="button" id="an-menu-btn" class="an-icon-btn an-menu-btn" data-action="openMenu" aria-controls="an-sidebar" aria-expanded="false" aria-label="' + esc(t('nav.menu')) + '">' + ui.icon('menu') + '</button>';
       if (!u) h += '<a class="an-brand" href="#/login" style="padding:0"><span class="an-brand-mark">' + ui.icon('leaf') + '</span><span>' + esc(t('common.appName')) + '</span></a>';
 
       // farm selector (app layout only)
@@ -179,16 +194,16 @@
       if (u) {
         var farms = Shell.myFarms(), af = Shell.activeFarm();
         if (farms.length) {
-          h += '<label class="sr-only" for="an-farm-select">' + esc(t('common.selectFarm')) + '</label><select id="an-farm-select" class="an-select" style="width:auto;max-width:14rem;min-height:2.2rem">' +
-            farms.map(function (f) { return '<option value="' + esc(f.id) + '"' + (af && af.id === f.id ? ' selected' : '') + '>' + esc(f.name) + '</option>'; }).join('') + '</select>';
+          h += '<label class="an-farm-pick">' + ui.icon('farm') + '<span class="sr-only">' + esc(t('common.selectFarm')) + '</span><select id="an-farm-select">' +
+            farms.map(function (f) { return '<option value="' + esc(f.id) + '"' + (af && af.id === f.id ? ' selected' : '') + '>' + esc(f.name) + '</option>'; }).join('') + '</select></label>';
         } else h += '<span class="an-muted text-sm">' + esc(t('common.noFarm')) + '</span>';
       }
-      h += '</div><div class="flex-1"></div>';
+      h += '</div><div class="an-topbar-spacer"></div>';
 
       // backend mode indicator
       h += mode === 'remote'
-        ? '<span class="an-badge an-badge-ok" title="' + esc(t('common.backendOnline')) + '">' + esc(t('common.backendOnline')) + '</span>'
-        : '<span class="an-badge an-badge-warn" title="' + esc(t('common.demoModeHint')) + '">' + esc(t('common.demoMode')) + '</span>';
+        ? '<span class="an-mode an-mode-live" title="' + esc(t('common.backendOnline')) + '"><i aria-hidden="true"></i><span>' + esc(t('common.backendOnline')) + '</span></span>'
+        : '<span class="an-mode an-mode-demo" title="' + esc(t('common.demoModeHint')) + '"><i aria-hidden="true"></i><span>' + esc(t('common.demoMode')) + '</span></span>';
 
       // language
       h += '<div class="an-seg" role="group" aria-label="' + esc(t('common.language')) + '">' + AN.config.LANGS.map(function (l) {
@@ -197,13 +212,13 @@
 
       // theme
       var dark = theme() === 'dark';
-      h += '<button type="button" class="an-btn an-btn-ghost" data-action="toggleTheme" aria-label="' + esc(t('common.toggleTheme')) + '" title="' + esc(dark ? t('common.themeLight') : t('common.themeDark')) + '">' + ui.icon(dark ? 'sun' : 'moon') + '</button>';
+      h += '<button type="button" class="an-icon-btn" data-action="toggleTheme" aria-label="' + esc(t('common.toggleTheme')) + '" title="' + esc(dark ? t('common.themeLight') : t('common.themeDark')) + '">' + ui.icon(dark ? 'sun' : 'moon') + '</button>';
 
       // user
       if (u) {
-        h += '<span class="an-topbar-app flex items-center gap-2"><span class="text-sm hidden sm:inline" title="' + esc(t('auth.role.' + u.role)) + '">' + ui.icon('user') + ' ' + esc(u.name) + '</span>' +
-          '<button type="button" class="an-btn an-btn-sm" data-action="resetDemo" title="' + esc(t('common.resetDemo')) + '">' + ui.icon('refresh') + '<span class="sr-only">' + esc(t('common.resetDemo')) + '</span></button>' +
-          '<button type="button" class="an-btn an-btn-sm" data-action="logout">' + ui.icon('logout') + '<span>' + esc(t('common.logout')) + '</span></button></span>';
+        h += '<span class="an-topbar-app an-topbar-user"><span class="an-account an-account-top" title="' + esc(t('auth.role.' + u.role)) + '">' + Shell.avatar(u) +
+          '<span class="an-account-text"><strong>' + esc(u.name) + '</strong><small>' + esc(t('auth.role.' + u.role)) + '</small></span></span>' +
+          '<button type="button" class="an-icon-btn" data-action="logout" title="' + esc(t('common.logout')) + '">' + ui.icon('logout') + '<span class="sr-only">' + esc(t('common.logout')) + '</span></button></span>';
       }
       tb.innerHTML = h;
     },
