@@ -8,7 +8,7 @@
 
   var SOILS = ['black', 'red', 'alluvial', 'sandy', 'loam', 'clay_loam'];
   var METHODS = ['drip', 'sprinkler', 'flood'];
-  var STRAT_COLORS = { fixed: '#c96a08', threshold: '#027bb5', weather_aware: '#1c6b46' };
+  var STRAT_COLORS = { fixed: 2, threshold: 3, weather_aware: 1 }; // --chart-N in theme.css
   var LABEL_EXACT = 'simulated estimate, not measured savings';
   var S = { unbind: null, chart: null, token: 0, farm: null, values: null };
 
@@ -144,7 +144,7 @@
     var tbl = ui.table({
       caption: t('irrigation.strategies'),
       columns: [
-        { key: 'id', label: t('irrigation.strategies'), render: function (x) { return '<span style="color:' + (STRAT_COLORS[x.id] || 'inherit') + '" aria-hidden="true">■</span> ' + esc(t('irrigation.strategy.' + x.id)); } },
+        { key: 'id', label: t('irrigation.strategies'), render: function (x) { return '<span style="color:' + (STRAT_COLORS[x.id] ? 'var(--chart-' + STRAT_COLORS[x.id] + ')' : 'inherit') + '" aria-hidden="true">■</span> ' + esc(t('irrigation.strategy.' + x.id)); } },
         { key: 'totalIrrigationMm', label: t('irrigation.totalMm'), align: 'right', render: function (x) { return esc(num(x.totalIrrigationMm)) + '<div class="an-muted text-xs">' + esc(num(x.litres, 0)) + ' ' + esc(t('common.litres')) + (x.grossLitres ? '<br>' + esc(t('irr.toPump', { n: num(x.grossLitres, 0) })) : '') + '</div>'; } },
         { key: 'events', label: t('irrigation.events'), align: 'right', render: function (x) { return esc(num(x.events, 0)); } },
         { key: 'stressDays', label: t('irrigation.stressDays'), align: 'right', render: function (x) { return x.stressDays > 0 ? ui.badge(num(x.stressDays, 0), 'warn') : esc(num(x.stressDays, 0)); } },
@@ -192,9 +192,9 @@
     var th = AN.charts.theme();
     var labels = r.strategies[0].series.map(function (p) { return U.formatDate(p.date, { day: 'numeric', month: 'short' }); });
     var datasets = r.strategies.map(function (s) {
-      return { label: t('irrigation.strategy.' + s.id), color: STRAT_COLORS[s.id], data: s.series.map(function (p) { return p.depletionMm; }) };
+      return { label: t('irrigation.strategy.' + s.id), color: th.palette[STRAT_COLORS[s.id] - 1], data: s.series.map(function (p) { return p.depletionMm; }) };
     });
-    datasets.push({ label: 'RAW (' + t('common.mm') + ')', color: th.dark ? '#fb923c' : '#bd3813', data: labels.map(function () { return r.today.rawMm; }) });
+    datasets.push({ label: 'RAW (' + t('common.mm') + ')', color: th.palette[3], data: labels.map(function () { return r.today.rawMm; }) });
     S.chart = AN.charts.line(host, { labels: labels, datasets: datasets, yTitle: t('irrigation.depletion'), ariaLabel: t('irrigation.chartTitle') });
     if (S.chart && S.chart.data) {
       var ds = S.chart.data.datasets[S.chart.data.datasets.length - 1];

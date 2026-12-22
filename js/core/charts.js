@@ -4,8 +4,8 @@
   var AN = g.AgroNex, U = AN.util, esc = U.escapeHtml;
   var registry = [];
 
-  var LIGHT_PALETTE = ['#1f6f4a', '#d97706', '#0284c7', '#7c3aed', '#e11d48', '#0d9488', '#ea580c', '#4f46e5'];
-  var DARK_PALETTE = ['#34b67a', '#f59e0b', '#38bdf8', '#a78bfa', '#fb7185', '#2dd4bf', '#fb923c', '#818cf8'];
+  // Same values as --chart-1..6 in theme.css, used only if the stylesheet is missing.
+  var FALLBACK = ['#0b7a4b', '#c07d00', '#1d6fb8', '#b3243f', '#7a5bd0', '#0f9f97'];
 
   function isDark() { return typeof document !== 'undefined' && document.documentElement.classList.contains('dark'); }
   function cssVar(name, fallback) {
@@ -31,10 +31,10 @@
     var dark = isDark();
     return {
       dark: dark,
-      palette: dark ? DARK_PALETTE : LIGHT_PALETTE,
-      text: cssVar('--chart-text', dark ? '#c2d4c9' : '#3d4e44'),
-      grid: cssVar('--chart-grid', dark ? 'rgba(194,212,201,.12)' : 'rgba(22,33,26,.09)'),
-      surface: cssVar('--chart-surface', dark ? '#131f19' : '#ffffff')
+      palette: FALLBACK.map(function (c, i) { return cssVar('--chart-' + (i + 1), c); }),
+      text: cssVar('--chart-text', dark ? '#ccd3de' : '#333c4d'),
+      grid: cssVar('--chart-grid', dark ? 'rgba(204,211,222,.13)' : 'rgba(32,36,47,.1)'),
+      surface: cssVar('--chart-surface', dark ? '#1a1f29' : '#ffffff')
     };
   }
 
@@ -103,7 +103,7 @@
   }
 
   AN.charts = {
-    PALETTE: LIGHT_PALETTE,
+    PALETTE: FALLBACK,
     theme: theme,
     line: function (c, spec) { return create(c, 'line', spec); },
     bar: function (c, spec) { return create(c, 'bar', spec); },

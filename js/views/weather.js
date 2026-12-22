@@ -86,17 +86,17 @@
     var ch = AN.charts.bar(host, {
       labels: labels, ariaLabel: t('wx.chartTitle'),
       datasets: [
-        { label: t('weather.rain') + ' (' + t('common.mm') + ')', data: col('rainMm'), color: th.dark ? '#38bdf8' : '#027bb5' },
-        { label: t('weather.et0') + ' (' + t('common.mm') + ')', data: col('et0Mm'), color: th.dark ? '#a78bfa' : '#7c3aed' },
-        { label: t('weather.tmax') + ' (°C)', data: col('tmax'), color: th.dark ? '#fb923c' : '#bd3813' },
-        { label: t('weather.tmin') + ' (°C)', data: col('tmin'), color: th.dark ? '#fbbf24' : '#c96a08' }
+        { label: t('weather.rain') + ' (' + t('common.mm') + ')', data: col('rainMm'), color: th.palette[2] },
+        { label: t('weather.et0') + ' (' + t('common.mm') + ')', data: col('et0Mm'), color: th.palette[4] },
+        { label: t('weather.tmax') + ' (°C)', data: col('tmax'), color: th.palette[3] },
+        { label: t('weather.tmin') + ' (°C)', data: col('tmin'), color: th.palette[1] }
       ]
     });
     state.chart = ch;
     if (!ch || !ch.data) return;
     ch.data.datasets.forEach(function (ds, i) {
       if (i === 0) { ds.yAxisID = 'y'; ds.order = 3; return; }
-      ds.type = 'line'; ds.order = 1; ds.fill = false; ds.backgroundColor = ds.borderColor; ds.borderWidth = 2; ds.pointRadius = 3; ds.tension = 0.3;
+      ds.type = 'line'; ds.order = 1; ds.fill = false; ds.borderColor = ds.backgroundColor; ds.borderWidth = 2; ds.pointRadius = 3; ds.tension = 0.3;
       if (i === 1) { ds.yAxisID = 'y'; ds.borderDash = [5, 4]; } else ds.yAxisID = 'y1';
     });
     ch.options.scales.y.title = { display: true, text: t('common.mm'), color: th.text };
