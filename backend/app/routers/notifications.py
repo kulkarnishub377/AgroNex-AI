@@ -7,6 +7,7 @@ from ..db import get_db
 from ..envelope import ApiError, ok
 from ..models import Notification, User
 from ..security import current_user
+from ..services import notifications as svc
 from ..services.notifications import notification_out
 
 router = APIRouter(prefix="/api/notifications", tags=["notifications"])
@@ -18,8 +19,9 @@ class NotificationPatch(BaseModel):
 
 @router.get("")
 def list_notifications(user: User = Depends(current_user), db: Session = Depends(get_db)):
+    svc.refresh(db, user)
     rows = db.scalars(select(Notification).where(Notification.user_id == user.id)
-                      .order_by(Notification.created_at.desc())).all()
+                      .order_by(Notification.created_at.desc()).limit(100)).all()
     return ok([notification_out(n) for n in rows])
 
 
