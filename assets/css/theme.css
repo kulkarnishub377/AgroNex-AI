@@ -753,7 +753,7 @@ h1:focus { outline: none; }
 /* ==========================================================================
    Dashboard (Balanced Command Desk)
    ========================================================================== */
-.an-dh { display: grid; gap: 0.82rem; }
+.an-dh { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.82rem; }
 .an-dh-hero {
   display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 0.85fr); gap: 0.85rem 1.25rem;
   padding: 1.1rem 1.25rem; border-radius: var(--r-md);
