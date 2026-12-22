@@ -97,22 +97,22 @@ html[lang="hi"] .lp4-hero h1, html[lang="mr"] .lp4-hero h1 {
 .lp4-reticle {
   position: relative; width: 11rem; height: 11rem; border-radius: var(--r-sm);
   background:
-    linear-gradient(rgba(52, 211, 153, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 211, 153, 0.08) 1px, transparent 1px),
-    linear-gradient(155deg, #0d2218 0%, #173a29 100%);
+    linear-gradient(rgba(255, 194, 51, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 194, 51, 0.07) 1px, transparent 1px),
+    var(--hero-bg);
   background-size: 20px 20px, 20px 20px, cover;
   display: grid; place-items: center; overflow: hidden;
-  border: 1px solid rgba(52, 211, 153, 0.28);
+  border: 1px solid var(--soil-line);
 }
 .lp4-reticle svg { width: 78%; height: 78%; }
-.lp4-corner { position: absolute; width: 14px; height: 14px; border-color: #6ee7b7; border-style: solid; pointer-events: none; }
+.lp4-corner { position: absolute; width: 14px; height: 14px; border-color: var(--soil-accent); border-style: solid; pointer-events: none; }
 .lp4-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
 .lp4-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
 .lp4-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
 .lp4-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
 .lp4-scan-bar {
   position: absolute; left: 0; right: 0; top: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, #86efac, transparent);
+  background: linear-gradient(90deg, transparent, var(--soil-accent), transparent);
   animation: lp4-scan 2.8s ease-in-out infinite;
 }
 @keyframes lp4-scan { 0%, 100% { top: 10%; opacity: 0.25; } 50% { top: 88%; opacity: 1; } }
@@ -197,13 +197,13 @@ html[lang="hi"] .lp4-hero h1, html[lang="mr"] .lp4-hero h1 {
 .lp4-extra:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
 /* Honesty Dark Band */
-.lp4-honesty { background: linear-gradient(155deg, #0f2319 0%, #173526 100%); color: #edf7f1; }
+.lp4-honesty { background: var(--hero-bg); color: var(--soil-text); }
 .lp4-honesty h2, .lp4-honesty h3 { color: #fff; }
-.lp4-honesty p { color: #bdd6c7; }
+.lp4-honesty p { color: var(--soil-text-2); }
 .lp4-honesty-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 2rem; align-items: center; }
 .lp4-checklist { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.58rem; }
-.lp4-checklist li { display: flex; align-items: flex-start; gap: 0.58rem; font-size: 0.92rem; color: #e2f2e8; }
-.lp4-checklist .an-icon { color: #6ee7b7; margin-top: 0.18rem; }
+.lp4-checklist li { display: flex; align-items: flex-start; gap: 0.58rem; font-size: 0.92rem; color: var(--soil-text); }
+.lp4-checklist .an-icon { color: var(--soil-accent); margin-top: 0.18rem; }
 .lp4-example-card {
   background: var(--surface); color: var(--text);
   border-radius: var(--r-md); padding: 1.15rem 1.25rem;
@@ -237,9 +237,9 @@ html[lang="hi"] .lp4-hero h1, html[lang="mr"] .lp4-hero h1 {
 .lp4-lang-quote { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
 
 /* CTA & Footer */
-.lp4-cta { padding: 2rem 0; background: #1c6b46; color: #fff; }
+.lp4-cta { padding: 2rem 0; background: #0b7a4b; color: #fff; }
 .lp4-cta h2 { color: #fff; font-size: clamp(1.45rem, 2.4vw, 1.95rem); }
-.lp4-cta p { color: #d8f2e3; margin-top: 0.3rem; font-size: 0.95rem; }
+.lp4-cta p { color: #e4f6ec; margin-top: 0.3rem; font-size: 0.95rem; }
 .lp4-foot { background: var(--surface); border-top: 1px solid var(--border); padding: 1.75rem 0 1.15rem; }
 .lp4-foot-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 1.75rem; }
 .lp4-foot h4 { font-size: 0.86rem; margin-bottom: 0.55rem; }

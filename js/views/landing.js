@@ -204,7 +204,7 @@
     if (key === 'irrigation') return '<div class="lp4-tool-vis"><div class="lp4-mini-bars"><i style="height:40%"></i><i style="height:68%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:22%"></i><i style="height:45%"></i></div></div>';
     if (key === 'crop') return '<div class="lp4-tool-vis"><div class="flex justify-between text-xs font-semibold"><span>N · P · K · pH</span>' + ui.badge('Top 5', 'ok') + '</div><div class="an-meter-track"><div class="an-meter-fill" style="width:88%"></div></div></div>';
     if (key === 'weather') return '<div class="lp4-tool-vis"><div class="flex justify-between text-xs font-semibold an-mono"><span>31°C</span><span>58% RH</span><span>ET₀ 4.8</span></div><div class="an-meter-track"><div class="an-meter-fill medium" style="width:62%"></div></div></div>';
-    if (key === 'calendar') return '<div class="lp4-tool-vis"><div class="lp4-mini-stages"><i style="flex:22;background:#3b82f6"></i><i style="flex:28;background:#10b981"></i><i style="flex:32;background:#f59e0b"></i><i style="flex:18;background:#8b5cf6"></i></div></div>';
+    if (key === 'calendar') return '<div class="lp4-tool-vis"><div class="lp4-mini-stages"><i style="flex:22;background:var(--stage-ini)"></i><i style="flex:28;background:var(--stage-dev)"></i><i style="flex:32;background:var(--stage-mid)"></i><i style="flex:18;background:var(--stage-late)"></i></div></div>';
     return '<div class="lp4-tool-vis"><div class="flex justify-between text-xs font-semibold">' + ui.badge(t('lp.tool.priority'), 'bad') + '<span class="an-mono">85%</span></div><div class="an-meter-track"><div class="an-meter-fill" style="width:85%"></div></div></div>';
   }
 
@@ -276,7 +276,7 @@
   function cta(user) {
     return '<section class="lp4-cta"><div class="lp4-wrap flex flex-wrap items-center justify-between gap-3">' +
       '<div><h2>' + esc(t('lp.cta.title')) + '</h2><p>' + esc(t('lp.cta.sub')) + '</p></div>' +
-      '<div class="flex flex-wrap gap-2"><button type="button" class="an-btn an-btn-lg" style="background:#fff;color:#155336;border-color:#fff" data-action="demo" data-to="/dashboard">' + esc(user ? t('lp.nav.dashboard') : t('lp.cta.primary')) + '</button>' +
+      '<div class="flex flex-wrap gap-2"><button type="button" class="an-btn an-btn-lg" style="background:#fff;color:#08613b;border-color:#fff" data-action="demo" data-to="/dashboard">' + esc(user ? t('lp.nav.dashboard') : t('lp.cta.primary')) + '</button>' +
       (user ? '' : '<a class="an-btn an-btn-lg" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.68)" href="#/register">' + esc(t('lp.cta.secondary')) + '</a>') + '</div></div></section>';
   }
 

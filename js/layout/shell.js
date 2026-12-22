@@ -74,7 +74,7 @@
       var dark = name === 'dark';
       document.documentElement.classList.toggle('dark', dark);
       var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute('content', dark ? '#0C1410' : '#EEF2E9');
+      if (m) m.setAttribute('content', dark ? '#11141B' : '#EDF3F1');
     },
     toggleTheme: function () {
       var next = theme() === 'dark' ? 'light' : 'dark';

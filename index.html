@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#EEF2E9">
+  <meta name="theme-color" content="#EDF3F1">
   <meta name="description" content="AgroNex AI – intelligent farm decision support in English, Hindi, and Marathi. Offline-ready simulations for crop disease detection, irrigation planning, crop recommendation, weather, and scheduling.">
   <title>AgroNex AI – Field Decision OS</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -24,7 +24,7 @@
         var dark = th === 'dark';
         document.documentElement.classList.toggle('dark', dark);
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', dark ? '#0C1410' : '#EEF2E9');
+        if (m) m.setAttribute('content', dark ? '#11141B' : '#EDF3F1');
         var lg = JSON.parse(localStorage.getItem('agronex_lang'));
         if (lg === 'hi' || lg === 'mr' || lg === 'en') document.documentElement.setAttribute('lang', lg);
       } catch (e) {
@@ -47,9 +47,9 @@
         theme: {
           extend: {
             colors: {
-              brand: { DEFAULT: '#1F6F4A', hover: '#185A3C' },
-              accent: '#D97706',
-              water: '#0284C7',
+              brand: { DEFAULT: '#0B7A4B', hover: '#08613B' },
+              accent: '#F2A900',
+              water: '#1A68AD',
               bg: 'var(--bg)',
               surface: 'var(--surface)',
               surface2: 'var(--surface-2)',

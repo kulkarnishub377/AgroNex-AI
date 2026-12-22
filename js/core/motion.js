@@ -137,7 +137,7 @@
     var wrap = doc.createElement('div');
     wrap.className = 'mo-sky'; wrap.setAttribute('aria-hidden', 'true');
     wrap.innerHTML = '<svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax slice"><defs>' +
-      '<radialGradient id="mo-sunfill"><stop offset="0" stop-color="' + (night ? '#cfe0ff' : '#ffd978') + '" stop-opacity="0.55"/><stop offset="1" stop-color="' + (night ? '#cfe0ff' : '#ffd978') + '" stop-opacity="0"/></radialGradient></defs>' +
+      '<radialGradient id="mo-sunfill"><stop offset="0" stop-color="' + (night ? '#cfe0ff' : '#ffc233') + '" stop-opacity="0.55"/><stop offset="1" stop-color="' + (night ? '#cfe0ff' : '#ffc233') + '" stop-opacity="0"/></radialGradient></defs>' +
       contours +
       '<path class="mo-arc" d="M' + p0[0] + ' ' + p0[1] + ' Q' + p1[0] + ' ' + p1[1] + ' ' + p2[0] + ' ' + p2[1] + '"/>' +
       '<g class="mo-sun-wrap"><circle class="mo-sun-glow" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="70"/>' +
