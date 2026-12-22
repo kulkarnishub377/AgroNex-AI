@@ -1,5 +1,4 @@
-/* AgroNex AI - boot: seed -> language/theme -> shell -> routes -> (optional) backend detect -> router.start().
-   Missing views/api are tolerated: the router falls back to the notfound/placeholder view. */
+/* AgroNex AI v4 - app bootstrap. */
 (function (g) {
   'use strict';
   var AN = g.AgroNex;
@@ -16,6 +15,7 @@
     r.register('/croprec', { view: 'croprec', auth: true, titleKey: 'nav.crop' });
     r.register('/irrigation', { view: 'irrigation', auth: true, titleKey: 'nav.irrigation' });
     r.register('/advisor', { view: 'advisor', auth: true, titleKey: 'nav.advisor' });
+    r.register('/devices', { view: 'devices', auth: true, titleKey: 'nav.devices' });
     r.register('/weather', { view: 'weather', auth: true, titleKey: 'nav.weather' });
     r.register('/calendar', { view: 'calendar', auth: true, titleKey: 'nav.calendar' });
     r.register('/chat', { view: 'chat', auth: true, titleKey: 'nav.chat' });
@@ -25,11 +25,10 @@
     r.register('/admin', { view: 'admin', auth: true, roles: ['admin'], titleKey: 'nav.admin' });
   }
 
-  /** Backend detection is owned by api.js (AgroNex.api.init(): Promise<'remote'|'demo'>). Absent -> demo mode. */
   function detectBackend() {
     var cfg = AN.config.API;
     if (!cfg.autoDetect || !AN.api || typeof AN.api.init !== 'function') return Promise.resolve('demo');
-    var timeout = new Promise(function (res) { setTimeout(function () { res('demo'); }, (cfg.healthTimeoutMs || 2000) + 1000); });
+    var timeout = new Promise(function (res) { setTimeout(function () { res('demo'); }, (cfg.healthTimeoutMs || 1800) + 800); });
     return Promise.race([Promise.resolve().then(function () { return AN.api.init(); }), timeout])
       .then(function (m) { return m === 'remote' ? 'remote' : 'demo'; }, function () { return 'demo'; });
   }
@@ -38,16 +37,15 @@
     var store = AN.store, shell = AN.shell;
     var hadData = store.has('db.farms');
     store.seedIfEmpty();
-    if (hadData) store.migrateSeed(); else store.set('seedVersion', AN.config.SEED_VERSION || 1);
+    if (hadData) store.migrateSeed(); else store.set('seedVersion', AN.config.SEED_VERSION || 2);
     AN.i18n.init();
     shell.applyTheme(store.get('theme', AN.config.DEFAULT_THEME));
     shell.mount(document.getElementById('app'));
     AN.i18n.applyDom(document);
     registerRoutes();
 
-    // Demo-mode status lives only in the top-bar badge (shell.renderTopbar); no per-page banner.
-
     AN.events.on('langchange', function () { AN.router.reload(); });
+    AN.events.on('backend:mode', function (m) { shell.setMode(m); });
     AN.events.on('auth:expired', function () {
       store.setSession(null);
       AN.ui.toast(AN.t('common.errorAuth'), 'error');
