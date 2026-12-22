@@ -1,3 +1,8 @@
+import pytest
+
+from app.services import assistant
+
+
 def chat(client, who, text, lang="en"):
     return client.post("/api/assistant/chat", json={"messages": [{"role": "user", "content": text}], "lang": lang},
                        headers=who.headers)
@@ -41,3 +46,20 @@ def test_validation(client, farmer):
     r = client.post("/api/assistant/chat", json={"messages": [{"role": "user", "content": "x"}], "lang": "fr"},
                     headers=farmer.headers)
     assert r.status_code == 422
+
+
+@pytest.mark.parametrize("question,lang,entry", [
+    ("when to sow wheat", "en", "k17"), ("is there any subsidy for drip irrigation", "en", "k10"),
+    ("how do I insure my crop", "en", "k8"), ("my leaves are turning yellow", "en", "k21"),
+    ("गेहूँ में पहला पानी कब दें", "hi", "k15"), ("पीक विमा कसा काढायचा", "mr", "k8"), ("गहू कधी पेरावा", "mr", "k17"),
+])
+def test_common_questions_find_their_article(question, lang, entry):
+    assert [s["id"] for s in assistant.answer(question, lang)["sources"]] == [entry]
+
+
+@pytest.mark.parametrize("question,lang", [
+    ("who won the cricket match yesterday", "en"), ("tell me a joke", "en"), ("what is the capital of France", "en"),
+    ("book a train ticket to Delhi", "en"), ("आज क्रिकेट मैच कौन जीता", "hi"), ("मला एक विनोद सांगा", "mr"),
+])
+def test_off_topic_questions_are_not_answered(question, lang):
+    assert assistant.answer(question, lang)["sources"] == []

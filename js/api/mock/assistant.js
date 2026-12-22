@@ -47,6 +47,24 @@
     } catch (e) { return ''; }
   }
 
+  function trigrams(s) {
+    var out = {}, words = String(s || '').toLowerCase().split(/[^a-z0-9\u0900-\u097f]+/).filter(Boolean);
+    words.forEach(function (w) { w = ' ' + w + ' '; for (var i = 0; i + 3 <= w.length; i++) out[w.slice(i, i + 3)] = true; });
+    return out;
+  }
+  /** The article whose title or known question is closest to the message (shared letter triples, 0..1). */
+  M.closest = function (text, lang) {
+    var q = trigrams(text), n = Object.keys(q).length, best = { entry: null, score: 0 };
+    (AN.data.knowledge || []).forEach(function (k) {
+      [pick(k.title, lang)].concat((k.questions && k.questions[lang]) || []).forEach(function (s) {
+        var d = trigrams(s), m = Object.keys(d).length;
+        var score = n && m ? 2 * Object.keys(q).filter(function (x) { return d[x]; }).length / (n + m) : 0;
+        if (score > best.score) best = { entry: k, score: score };
+      });
+    });
+    return best;
+  };
+
   M.reply = function (text, lang, farmId) {
     var C = AN.data.chatCanned || {}, msg = (' ' + String(text || '').toLowerCase() + ' ');
     var best = null, bestHits = 0;
@@ -54,6 +72,9 @@
       var hits = (r.keywords || []).filter(function (k) { return msg.indexOf(k) >= 0; }).length;
       if (hits > bestHits) { best = r; bestHits = hits; }
     });
+    var near = M.closest(text, lang);
+    function article(k) { return { reply: pick(k.title, lang) + ': ' + pick(k.summary, lang), suggestions: [], matched: 'knowledge:' + k.id }; }
+    if (near.score >= 0.6) return article(near.entry); // a close match to a known question beats a single keyword
     if (best) {
       var ctx = farmContext(farmId, best.id, lang);
       return {
@@ -62,14 +83,7 @@
         matched: best.id
       };
     }
-    var words = msg.split(/[^a-z0-9\u0900-\u097f]+/).filter(function (w) { return w.length >= 4; });
-    var hit = null;
-    (AN.data.knowledge || []).forEach(function (k) {
-      if (hit) return;
-      var hay = ((k.tags || []).join(' ') + ' ' + ((k.title && k.title.en) || '') + ' ' + (k.category || '')).toLowerCase();
-      if (words.some(function (w) { return hay.indexOf(w) >= 0; })) hit = k;
-    });
-    if (hit) return { reply: pick(hit.title, lang) + ': ' + pick(hit.summary, lang), suggestions: [], matched: 'knowledge:' + hit.id };
+    if (near.score >= 0.45) return article(near.entry);
     return { reply: pick(C.fallback, lang), suggestions: (C.suggestions || []).map(function (s) { return pick(s, lang); }), matched: null };
   };
 

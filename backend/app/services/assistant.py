@@ -7,7 +7,7 @@ from sklearn.metrics.pairwise import linear_kernel
 
 from . import agronomy
 
-THRESHOLD = 0.25
+THRESHOLD = 0.34
 LANGS = ("en", "hi", "mr")
 
 NO_MATCH = {
@@ -41,16 +41,33 @@ def needs_safety_caveat(text: str) -> bool:
     return bool(_PESTICIDE.search(text or ""))
 
 
-def _doc(entry: dict, lang: str) -> str:
-    return f"{entry['title'].get(lang, '')} {entry['summary'].get(lang, '')}"
+# Question words and fillers: left in, "what is the ..." matches any question that starts the same way.
+_FILLER = set((
+    "a an the is are am was were be do does did i my me we you your he she it its of to in on at for from by with and or "
+    "what which who whom when where why how can could should would will shall there this that these those any some get got "
+    "tell about please hello hi time "
+    "क्या कौन कब कहाँ क्यों कैसे मेरा मेरी मेरे मुझे हम आप आपका है हैं था का की के को में पर से और या करें करे "
+    "काय कोण कधी कुठे कसा कशी कसे का माझा माझी माझे मला आम्ही तुम्ही तुमचे आहे आहेत चा ची चे ला मध्ये वर आणि किंवा"
+).split())
+
+
+def _clean(text: str) -> str:
+    return " ".join(w for w in re.sub(r"[?!.,।:;()\"']", " ", (text or "").lower()).split() if w not in _FILLER)
+
+
+def _docs(entry: dict, lang: str) -> list[str]:
+    """Title, summary and each known way of asking are matched separately; the best one counts for the entry."""
+    title, summary = entry["title"].get(lang, ""), entry["summary"].get(lang, "")
+    return [title, f"{title} {summary}", *(entry.get("questions") or {}).get(lang, [])]
 
 
 @lru_cache(maxsize=3)
 def _index(lang: str):
     entries = agronomy.knowledge()
-    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), lowercase=True, sublinear_tf=True)
-    mat = vec.fit_transform([_doc(e, lang) for e in entries])
-    return vec, mat, entries
+    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), preprocessor=_clean, sublinear_tf=True)
+    owners, docs = zip(*[(e, d) for e in entries for d in _docs(e, lang)])
+    mat = vec.fit_transform(docs)
+    return vec, mat, owners
 
 
 def answer(question: str, lang: str = "en") -> dict:
