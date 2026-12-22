@@ -6,17 +6,26 @@
   function t(k, p) { return AN.i18n.t(k, p); }
 
   var unbind = null, dead = false, host = null, items = [], filter = 'all';
-  var TYPES = ['irrigation', 'weather', 'disease', 'task', 'system'];
-  var TONE = { irrigation: 'info', weather: 'info', disease: 'warn', task: 'ok', system: 'neutral' };
+  var TYPES = ['irrigation', 'weather', 'disease', 'task', 'market', 'system'];
+  var TONE = { irrigation: 'info', weather: 'info', disease: 'warn', task: 'ok', market: 'ok', system: 'neutral' };
+  function rupees(n) { return '₹' + U.formatNumber(n, { maximumFractionDigits: 0 }); }
+  function produce(key) {
+    var c = ((AN.data.mandi || {}).commodities || []).filter(function (x) { return x.key === key; })[0];
+    return c ? AN.tName(c.name) : String(key || '');
+  }
   /** Server notifications carry a payload that is translated here; others have ready {en,hi,mr} or plain text. */
   function titleOf(n) {
     var p = n.payload || {}, crop = p.cropKey ? fv.cropName(p.cropKey) : '';
+    if (p.kind === 'price') return t('nt.priceTitle', { crop: produce(p.commodity), amount: rupees(p.price), market: p.market });
+    if (p.kind === 'interest') return t('nt.interestTitle', { crop: produce(p.commodity) });
     if (p.kind === 'advice') return fv.recTitle(p) + (crop ? ' (' + crop + ')' : '');
     if (p.kind === 'task') return t('nt.taskTitle', { task: AN.tName(p.taskTitle), crop: crop });
     return text(n.title);
   }
   function bodyOf(n) {
     var p = n.payload || {};
+    if (p.kind === 'price') return t('nt.priceBody.' + p.direction, { target: rupees(p.target), date: U.formatDate(p.date) });
+    if (p.kind === 'interest') return t('nt.interestBody', { buyer: p.buyer, phone: p.phone });
     if (p.kind === 'advice') return fv.tx('r', p.item) + ' ' + p.farm;
     if (p.kind === 'task') return t('nt.taskDue', { date: U.formatDate(p.date), farm: p.farm }) + ' ' + AN.tName(p.taskNotes);
     return text(n.body);

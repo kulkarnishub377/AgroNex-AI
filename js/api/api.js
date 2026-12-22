@@ -272,6 +272,21 @@
     }
   };
 
+  // ---------------- mandi (market prices, alerts, produce listings) ----------------
+  // Like other farmer records, alerts and listings never fall back to browser data in a server session.
+  function mandi(remoteFn, mockFn) { return data('mandi', remoteFn, mockFn); }
+  API.mandi = {
+    prices: function (q) { return mandi(function () { return H.request('GET', '/api/mandi/prices', { query: q, timeoutMs: 30000 }); }, function () { return MK.mandi.prices(q); }); },
+    trend: function (q) { return mandi(function () { return H.request('GET', '/api/mandi/trend', { query: q }); }, function () { return MK.mandi.trend(q); }); },
+    alerts: function () { return mandi(function () { return H.request('GET', '/api/mandi/alerts'); }, function () { return MK.mandi.alerts(); }); },
+    addAlert: function (b) { return mandi(function () { return H.request('POST', '/api/mandi/alerts', { json: b }); }, function () { return MK.mandi.addAlert(b); }); },
+    removeAlert: function (id) { return mandi(function () { return H.request('DELETE', '/api/mandi/alerts/' + enc(id)); }, function () { return MK.mandi.removeAlert(id); }); },
+    listings: function (q) { return mandi(function () { return H.request('GET', '/api/mandi/listings', { query: q }); }, function () { return MK.mandi.listings(q); }); },
+    addListing: function (b) { return mandi(function () { return H.request('POST', '/api/mandi/listings', { json: b }); }, function () { return MK.mandi.addListing(b); }); },
+    closeListing: function (id) { return mandi(function () { return H.request('POST', '/api/mandi/listings/' + enc(id) + '/close'); }, function () { return MK.mandi.closeListing(id); }); },
+    interest: function (id) { return mandi(function () { return H.request('POST', '/api/mandi/listings/' + enc(id) + '/interest'); }, function () { return MK.mandi.interest(id); }); }
+  };
+
   // ---------------- admin / notifications / knowledge / health ----------------
   API.admin = {
     stats: function () { return data('admin', function () { return H.request('GET', '/api/admin/stats'); }, function () { return MK.admin.stats(); }); }

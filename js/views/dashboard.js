@@ -150,7 +150,9 @@
       ['#/disease', 'scan', 'dashboard.scanLeaf', 'dash.qa.scan', 'green'],
       ['#/croprec', 'sprout', 'dashboard.cropAdvice', 'dash.qa.crop', 'green'],
       ['#/irrigation', 'drop', 'dashboard.planIrrigation', 'dash.qa.irr', 'water'],
-      ['#/advisor', 'bulb', 'nav.advisor', 'dash.qa.adv', 'amber']
+      ['#/advisor', 'bulb', 'nav.advisor', 'dash.qa.adv', 'amber'],
+      ['#/mandi', 'chart', 'mandi.quick', 'mandi.quickHint', 'amber'],
+      ['#/calendar', 'calendar', 'nav.calendar', 'dash.qa.cal', 'water']
     ];
     return '<div class="an-qa-grid">' + items.map(function (i) {
       return '<a class="an-qa" href="' + i[0] + '"><span class="an-qa-ico an-qa-' + i[4] + '">' + ui.icon(i[1]) + '</span>' +

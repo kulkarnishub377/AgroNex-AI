@@ -871,7 +871,7 @@ html.dark .an-dh-hero {
 .an-j-legend span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .an-j-legend .is-now { color: #fff; font-weight: 700; }
 
-.an-qa-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
+.an-qa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
 .an-qa {
   display: flex; align-items: center; gap: 0.65rem;
   padding: 0.72rem 0.82rem; border-radius: var(--r-md);

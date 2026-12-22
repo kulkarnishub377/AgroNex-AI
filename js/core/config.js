@@ -37,7 +37,7 @@
       modes: {
         auth: 'auto', farms: 'auto', disease: 'auto', crop: 'auto', irrigation: 'auto',
         weather: 'live', calendar: 'auto', assistant: 'auto', decision: 'auto',
-        admin: 'auto', notifications: 'auto', knowledge: 'local', health: 'local'
+        admin: 'auto', notifications: 'auto', knowledge: 'local', health: 'local', mandi: 'auto'
       },
       mockLatencyMs: [120, 280]
     },
