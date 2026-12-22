@@ -101,6 +101,14 @@ reference/JalTantra  Original prototype (read-only reference, not deployed)
 - Mock or fallback data is always labelled; confidence is capped when inputs are samples.
 - No claim of real water savings: irrigation comparisons are simulations.
 
+## Digital mandi, farm report and offline use
+
+- **Digital Mandi** shows market prices from data.gov.in, compares them with the minimum support price, works out what you take home after costs, sends price alerts and lets farmers list produce. No payments are handled. When the feed cannot be reached, saved prices are shown with their date.
+- The public sample key allows only a few requests. For real use get a free key at data.gov.in and set `AGRONEX_DATAGOV_KEY` before starting the server. The demo site without a server always uses the sample key.
+- MSP values are stored in `js/data/mandi.js` and need updating each season. After editing data files run `node backend/scripts/export_agronomy.js`.
+- **Farm Report** is a printable page (or PDF through the browser's print dialog).
+- **Offline:** on https or localhost the site can be opened without internet after one visit. Live weather, prices and server records need a connection.
+
 ## Project status
 
 This is an active build. See [docs/PLAN.md](docs/PLAN.md) for the task list. Update this table as modules land.
