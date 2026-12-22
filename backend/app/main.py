@@ -77,7 +77,7 @@ from fastapi.responses import FileResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 _ROOT = Path(__file__).resolve().parent.parent.parent
-_SINGLE_FILES = ("favicon.svg", "favicon.ico", "site.webmanifest")
+_SINGLE_FILES = ("favicon.svg", "favicon.ico", "site.webmanifest", "sw.js")
 
 if (_ROOT / "index.html").exists():
     @app.get("/", include_in_schema=False)

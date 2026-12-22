@@ -66,6 +66,10 @@
   }
 
   AN.boot = boot;
+  // Offline use: browsers allow a service worker only on https and localhost, not on a double-clicked file.
+  if (g.navigator && 'serviceWorker' in g.navigator && /^https?:$/.test(g.location.protocol)) {
+    g.addEventListener('load', function () { g.navigator.serviceWorker.register('sw.js').catch(function () { /* not allowed here */ }); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })(window);

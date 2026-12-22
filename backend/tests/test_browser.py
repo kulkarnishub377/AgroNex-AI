@@ -213,3 +213,28 @@ def test_check_pages(browser, name):
     page.wait_for_function("/PASS|FAIL/.test(document.title)", timeout=20000)
     assert "PASS" in page.title(), page.inner_text("body")[:2000]
     page.close()
+
+
+def test_opens_without_internet_after_one_visit(site, server):
+    """The service worker keeps the site itself; server answers are not kept."""
+    s = site(server, "en", 1366)
+    s.page.evaluate("() => navigator.serviceWorker.ready")
+    s.page.wait_for_function("caches.keys().then(k => k.length > 0)")
+    stored = s.page.evaluate("caches.open('agronex-v1').then(c => c.keys()).then(k => k.map(r => r.url))")
+    assert any(u.endswith("/js/views/mandi.js") for u in stored) and any(u.endswith("/js/api/api.js") for u in stored) and any(u.endswith("/assets/css/theme.css") for u in stored)
+    s.ctx.set_offline(True)
+    s.page.reload()
+    s.page.wait_for_selector("#app-view .an-view")  # a server account is told it is offline; its records are not stored
+    assert not s.page.evaluate("caches.open('agronex-v1').then(c => c.keys()).then(k => k.some(r => new URL(r.url).pathname.startsWith('/api/')))")
+    assert s.page.evaluate("typeof AgroNex.views.mandi.render") == "function"
+
+
+def test_report_shows_the_farm(site, server):
+    s = site(server, "en", 1366)
+    s.open("/report")
+    s.page.wait_for_selector(".an-report-part")
+    text = s.page.inner_text("#app-view")
+    assert "Demo Farm" in text and "Tomato" in text
+    s.page.emulate_media(media="print")
+    assert not s.page.is_visible("#an-rail") and s.page.is_visible("#rp-body")
+
