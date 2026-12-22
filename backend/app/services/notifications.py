@@ -10,8 +10,8 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ..models import Farm, Notification, User
-from . import advice, decision, weather
+from ..models import Farm, Notification, PriceAlert, User
+from . import advice, decision, mandi, weather
 
 REFRESH_S = 60
 DAILY = {"R_IRRIGATE", "R_DELAY_RAIN", "R_NO_SPRAY", "R_HEAT_STRESS"}
@@ -57,7 +57,24 @@ def _advice(db: Session, user: User, farm: Farm, wx: dict):
                                             "link": f"#/calendar?planting={planting.id}", **where})
 
 
+def _price_alerts(db: Session, user: User):
+    """One notification per alert per day, from live prices only (never from the saved ones)."""
+    for a in db.scalars(select(PriceAlert).where(PriceAlert.user_id == user.id)):
+        prices = mandi.get_prices(db, a.commodity, a.state)
+        row = prices["source"] == "live" and mandi.alert_hit(a.direction, a.price, a.market, prices["rows"])
+        if not row:
+            continue
+        crop = mandi.commodity(a.commodity)["name"]["en"]
+        yield Notification(user_id=user.id, type="market", dedupe_key=f"price:{a.id}:{row['date']}",
+                           title=f"{crop}: Rs {row['modal']:.0f} at {row['market']}"[:200],
+                           body=f"Your alert for Rs {a.price:.0f} or {'more' if a.direction == 'above' else 'less'} was met.",
+                           payload={"kind": "price", "commodity": a.commodity, "market": row["market"], "price": row["modal"],
+                                    "target": a.price, "direction": a.direction, "date": row["date"],
+                                    "link": f"#/mandi?commodity={a.commodity}"})
+
+
 def _generate(db: Session, user: User):
+    yield from _price_alerts(db, user)
     for farm in db.scalars(select(Farm).where(Farm.owner_id == user.id)):
         if any(c.status == "growing" for c in farm.crops):
             yield from _advice(db, user, farm, weather.get_weather(farm.lat, farm.lon))

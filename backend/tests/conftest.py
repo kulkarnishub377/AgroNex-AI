@@ -16,7 +16,7 @@ import app.db as appdb  # noqa: E402
 import app.main as appmain  # noqa: E402
 from app.models import CropPlanting, Farm, Notification, User  # noqa: E402
 from app.security import hash_password, make_token  # noqa: E402
-from app.services import login_limit, notifications as notif_svc, weather as weather_svc  # noqa: E402
+from app.services import login_limit, mandi as mandi_svc, notifications as notif_svc, weather as weather_svc  # noqa: E402
 
 
 @pytest.fixture()
@@ -48,7 +48,7 @@ def client(db_session_factory):
 @pytest.fixture(autouse=True)
 def no_network(monkeypatch):
     """Tests never hit Open-Meteo: httpx.get fails unless a test installs its own fake."""
-    for svc in (weather_svc, notif_svc):
+    for svc in (weather_svc, notif_svc, mandi_svc):
         svc.clear_cache()
     login_limit.clear()
 

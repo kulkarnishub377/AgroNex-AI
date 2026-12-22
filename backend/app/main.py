@@ -61,7 +61,7 @@ app.include_router(farms.router)
 # Optional routers: included when their module exists (each exposes `router`). Keeps parallel work conflict-free.
 import importlib  # noqa: E402
 
-for _name in ("weather", "irrigation", "crop", "disease", "decision", "calendar", "assistant", "notifications", "admin"):
+for _name in ("weather", "irrigation", "crop", "disease", "decision", "calendar", "mandi", "assistant", "notifications", "admin"):
     try:
         app.include_router(importlib.import_module(f"app.routers.{_name}").router)
     except ModuleNotFoundError as _e:

@@ -101,3 +101,53 @@ class AuditLog(Base):
     action: Mapped[str] = mapped_column(String(80))
     detail: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class PriceSnapshot(Base):
+    """The middle, lowest and highest market price of one day, kept because the government feed only has the latest day."""
+    __tablename__ = "price_snapshots"
+    commodity: Mapped[str] = mapped_column(String(40), primary_key=True)
+    state: Mapped[str] = mapped_column(String(60), primary_key=True)
+    date: Mapped[str] = mapped_column(String(10), primary_key=True)
+    modal: Mapped[float] = mapped_column(Float)
+    low: Mapped[float] = mapped_column(Float)
+    high: Mapped[float] = mapped_column(Float)
+    markets: Mapped[int] = mapped_column(Integer)
+
+
+class PriceAlert(Base):
+    __tablename__ = "price_alerts"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    commodity: Mapped[str] = mapped_column(String(40))
+    state: Mapped[str] = mapped_column(String(60))
+    market: Mapped[str] = mapped_column(String(120), default="")
+    direction: Mapped[str] = mapped_column(String(5))
+    price: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class Listing(Base):
+    __tablename__ = "listings"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
+    commodity: Mapped[str] = mapped_column(String(40))
+    quantity: Mapped[float] = mapped_column(Float)
+    price: Mapped[float] = mapped_column(Float)
+    village: Mapped[str] = mapped_column(String(80), default="")
+    district: Mapped[str] = mapped_column(String(80), default="")
+    state: Mapped[str] = mapped_column(String(60), default="")
+    note: Mapped[str] = mapped_column(String(300), default="")
+    show_phone: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[str] = mapped_column(String(10), default="open")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    seller: Mapped[User] = relationship()
+    interests: Mapped[list["ListingInterest"]] = relationship(cascade="all, delete-orphan")
+
+
+class ListingInterest(Base):
+    __tablename__ = "listing_interests"
+    listing_id: Mapped[str] = mapped_column(ForeignKey("listings.id"), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    buyer: Mapped[User] = relationship()
