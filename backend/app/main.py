@@ -6,8 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
 from . import models  # noqa: F401  (register tables)
-from .config import SEED_DEMO
-from .db import Base, SessionLocal, engine
+from .config import DEMO_ACCOUNTS, SEED_DEMO
+from .db import SessionLocal, engine, prepare_database
 from .envelope import install_handlers, ok
 from .models import CropPlanting, Farm, User
 from .routers import auth, farms
@@ -20,9 +20,9 @@ def seed_demo() -> None:
     with SessionLocal() as db:
         if db.scalar(select(User).limit(1)):
             return
-        farmer = User(name="Demo Farmer", phone="9999900001", password_hash=hash_password("demo123"),
+        farmer = User(name="Demo Farmer", phone="9999900001", password_hash=hash_password(DEMO_ACCOUNTS["9999900001"]),
                       village="Baramati", district="Pune", state="Maharashtra", preferred_lang="mr")
-        admin = User(name="Admin", phone="9999900000", password_hash=hash_password("admin123"), role="admin")
+        admin = User(name="Admin", phone="9999900000", password_hash=hash_password(DEMO_ACCOUNTS["9999900000"]), role="admin")
         db.add_all([farmer, admin])
         db.flush()
         farm = Farm(owner_id=farmer.id, name="Demo Farm", village="Baramati", district="Pune", lat=18.15,
@@ -36,7 +36,7 @@ def seed_demo() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Base.metadata.create_all(engine)
+    prepare_database(engine)
     model_registry.load_all()  # never raises; falls back to labelled mock models
     if SEED_DEMO:
         seed_demo()
@@ -61,7 +61,7 @@ app.include_router(farms.router)
 # Optional routers: included when their module exists (each exposes `router`). Keeps parallel work conflict-free.
 import importlib  # noqa: E402
 
-for _name in ("weather", "irrigation", "crop", "disease", "decision", "assistant", "notifications", "admin"):
+for _name in ("weather", "irrigation", "crop", "disease", "decision", "calendar", "assistant", "notifications", "admin"):
     try:
         app.include_router(importlib.import_module(f"app.routers.{_name}").router)
     except ModuleNotFoundError as _e:
