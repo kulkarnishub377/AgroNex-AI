@@ -26,6 +26,8 @@
     sandy:     { fc: 0.10, wp: 0.05 }
   };
   var ACRE_M2 = 4046.86;
+  // Typical share of pumped water that reaches the root zone (application efficiency, not calibrated).
+  var EFFICIENCY = { drip: 0.9, sprinkler: 0.75, flood: 0.6 };
   var COMPARISON_LABEL = 'simulated estimate, not measured savings';
 
   /* ---------- date helpers (YYYY-MM-DD, UTC arithmetic) ---------- */
@@ -184,6 +186,9 @@
     var interval = req.fixedIntervalDays || 4;
     var fixedDepth = req.fixedDepthMm != null ? req.fixedDepthMm : 40;
     var today = req.today || daily[0].date || todayStr();
+    var eff = EFFICIENCY[req.method] || null;
+    // water to pump so that `mm` reaches the roots; null when the irrigation method is unknown
+    function gross(mm) { return eff ? { mm: r1(mm / eff), litres: Math.round(mm / eff * acres * ACRE_M2) } : { mm: null, litres: null }; }
 
     var days = [];
     for (var i = 0; i < horizon; i++) {
@@ -229,6 +234,7 @@
     var fixed = simulate('fixed', days, dr0, sopts);
     var thr = simulate('threshold', days, dr0, sopts);
     var wa = simulate('weather_aware', days, dr0, sopts);
+    [fixed, thr, wa].forEach(function (s) { var gr = gross(s.totalIrrigationMm); s.grossIrrigationMm = gr.mm; s.grossLitres = gr.litres; });
 
     // today's decision follows the weather-aware strategy
     var waToday = wa.series[0].irrigationMm, thrToday = thr.series[0].irrigationMm;
@@ -265,7 +271,10 @@
     var vsMm = fixed.totalIrrigationMm - wa.totalIrrigationMm;
     var vsPct = fixed.totalIrrigationMm > 0 ? (vsMm / fixed.totalIrrigationMm) * 100 : 0;
 
-    assumptions.push({ code: 'net_depth', text: 'Depths are net crop requirement; application efficiency of the irrigation method is not applied.' });
+    assumptions.push(eff
+      ? { code: 'method_efficiency', text: 'About ' + Math.round(eff * 100) + '% of the pumped water is assumed to reach the roots with ' + req.method + ' irrigation (typical value). Water to pump includes this loss.', params: { method: req.method, pct: Math.round(eff * 100) } }
+      : { code: 'net_depth', text: 'Depths are net crop requirement; application efficiency of the irrigation method is not applied.' });
+    var pump = gross(depth);
     assumptions.push({ code: 'effective_rain', text: 'Effective rain = 0 below 5 mm/day, otherwise 80% of rainfall.' });
     assumptions.push({ code: 'rooting', text: 'Root depth grows linearly from sowing to the end of the development stage. Crop and soil values are typical, not calibrated to this field.' });
     if (horizon < (req.horizonDays || 7)) {
@@ -285,6 +294,9 @@
         decision: decision,
         depthMm: r1(depth),
         litres: Math.round(depth * acres * ACRE_M2),
+        efficiency: eff,
+        grossDepthMm: pump.mm,
+        grossLitres: pump.litres,
         nextCheckDate: nextCheck,
         reasons: reasons
       },
@@ -297,7 +309,7 @@
   }
 
   var api = {
-    SOILS: SOILS, ACRE_M2: ACRE_M2,
+    SOILS: SOILS, ACRE_M2: ACRE_M2, EFFICIENCY: EFFICIENCY,
     taw: taw, raw: raw, effectiveRain: effectiveRain,
     stageAt: stageAt, kcAt: kcAt, rootDepthAt: rootDepthAt,
     simulate: simulate, recommend: recommend,

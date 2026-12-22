@@ -1,33 +1,10 @@
-import json
-import os
-import shutil
-import subprocess
 from datetime import date, timedelta
-from pathlib import Path
 
 import pytest
 
 from app.services import agronomy, irrigation
 
-RUNNER = Path(__file__).with_name("js_irrigation_runner.js")
-NODE_FALLBACK = r"C:\Users\127460\AppData\Local\ms-playwright-go\1.57.0\node.exe"
-
-
-def _node():
-    for c in (os.environ.get("AGRONEX_NODE"), shutil.which("node"), NODE_FALLBACK):
-        if c and Path(c).exists():
-            return c
-    return None
-
-
-def js_recommend(req):
-    node = _node()
-    if not node:
-        pytest.skip("node not available for JS parity check")
-    p = subprocess.run([node, str(RUNNER)], input=json.dumps(req), capture_output=True, text=True, timeout=60)
-    assert p.returncode == 0, p.stderr
-    return json.loads(p.stdout)
-
+from js_engines import run_js
 
 def wx(rows, source="remote"):
     base = date(2026, 3, 1)
@@ -39,11 +16,11 @@ def wx(rows, source="remote"):
 DRY = wx([(0, 0, 5.5)] * 7)
 RAINY = wx([(0, 5, 5.0), (14, 90, 3.0), (6, 60, 3.5), (0, 10, 4.8), (0, 5, 5.0), (2, 30, 5.2), (0, 5, 5.0)])
 CASES = [
-    {"cropKey": "tomato", "sowingDate": "2026-01-20", "soilType": "black", "areaAcres": 2.5, "soilMoisturePct": 25,
+    {"cropKey": "tomato", "sowingDate": "2026-01-20", "soilType": "black", "areaAcres": 2.5, "soilMoisturePct": 25, "method": "drip",
      "weather": DRY},
     {"cropKey": "maize", "sowingDate": "2026-01-05", "soilType": "sandy", "areaAcres": 1, "weather": DRY,
      "lastIrrigationDate": "2026-02-24"},
-    {"cropKey": "wheat", "sowingDate": "2025-12-10", "soilType": "loam", "areaAcres": 4, "weather": RAINY},
+    {"cropKey": "wheat", "sowingDate": "2025-12-10", "soilType": "loam", "areaAcres": 4, "weather": RAINY, "method": "flood"},
     {"cropKey": "soybean", "sowingDate": "2026-02-01", "soilType": "red", "areaAcres": 1.2, "weather": RAINY,
      "soilMoisturePct": 12, "fixedIntervalDays": 3, "fixedDepthMm": 25},
     {"cropKey": "rice", "sowingDate": "2026-02-20", "soilType": "clay_loam", "areaAcres": 1, "weather": RAINY,
@@ -53,15 +30,16 @@ CASES = [
 
 @pytest.mark.parametrize("req", CASES, ids=lambda r: f"{r['cropKey']}-{r['soilType']}")
 def test_parity_with_js_engine(req):
-    py, js = irrigation.recommend(dict(req)), js_recommend(req)
+    py, js = irrigation.recommend(dict(req)), run_js([("irrigation", req)])[0]
     for a, b in zip(py["strategies"], js["strategies"]):
         assert a["id"] == b["id"]
         assert a["totalIrrigationMm"] == pytest.approx(b["totalIrrigationMm"], abs=0.05)
         assert a["litres"] == pytest.approx(b["litres"], abs=2)
+        assert (a["grossIrrigationMm"], a["grossLitres"]) == (b["grossIrrigationMm"], b["grossLitres"])
         assert (a["events"], a["stressDays"]) == (b["events"], b["stressDays"])
         assert a["deepPercolationMm"] == pytest.approx(b["deepPercolationMm"], abs=0.05)
         assert [s["depletionMm"] for s in a["series"]] == pytest.approx([s["depletionMm"] for s in b["series"]], abs=0.05)
-    for k in ("decision", "stage", "kc", "etcMmDay", "depletionMm", "tawMm", "rawMm", "depthMm", "nextCheckDate"):
+    for k in ("decision", "stage", "kc", "etcMmDay", "depletionMm", "tawMm", "rawMm", "depthMm", "efficiency", "grossDepthMm", "grossLitres", "nextCheckDate"):
         assert py["today"][k] == js["today"][k], k
     assert py["comparison"] == js["comparison"]
     assert py["missingInputs"] == js["missingInputs"]
@@ -72,6 +50,12 @@ def test_label_and_shape():
     r = irrigation.recommend(dict(CASES[0]))
     assert r["comparison"]["label"] == "simulated estimate, not measured savings"
     assert [s["id"] for s in r["strategies"]] == ["fixed", "threshold", "weather_aware"]
+
+
+def test_method_changes_water_to_pump_but_not_crop_need():
+    drip, flood, unknown = (irrigation.recommend({**CASES[0], "method": m})["strategies"][2] for m in ("drip", "flood", None))
+    assert drip["totalIrrigationMm"] == flood["totalIrrigationMm"] == unknown["totalIrrigationMm"] > 0
+    assert flood["grossLitres"] > drip["grossLitres"] > drip["litres"] and unknown["grossLitres"] is None
 
 
 def test_unknown_crop_and_soil():

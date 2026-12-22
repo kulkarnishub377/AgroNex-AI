@@ -2,12 +2,12 @@
 
 Results are a SIMULATED ESTIMATE, not measured savings.
 """
-import math
-from datetime import date, timedelta
-
 from . import agronomy
+from .jsnum import add_days, diff_days, parse_date, r1, rnd
 
 ACRE_M2 = 4046.86
+# Typical share of pumped water that reaches the root zone (application efficiency, not calibrated).
+EFFICIENCY = {"drip": 0.9, "sprinkler": 0.75, "flood": 0.6}
 COMPARISON_LABEL = "simulated estimate, not measured savings"
 
 
@@ -17,32 +17,8 @@ class EngineError(Exception):
         self.message, self.field = message, field
 
 
-def _rnd(x: float) -> int:
-    """JS Math.round semantics (half up), not Python's banker's rounding."""
-    return math.floor(x + 0.5)
-
-
-def r1(x: float) -> float:
-    return _rnd(x * 10) / 10
-
-
 def clamp(x, lo, hi):
     return max(lo, min(hi, x))
-
-
-def parse_date(s) -> date | None:
-    try:
-        return date.fromisoformat(str(s)[:10])
-    except (ValueError, TypeError):
-        return None
-
-
-def add_days(s: str, n: int) -> str:
-    return (parse_date(s) + timedelta(days=n)).isoformat()
-
-
-def diff_days(a: str, b: str) -> int:
-    return (parse_date(a) - parse_date(b)).days
 
 
 def soil_params(soil_type):
@@ -106,7 +82,7 @@ def root_depth_at(crop, day):
 
 def simulate(strategy: str, days: list[dict], dr0: float, opts: dict | None = None) -> dict:
     opts = opts or {}
-    n_int = max(1, _rnd(opts.get("fixedIntervalDays") or 4))
+    n_int = max(1, rnd(opts.get("fixedIntervalDays") or 4))
     depth = opts["fixedDepthMm"] if opts.get("fixedDepthMm") is not None else 40
     dr, total, events, stress, deep, series = dr0, 0.0, 0, 0, 0.0, []
     for i, d in enumerate(days):
@@ -144,13 +120,13 @@ def simulate(strategy: str, days: list[dict], dr0: float, opts: dict | None = No
                        "rainMm": r1(d["rainMm"] or 0), "etcMm": r1(d["etcMm"])})
         dr = nxt
     acres = 1 if opts.get("acres") is None else opts["acres"]
-    return {"id": strategy, "totalIrrigationMm": r1(total), "litres": _rnd(total * acres * ACRE_M2),
+    return {"id": strategy, "totalIrrigationMm": r1(total), "litres": rnd(total * acres * ACRE_M2),
             "events": events, "stressDays": stress, "deepPercolationMm": r1(deep), "series": series}
 
 
 def recommend(req: dict) -> dict:
     """req keys (camelCase): cropKey, sowingDate, soilType, areaAcres, soilMoisturePct, lastIrrigationDate,
-    horizonDays, fixedIntervalDays, fixedDepthMm, weather (Weather dict), today, crop (override)."""
+    method, horizonDays, fixedIntervalDays, fixedDepthMm, weather (Weather dict), today, crop (override)."""
     missing: list[str] = []
     assumptions: list[dict] = []
     crop = req.get("crop") or agronomy.crops().get(req.get("cropKey"))
@@ -174,6 +150,11 @@ def recommend(req: dict) -> dict:
     fixed_depth = 40 if req.get("fixedDepthMm") is None else req["fixedDepthMm"]
     today = req.get("today") or daily[0]["date"]
     soil_type = req["soilType"]
+    eff = EFFICIENCY.get(req.get("method"))
+
+    def gross(mm):
+        """Water to pump so that `mm` reaches the roots; None when the irrigation method is unknown."""
+        return (r1(mm / eff), rnd(mm / eff * acres * ACRE_M2)) if eff else (None, None)
 
     days = []
     for i in range(horizon):
@@ -218,6 +199,8 @@ def recommend(req: dict) -> dict:
     fixed = simulate("fixed", days, dr0, sopts)
     thr = simulate("threshold", days, dr0, sopts)
     wa = simulate("weather_aware", days, dr0, sopts)
+    for s in (fixed, thr, wa):
+        s["grossIrrigationMm"], s["grossLitres"] = gross(s["totalIrrigationMm"])
 
     wa_today, thr_today = wa["series"][0]["irrigationMm"], thr["series"][0]["irrigationMm"]
     trigger_today = dr0 + d0["etcMm"] - effective_rain(d0["rainMm"]) >= d0["rawMm"]
@@ -243,7 +226,7 @@ def recommend(req: dict) -> dict:
             reasons.append({"code": "rain_today", "text": "Rain forecast for today counts toward the soil water.",
                             "params": {"rainMm": r1(d0["rainMm"])}})
     reasons.append({"code": "etc", "text": "ETc = Kc x ETo for the current growth stage.",
-                    "params": {"kc": _rnd(d0["kc"] * 100) / 100, "etoMmDay": r1(d0["etoMm"]),
+                    "params": {"kc": rnd(d0["kc"] * 100) / 100, "etoMmDay": r1(d0["etoMm"]),
                                "etcMmDay": r1(d0["etcMm"])}})
 
     if decision == "irrigate":
@@ -257,8 +240,15 @@ def recommend(req: dict) -> dict:
     vs_mm = fixed["totalIrrigationMm"] - wa["totalIrrigationMm"]
     vs_pct = vs_mm / fixed["totalIrrigationMm"] * 100 if fixed["totalIrrigationMm"] > 0 else 0
 
+    if eff:
+        pct = rnd(eff * 100)
+        assumptions.append({"code": "method_efficiency",
+                            "text": f"About {pct}% of the pumped water is assumed to reach the roots with {req['method']} irrigation "
+                                    "(typical value). Water to pump includes this loss.", "params": {"method": req["method"], "pct": pct}})
+    else:
+        assumptions.append({"code": "net_depth", "text": "Depths are net crop requirement; application efficiency of the irrigation method is not applied."})
+    pump_mm, pump_litres = gross(depth)
     assumptions += [
-        {"code": "net_depth", "text": "Depths are net crop requirement; application efficiency of the irrigation method is not applied."},
         {"code": "effective_rain", "text": "Effective rain = 0 below 5 mm/day, otherwise 80% of rainfall."},
         {"code": "rooting", "text": "Root depth grows linearly from sowing to the end of the development stage. Crop and soil values are typical, not calibrated to this field."},
     ]
@@ -268,13 +258,14 @@ def recommend(req: dict) -> dict:
 
     return {
         "today": {
-            "date": d0["date"], "stage": stage_at(crop, d0["dayNo"]), "kc": _rnd(d0["kc"] * 100) / 100,
+            "date": d0["date"], "stage": stage_at(crop, d0["dayNo"]), "kc": rnd(d0["kc"] * 100) / 100,
             "etoMmDay": r1(d0["etoMm"]), "etcMmDay": r1(d0["etcMm"]), "depletionMm": r1(dr0),
             "tawMm": r1(d0["tawMm"]), "rawMm": r1(d0["rawMm"]), "decision": decision, "depthMm": r1(depth),
-            "litres": _rnd(depth * acres * ACRE_M2), "nextCheckDate": next_check, "reasons": reasons,
+            "litres": rnd(depth * acres * ACRE_M2), "efficiency": eff, "grossDepthMm": pump_mm,
+            "grossLitres": pump_litres, "nextCheckDate": next_check, "reasons": reasons,
         },
         "strategies": [fixed, thr, wa],
-        "comparison": {"vsFixedMm": r1(vs_mm), "vsFixedPct": _rnd(vs_pct * 10) / 10, "label": COMPARISON_LABEL},
+        "comparison": {"vsFixedMm": r1(vs_mm), "vsFixedPct": rnd(vs_pct * 10) / 10, "label": COMPARISON_LABEL},
         "assumptions": assumptions,
         "missingInputs": missing,
         "weatherSource": source,

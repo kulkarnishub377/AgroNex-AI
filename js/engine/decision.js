@@ -158,11 +158,13 @@
       reasoning.push(x.coverage < 0.6
         ? rr('rain_not_enough', 'Forecast rain over the next 2 days (about ' + r1(x.expRain) + ' mm effective, weighted by chance of rain) will not cover the deficit.', { rainMm: r1(x.expRain) })
         : rr('rain_may_cover', 'Forecast rain over the next 2 days could cover part of the deficit (about ' + r1(x.expRain) + ' mm effective), but it is uncertain.', { rainMm: r1(x.expRain) }));
-      var depth = it.depthMm > 0 ? it.depthMm : r1(x.need);
-      var litres = it.litres > 0 ? it.litres : null;
+      // water to pump (includes losses of the irrigation method) when known, otherwise the net need
+      var depth = it.grossDepthMm > 0 ? it.grossDepthMm : it.depthMm > 0 ? it.depthMm : r1(x.need);
+      var litres = it.grossLitres > 0 ? it.grossLitres : it.litres > 0 ? it.litres : null;
       actions.push(aa('irrigate_depth', 'Consider applying about ' + r1(depth) + ' mm of water' + (litres ? ' (about ' + litres + ' litres for this planting)' : '') + ', preferably in the morning or evening.', { depthMm: r1(depth), litres: litres || 0 }, '#/irrigation'));
       actions.push(aa('check_soil', 'Check the soil by hand (about 10 cm down) before irrigating; skip if it is still clearly moist.', {}));
       caveats.push(cc('simulated_estimate', 'This is a simulated water-balance estimate, not a measurement or a guaranteed saving.', {}));
+      if (it.grossDepthMm > 0) caveats.push(cc('includes_losses', 'The amount includes typical losses of your irrigation method: about ' + Math.round(it.efficiency * 100) + '% of the pumped water reaches the roots.', { pct: Math.round(it.efficiency * 100) }));
       return {
         urgency: x.stressed ? (x.coverage >= 1 ? 0.7 : 1.0) : (x.coverage >= 0.6 ? 0.4 : 0.7), conf: 0.85,
         titleKey: 'dec.title.irrigate', params: { depthMm: r1(depth) },
