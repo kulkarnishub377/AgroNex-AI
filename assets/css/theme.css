@@ -1038,3 +1038,20 @@ html.dark .an-sim-bar { color: var(--accent-ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ---------- Farm report and printing ---------- */
+.an-report-part { margin-bottom: 0.75rem; }
+.an-report-part td:first-child { white-space: nowrap; }
+.an-report-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 0.4rem 0 0; }
+.an-report-facts dt { font-size: 0.74rem; color: var(--muted); }
+.an-report-facts dd { margin: 0; font-weight: 600; font-size: 0.9rem; }
+@media print {
+  /* paper is white whatever the screen theme is */
+  :root, html.dark { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-2: #000; --muted: #333; --subtle: #333; --border: #999; }
+  .an-rail, .an-topbar, .an-bottom-nav, .an-scrim, .an-footer, footer, .an-toasts, #an-toasts, .an-page-head button { display: none !important; }
+  .an-main-col, .an-main, body { background: #fff !important; }
+  .an-shell, .an-main-col, .an-main { display: block !important; margin: 0 !important; padding: 0 !important; min-height: 0; }
+  .an-card { box-shadow: none !important; transform: none !important; break-inside: avoid; }
+  .an-view *, #app-view * { animation: none !important; }
+  .an-table-wrap { overflow: visible; box-shadow: none; }
+}

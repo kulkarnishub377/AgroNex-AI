@@ -19,6 +19,7 @@
     r.register('/weather', { view: 'weather', auth: true, titleKey: 'nav.weather' });
     r.register('/calendar', { view: 'calendar', auth: true, titleKey: 'nav.calendar' });
     r.register('/mandi', { view: 'mandi', auth: true, titleKey: 'nav.mandi' });
+    r.register('/report', { view: 'report', auth: true, titleKey: 'nav.report' });
     r.register('/chat', { view: 'chat', auth: true, titleKey: 'nav.chat' });
     r.register('/health', { view: 'health', auth: true, titleKey: 'nav.health' });
     r.register('/notifications', { view: 'notifications', auth: true, titleKey: 'nav.notifications' });

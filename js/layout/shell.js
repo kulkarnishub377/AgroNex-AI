@@ -21,7 +21,8 @@
     { group: 'nav.group.planning', items: [
       { path: '/weather', icon: 'cloud', key: 'nav.weather' },
       { path: '/calendar', icon: 'calendar', key: 'nav.calendar' },
-      { path: '/mandi', icon: 'chart', key: 'nav.mandi' }
+      { path: '/mandi', icon: 'chart', key: 'nav.mandi' },
+      { path: '/report', icon: 'book', key: 'nav.report' }
     ] },
     { group: 'nav.group.more', items: [
       { path: '/chat', icon: 'chat', key: 'nav.chat', preview: true },
