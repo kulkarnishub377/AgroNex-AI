@@ -133,7 +133,8 @@
         ui.statTile({ label: t('irrigation.eto'), value: num(td.etoMmDay), icon: 'sun' }) +
         ui.statTile({ label: t('irrigation.kc'), value: num(td.kc, 2), hint: AN.i18n.has('calendar.stage.' + td.stage) ? t('calendar.stage.' + td.stage) : td.stage, icon: 'sprout' }) +
         ui.statTile({ label: t('irrigation.etc'), value: num(td.etcMmDay), icon: 'drop', tone: 'water' }) +
-        ui.statTile({ label: t('irrigation.depth'), value: num(td.depthMm) + ' ' + t('common.mm'), hint: num(td.litres, 0) + ' ' + t('common.litres'), icon: 'drop', tone: 'water' }) + '</div>' +
+        ui.statTile({ label: t('irrigation.depth'), value: num(td.depthMm) + ' ' + t('common.mm'), hint: num(td.litres, 0) + ' ' + t('common.litres'), icon: 'drop', tone: 'water' }) +
+        (td.grossDepthMm > 0 ? ui.statTile({ label: t('irr.pump'), value: num(td.grossLitres, 0) + ' ' + t('common.litres'), hint: t('irr.pumpHint', { mm: num(td.grossDepthMm) }), icon: 'power', tone: 'water' }) : '') + '</div>' +
         tankHtml(td) + ui.reasoningList(reasons, t('irrigation.reasons'))
     });
   }
@@ -144,7 +145,7 @@
       caption: t('irrigation.strategies'),
       columns: [
         { key: 'id', label: t('irrigation.strategies'), render: function (x) { return '<span style="color:' + (STRAT_COLORS[x.id] || 'inherit') + '" aria-hidden="true">■</span> ' + esc(t('irrigation.strategy.' + x.id)); } },
-        { key: 'totalIrrigationMm', label: t('irrigation.totalMm'), align: 'right', render: function (x) { return esc(num(x.totalIrrigationMm)) + '<div class="an-muted text-xs">' + esc(num(x.litres, 0)) + ' ' + esc(t('common.litres')) + '</div>'; } },
+        { key: 'totalIrrigationMm', label: t('irrigation.totalMm'), align: 'right', render: function (x) { return esc(num(x.totalIrrigationMm)) + '<div class="an-muted text-xs">' + esc(num(x.litres, 0)) + ' ' + esc(t('common.litres')) + (x.grossLitres ? '<br>' + esc(t('irr.toPump', { n: num(x.grossLitres, 0) })) : '') + '</div>'; } },
         { key: 'events', label: t('irrigation.events'), align: 'right', render: function (x) { return esc(num(x.events, 0)); } },
         { key: 'stressDays', label: t('irrigation.stressDays'), align: 'right', render: function (x) { return x.stressDays > 0 ? ui.badge(num(x.stressDays, 0), 'warn') : esc(num(x.stressDays, 0)); } },
         { key: 'deepPercolationMm', label: t('irrigation.deepPerc'), align: 'right', render: function (x) { return esc(num(x.deepPercolationMm)); } }

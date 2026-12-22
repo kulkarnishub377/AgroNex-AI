@@ -33,6 +33,8 @@
     if (x === null || x === undefined) return '';
     if (typeof x !== 'object') return String(x);
     if (x.key) return t(x.key, x.params);
+    var k = x.code && 'dz.ex.' + x.code; // server explanation: translate by code; scans saved before params existed keep their text
+    if (k && x.params && AN.i18n.has(k)) return t(k, AN.fv.params(x.params));
     if (x.text) return String(x.text);
     return AN.tName(x);
   }
@@ -207,7 +209,7 @@
       if (!env || !env.ok) { out.innerHTML = ui.errorBox(env && env.error, { retryAction: env && env.error && env.error.code === 'NETWORK' ? 'analyze' : null }); return; }
       S.current = env.data; S.tab = 'confirmSteps';
       out.innerHTML = resultHtml(env);
-      ui.toast(t('disease.saved'), 'success');
+      if (env.meta && env.meta.notSaved) ui.toast(t('dz.sampleShown'), 'info'); else ui.toast(t('disease.saved'), 'success');
       return loadHistory(el);
     });
   }

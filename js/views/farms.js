@@ -49,7 +49,7 @@
   fv.plantingLabel = function (c) { return fv.cropName(c.cropKey) + ' - ' + U.formatDate(c.sowingDate); };
   fv.statusTone = function (s) { return s === 'growing' ? 'ok' : s === 'planned' ? 'info' : 'neutral'; };
 
-  function prepParams(p, kind) {
+  var prepParams = fv.params = function (p, kind) {
     var o = {}, k;
     for (k in (p || {})) o[k] = p[k];
     if (o.classLabel) o.disease = fv.diseaseName(o.classLabel);
@@ -61,7 +61,7 @@
     }
     if (typeof o.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.date)) o.date = U.formatDate(o.date);
     return o;
-  }
+  };
   fv.tx = function (kind, item) {
     if (!item) return '';
     if (typeof item === 'string') return item;

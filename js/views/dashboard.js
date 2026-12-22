@@ -84,7 +84,7 @@
     return '<div class="flex items-center justify-between gap-2 mb-2">' + ui.badge(t('irrigation.decision.' + it.decision), tone) +
       '<span class="an-muted text-xs">' + esc(t('dash.nextCheck', { date: U.formatDate(it.nextCheckDate, { day: 'numeric', month: 'short' }) })) + '</span></div>' +
       '<div class="flex items-center justify-between gap-2"><strong style="font-size:1.4rem;font-family:var(--font-display)">' + esc(num(it.depthMm, 1)) + ' ' + esc(t('common.mm')) + '</strong>' +
-      '<span class="an-muted text-xs">' + esc(t('dash.litresShort', { n: num(it.litres) })) + '</span></div>' +
+      '<span class="an-muted text-xs">' + esc(it.grossLitres ? t('irr.toPump', { n: num(it.grossLitres) }) : t('dash.litresShort', { n: num(it.litres) })) + '</span></div>' +
       '<div class="an-muted text-xs mt-1">' + esc(t('irrigation.simulatedNote')) + '</div>';
   }
 

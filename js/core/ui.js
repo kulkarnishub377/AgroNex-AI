@@ -164,7 +164,7 @@
 
     errorMessage: function (err) {
       if (!err) return t('common.errorGeneric');
-      var map = { AUTH: 'common.errorAuth', NETWORK: 'common.errorNetwork', SERVER: 'common.errorServer', NOT_FOUND: 'common.errorNotFound', VALIDATION: 'common.errorValidation' };
+      var map = { AUTH: 'common.errorAuth', NETWORK: 'common.errorNetwork', SERVER: 'common.errorServer', NOT_FOUND: 'common.errorNotFound', VALIDATION: 'common.errorValidation', RATE_LIMIT: 'common.errorRateLimit' };
       if (err.code === 'VALIDATION' && err.message) return err.message;
       return t(map[err.code] || 'common.errorGeneric');
     },

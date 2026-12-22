@@ -77,7 +77,7 @@
           if (e.code === 'AUTH') top = ui.errorBox(t('auth.invalidCreds'));
           else if (e.code === 'VALIDATION' && e.field === 'phone') fe.phone = t('auth.phoneInvalid');
           else if (e.code === 'VALIDATION' && e.field === 'password') fe.password = t('auth.passwordShort');
-          else top = ui.errorBox(e, { retryAction: 'retry' });
+          else top = ui.errorBox(e, e.code === 'RATE_LIMIT' ? null : { retryAction: 'retry' });
           paint({ phone: d.phone }, fe, top);
           focusFirst(fe);
         });

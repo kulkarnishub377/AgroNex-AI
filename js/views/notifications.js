@@ -8,6 +8,19 @@
   var unbind = null, dead = false, host = null, items = [], filter = 'all';
   var TYPES = ['irrigation', 'weather', 'disease', 'task', 'system'];
   var TONE = { irrigation: 'info', weather: 'info', disease: 'warn', task: 'ok', system: 'neutral' };
+  /** Server notifications carry a payload that is translated here; others have ready {en,hi,mr} or plain text. */
+  function titleOf(n) {
+    var p = n.payload || {}, crop = p.cropKey ? fv.cropName(p.cropKey) : '';
+    if (p.kind === 'advice') return fv.recTitle(p) + (crop ? ' (' + crop + ')' : '');
+    if (p.kind === 'task') return t('nt.taskTitle', { task: AN.tName(p.taskTitle), crop: crop });
+    return text(n.title);
+  }
+  function bodyOf(n) {
+    var p = n.payload || {};
+    if (p.kind === 'advice') return fv.tx('r', p.item) + ' ' + p.farm;
+    if (p.kind === 'task') return t('nt.taskDue', { date: U.formatDate(p.date), farm: p.farm }) + ' ' + AN.tName(p.taskNotes);
+    return text(n.body);
+  }
   function text(v) { return v && typeof v === 'object' ? AN.tName(v) : (v == null ? '' : String(v)); }
 
   function listHtml(list) {
@@ -21,8 +34,8 @@
         '<div class="flex-1" style="min-width:0"><div class="flex flex-wrap items-center gap-1">' +
         (n.read ? '' : ui.badge(t('fm.notif.new'), 'ok')) +
         ui.badge(t('fm.notif.type.' + type), TONE[type]) +
-        '<strong class="text-sm">' + esc(text(n.title)) + '</strong></div>' +
-        '<p class="text-xs mt-1">' + esc(text(n.body)) + '</p>' +
+        '<strong class="text-sm">' + esc(titleOf(n)) + '</strong></div>' +
+        '<p class="text-xs mt-1">' + esc(bodyOf(n)) + '</p>' +
         '<p class="an-muted text-xs mt-1">' + esc(U.formatDateTime(n.createdAt)) + '</p></div>' +
         '<div class="flex gap-1">' + link + (n.read ? '' : '<button type="button" class="an-btn an-btn-sm" data-action="markRead" data-id="' + esc(n.id) + '">' + esc(t('stub.notifications.markRead')) + '</button>') + '</div></div></li>';
     }).join('') + '</ul>';
