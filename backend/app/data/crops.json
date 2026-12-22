@@ -43,7 +43,7 @@
     85
    ],
    "ph": [
-    5.0,
+    5,
     7.9
    ],
    "rainfall": [
@@ -72,7 +72,7 @@
   ],
   "rootDepthM": [
    0.3,
-   1.0
+   1
   ],
   "p": 0.55,
   "idealRanges": {
@@ -98,7 +98,7 @@
    ],
    "ph": [
     5.5,
-    7.0
+    7
    ],
    "rainfall": [
     60,
@@ -116,7 +116,7 @@
   },
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.4,
-  "kcMid": 1.0,
+  "kcMid": 1,
   "kcEnd": 0.35,
   "stageDays": [
    20,
@@ -126,7 +126,7 @@
   ],
   "rootDepthM": [
    0.3,
-   1.0
+   1
   ],
   "p": 0.5,
   "idealRanges": {
@@ -151,7 +151,7 @@
     20
    ],
    "ph": [
-    6.0,
+    6,
     8.8
    ],
    "rainfall": [
@@ -206,7 +206,7 @@
    ],
    "ph": [
     5.5,
-    6.0
+    6
    ],
    "rainfall": [
     60,
@@ -278,7 +278,7 @@
   },
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.4,
-  "kcMid": 1.0,
+  "kcMid": 1,
   "kcEnd": 0.3,
   "stageDays": [
    15,
@@ -549,7 +549,7 @@
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.5,
   "kcMid": 1.1,
-  "kcEnd": 1.0,
+  "kcEnd": 1,
   "stageDays": [
    120,
    90,
@@ -638,7 +638,7 @@
    ],
    "ph": [
     4.5,
-    7.0
+    7
    ],
    "rainfall": [
     89,
@@ -710,7 +710,7 @@
   },
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.4,
-  "kcMid": 1.0,
+  "kcMid": 1,
   "kcEnd": 0.75,
   "stageDays": [
    20,
@@ -745,8 +745,8 @@
     90
    ],
    "ph": [
-    6.0,
-    7.0
+    6,
+    7
    ],
    "rainfall": [
     40,
@@ -799,7 +799,7 @@
     95
    ],
    "ph": [
-    6.0,
+    6,
     6.8
    ],
    "rainfall": [
@@ -818,7 +818,7 @@
   },
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.5,
-  "kcMid": 1.0,
+  "kcMid": 1,
   "kcEnd": 0.8,
   "stageDays": [
    30,
@@ -907,8 +907,8 @@
     95
    ],
    "ph": [
-    6.0,
-    8.0
+    6,
+    8
    ],
    "rainfall": [
     100,
@@ -926,7 +926,7 @@
   },
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.6,
-  "kcMid": 1.0,
+  "kcMid": 1,
   "kcEnd": 0.9,
   "stageDays": [
    60,
@@ -936,7 +936,7 @@
   ],
   "rootDepthM": [
    0.5,
-   1.0
+   1
   ],
   "p": 0.4,
   "idealRanges": {
@@ -962,7 +962,7 @@
    ],
    "ph": [
     6.5,
-    7.0
+    7
    ],
    "rainfall": [
     40,
@@ -980,7 +980,7 @@
   },
   "source": "kaggle-crop-recommendation-label",
   "kcIni": 0.95,
-  "kcMid": 1.0,
+  "kcMid": 1,
   "kcEnd": 0.95,
   "stageDays": [
    60,
@@ -1070,7 +1070,7 @@
    ],
    "ph": [
     5.8,
-    8.0
+    8
    ],
    "rainfall": [
     60,
@@ -1123,7 +1123,7 @@
     90
    ],
    "ph": [
-    6.0,
+    6,
     7.5
    ],
    "rainfall": [
@@ -1152,7 +1152,7 @@
   ],
   "rootDepthM": [
    0.5,
-   1.0
+   1
   ],
   "p": 0.4,
   "idealRanges": {
@@ -1177,7 +1177,7 @@
     70
    ],
    "ph": [
-    6.0,
+    6,
     7.5
    ],
    "rainfall": [
@@ -1206,7 +1206,7 @@
   ],
   "rootDepthM": [
    0.3,
-   1.0
+   1
   ],
   "p": 0.4,
   "idealRanges": {
@@ -1231,8 +1231,8 @@
     75
    ],
    "ph": [
-    6.0,
-    7.0
+    6,
+    7
    ],
    "rainfall": [
     60,
@@ -1285,7 +1285,7 @@
     80
    ],
    "ph": [
-    5.0,
+    5,
     6.5
    ],
    "rainfall": [
@@ -1339,7 +1339,7 @@
     70
    ],
    "ph": [
-    6.0,
+    6,
     7.5
    ],
    "rainfall": [
@@ -1393,7 +1393,7 @@
     85
    ],
    "ph": [
-    6.0,
+    6,
     7.5
    ],
    "rainfall": [
@@ -1422,7 +1422,7 @@
   ],
   "rootDepthM": [
    0.3,
-   1.0
+   1
   ],
   "p": 0.5,
   "idealRanges": {
@@ -1447,8 +1447,8 @@
     80
    ],
    "ph": [
-    6.0,
-    7.0
+    6,
+    7
    ],
    "rainfall": [
     60,

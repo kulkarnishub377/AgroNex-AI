@@ -28,6 +28,16 @@ def knowledge() -> list:
 
 
 @lru_cache(maxsize=1)
+def calendars() -> dict:
+    return _load("calendars.json")
+
+
+@lru_cache(maxsize=1)
+def diseases() -> dict:
+    return _load("diseases.json")
+
+
+@lru_cache(maxsize=1)
 def _weather_raw() -> dict:
     return _load("weather_fallback.json")
 

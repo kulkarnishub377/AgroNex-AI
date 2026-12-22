@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -60,6 +60,15 @@ class CropPlanting(Base):
     last_irrigation_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
     soil_moisture_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
     farm: Mapped[Farm] = relationship(back_populates="crops")
+    done_tasks: Mapped[list["CalendarDone"]] = relationship(cascade="all, delete-orphan")
+
+
+class CalendarDone(Base):
+    """A crop-calendar task the farmer marked as done. The tasks themselves are computed, not stored."""
+    __tablename__ = "calendar_done"
+    planting_id: Mapped[str] = mapped_column(ForeignKey("farm_crops.id"), primary_key=True)
+    task_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
 class DiseaseRecord(Base):
@@ -73,11 +82,15 @@ class DiseaseRecord(Base):
 
 class Notification(Base):
     __tablename__ = "notifications"
+    __table_args__ = (Index("uq_notification_dedupe", "user_id", "dedupe_key", unique=True),)
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=_id)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id"), index=True)
     title: Mapped[str] = mapped_column(String(200))
     body: Mapped[str] = mapped_column(Text, default="")
     read: Mapped[bool] = mapped_column(Boolean, default=False)
+    type: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    dedupe_key: Mapped[str | None] = mapped_column(String(160), nullable=True)  # one notification per event
+    payload: Mapped[dict | None] = mapped_column(JSON, nullable=True)  # {titleKey, bodyKey, params, link}: translated by the website
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 

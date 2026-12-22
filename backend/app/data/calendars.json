@@ -1,0 +1,534 @@
+{
+ "tomato": [
+  {
+   "key": "basal_fert",
+   "type": "fertilizer",
+   "titleKey": "cal.task.basal_fert",
+   "notesKey": "cal.task.basal_fert.notes",
+   "title": {
+    "en": "Basal nutrition check",
+    "hi": "बेसल पोषण जाँच",
+    "mr": "पायाभूत अन्नद्रव्य तपासणी"
+   },
+   "notes": {
+    "en": "Confirm basal nutrients were applied as per your soil test and local guidance.",
+    "hi": "मिट्टी जाँच और स्थानीय सलाह के अनुसार बेसल पोषक तत्व दिए गए हैं, यह सुनिश्चित करें।",
+    "mr": "माती तपासणी व स्थानिक सल्ल्यानुसार पायाभूत अन्नद्रव्ये दिली आहेत याची खात्री करा."
+   },
+   "dayOffset": 0
+  },
+  {
+   "key": "transplant_check",
+   "type": "scouting",
+   "titleKey": "cal.task.transplant_check",
+   "notesKey": "cal.task.transplant_check.notes",
+   "title": {
+    "en": "Check transplant establishment",
+    "hi": "रोपाई की स्थापना जाँचें",
+    "mr": "रोपांची स्थापना तपासा"
+   },
+   "notes": {
+    "en": "Replace dead seedlings and make sure plants are upright.",
+    "hi": "मरे पौधे बदलें और सुनिश्चित करें कि पौधे सीधे हैं।",
+    "mr": "मेलेली रोपे बदला आणि रोपे सरळ असल्याची खात्री करा."
+   },
+   "dayOffset": 7
+  },
+  {
+   "key": "irrigation_check",
+   "type": "irrigation",
+   "titleKey": "cal.task.irrigation_check",
+   "notesKey": "cal.task.irrigation_check.notes",
+   "title": {
+    "en": "Soil moisture and irrigation check",
+    "hi": "मिट्टी की नमी और सिंचाई जाँच",
+    "mr": "मातीतील ओलावा व सिंचन तपासणी"
+   },
+   "notes": {
+    "en": "Check soil moisture and use the Irrigation tool for a simulated estimate.",
+    "hi": "मिट्टी की नमी जाँचें और अनुमान के लिए सिंचाई टूल देखें।",
+    "mr": "मातीतील ओलावा तपासा आणि अंदाजासाठी सिंचन साधन पाहा."
+   },
+   "dayOffset": 5,
+   "repeatEvery": 5
+  },
+  {
+   "key": "scouting",
+   "type": "scouting",
+   "titleKey": "cal.task.scouting",
+   "notesKey": "cal.task.scouting.notes",
+   "title": {
+    "en": "Field scouting",
+    "hi": "खेत का निरीक्षण",
+    "mr": "शेताची पाहणी"
+   },
+   "notes": {
+    "en": "Walk the field, check leaves for spots, pests or wilting; scan a leaf in the Disease tool if unsure.",
+    "hi": "खेत में घूमें, पत्तियों पर धब्बे, कीट या मुरझाना देखें; संदेह हो तो रोग टूल में पत्ती स्कैन करें।",
+    "mr": "शेतात फिरून पानांवर ठिपके, कीड किंवा मर तपासा; शंका असल्यास रोग साधनात पान स्कॅन करा."
+   },
+   "dayOffset": 10,
+   "repeatEvery": 10
+  },
+  {
+   "key": "top_dress_25",
+   "type": "fertilizer",
+   "titleKey": "cal.task.top_dress_25",
+   "notesKey": "cal.task.top_dress_25.notes",
+   "title": {
+    "en": "Top-dressing timing",
+    "hi": "टॉप-ड्रेसिंग का समय",
+    "mr": "वरखत देण्याची वेळ"
+   },
+   "notes": {
+    "en": "Time for a top-dressing round if the crop needs it; postpone if heavy rain is forecast. Ask local guidance for amounts.",
+    "hi": "फसल को ज़रूरत हो तो टॉप-ड्रेसिंग का समय; भारी बारिश का पूर्वानुमान हो तो टालें। मात्रा के लिए स्थानीय सलाह लें।",
+    "mr": "पिकाला गरज असल्यास वरखताची वेळ; जोरदार पावसाचा अंदाज असल्यास पुढे ढकला. प्रमाणासाठी स्थानिक सल्ला घ्या."
+   },
+   "dayOffset": 25
+  },
+  {
+   "key": "staking",
+   "type": "scouting",
+   "titleKey": "cal.task.staking",
+   "notesKey": "cal.task.staking.notes",
+   "title": {
+    "en": "Stake and tie plants",
+    "hi": "पौधों को सहारा दें और बाँधें",
+    "mr": "झाडांना आधार द्या व बांधा"
+   },
+   "notes": {
+    "en": "Support plants with stakes or strings to keep fruit off the soil.",
+    "hi": "फल मिट्टी से दूर रखने के लिए खूँटी या रस्सी से सहारा दें।",
+    "mr": "फळे मातीपासून दूर राहावी म्हणून काठ्या किंवा दोरीने आधार द्या."
+   },
+   "dayOffset": 28
+  },
+  {
+   "key": "spray_review_40",
+   "type": "spray",
+   "titleKey": "cal.task.spray_review_40",
+   "notesKey": "cal.task.spray_review_40.notes",
+   "title": {
+    "en": "Crop protection review",
+    "hi": "फसल सुरक्षा समीक्षा",
+    "mr": "पीक संरक्षण आढावा"
+   },
+   "notes": {
+    "en": "Spray only if scouting shows a real problem, and avoid windy or rainy hours. Follow local guidance and label instructions.",
+    "hi": "निरीक्षण में वास्तविक समस्या दिखे तभी छिड़काव करें; तेज हवा या बारिश के समय न करें। स्थानीय सलाह और लेबल निर्देश मानें।",
+    "mr": "पाहणीत खरी समस्या दिसली तरच फवारणी करा; वारा किंवा पावसाच्या वेळी टाळा. स्थानिक सल्ला व लेबलच्या सूचना पाळा."
+   },
+   "dayOffset": 40
+  },
+  {
+   "key": "top_dress_55",
+   "type": "fertilizer",
+   "titleKey": "cal.task.top_dress_55",
+   "notesKey": "cal.task.top_dress_55.notes",
+   "title": {
+    "en": "Top-dressing timing",
+    "hi": "टॉप-ड्रेसिंग का समय",
+    "mr": "वरखत देण्याची वेळ"
+   },
+   "notes": {
+    "en": "Time for a top-dressing round if the crop needs it; postpone if heavy rain is forecast. Ask local guidance for amounts.",
+    "hi": "फसल को ज़रूरत हो तो टॉप-ड्रेसिंग का समय; भारी बारिश का पूर्वानुमान हो तो टालें। मात्रा के लिए स्थानीय सलाह लें।",
+    "mr": "पिकाला गरज असल्यास वरखताची वेळ; जोरदार पावसाचा अंदाज असल्यास पुढे ढकला. प्रमाणासाठी स्थानिक सल्ला घ्या."
+   },
+   "dayOffset": 55
+  },
+  {
+   "key": "harvest_picking",
+   "type": "harvest",
+   "titleKey": "cal.task.harvest_picking",
+   "notesKey": "cal.task.harvest_picking.notes",
+   "title": {
+    "en": "Harvest picking",
+    "hi": "फल तुड़ाई",
+    "mr": "फळांची तोडणी"
+   },
+   "notes": {
+    "en": "Pick ripe fruit regularly; sort out damaged fruit.",
+    "hi": "पके फल नियमित तोड़ें; खराब फल अलग करें।",
+    "mr": "पिकलेली फळे नियमित तोडा; खराब फळे वेगळी करा."
+   },
+   "dayOffset": 85,
+   "repeatEvery": 7,
+   "repeatUntil": 140
+  }
+ ],
+ "cotton": [
+  {
+   "key": "basal_fert",
+   "type": "fertilizer",
+   "titleKey": "cal.task.basal_fert",
+   "notesKey": "cal.task.basal_fert.notes",
+   "title": {
+    "en": "Basal nutrition check",
+    "hi": "बेसल पोषण जाँच",
+    "mr": "पायाभूत अन्नद्रव्य तपासणी"
+   },
+   "notes": {
+    "en": "Confirm basal nutrients were applied as per your soil test and local guidance.",
+    "hi": "मिट्टी जाँच और स्थानीय सलाह के अनुसार बेसल पोषक तत्व दिए गए हैं, यह सुनिश्चित करें।",
+    "mr": "माती तपासणी व स्थानिक सल्ल्यानुसार पायाभूत अन्नद्रव्ये दिली आहेत याची खात्री करा."
+   },
+   "dayOffset": 0
+  },
+  {
+   "key": "gap_filling",
+   "type": "scouting",
+   "titleKey": "cal.task.gap_filling",
+   "notesKey": "cal.task.gap_filling.notes",
+   "title": {
+    "en": "Gap filling and thinning",
+    "hi": "खाली जगह भरना और विरलन",
+    "mr": "नांगे भरणे व विरळणी"
+   },
+   "notes": {
+    "en": "Fill gaps and thin to one healthy plant per hill.",
+    "hi": "खाली जगह भरें और प्रति स्थान एक स्वस्थ पौधा रखें।",
+    "mr": "नांगे भरा आणि प्रत्येक जागी एक निरोगी रोप ठेवा."
+   },
+   "dayOffset": 12
+  },
+  {
+   "key": "irrigation_check",
+   "type": "irrigation",
+   "titleKey": "cal.task.irrigation_check",
+   "notesKey": "cal.task.irrigation_check.notes",
+   "title": {
+    "en": "Soil moisture and irrigation check",
+    "hi": "मिट्टी की नमी और सिंचाई जाँच",
+    "mr": "मातीतील ओलावा व सिंचन तपासणी"
+   },
+   "notes": {
+    "en": "Check soil moisture and use the Irrigation tool for a simulated estimate.",
+    "hi": "मिट्टी की नमी जाँचें और अनुमान के लिए सिंचाई टूल देखें।",
+    "mr": "मातीतील ओलावा तपासा आणि अंदाजासाठी सिंचन साधन पाहा."
+   },
+   "dayOffset": 10,
+   "repeatEvery": 10
+  },
+  {
+   "key": "top_dress_35",
+   "type": "fertilizer",
+   "titleKey": "cal.task.top_dress_35",
+   "notesKey": "cal.task.top_dress_35.notes",
+   "title": {
+    "en": "Top-dressing timing",
+    "hi": "टॉप-ड्रेसिंग का समय",
+    "mr": "वरखत देण्याची वेळ"
+   },
+   "notes": {
+    "en": "Time for a top-dressing round if the crop needs it; postpone if heavy rain is forecast. Ask local guidance for amounts.",
+    "hi": "फसल को ज़रूरत हो तो टॉप-ड्रेसिंग का समय; भारी बारिश का पूर्वानुमान हो तो टालें। मात्रा के लिए स्थानीय सलाह लें।",
+    "mr": "पिकाला गरज असल्यास वरखताची वेळ; जोरदार पावसाचा अंदाज असल्यास पुढे ढकला. प्रमाणासाठी स्थानिक सल्ला घ्या."
+   },
+   "dayOffset": 35
+  },
+  {
+   "key": "pest_scouting",
+   "type": "scouting",
+   "titleKey": "cal.task.pest_scouting",
+   "notesKey": "cal.task.pest_scouting.notes",
+   "title": {
+    "en": "Pest scouting (bollworm, sucking pests)",
+    "hi": "कीट निरीक्षण (बॉलवर्म, रस चूसक कीट)",
+    "mr": "कीड पाहणी (बोंडअळी, रसशोषक कीड)"
+   },
+   "notes": {
+    "en": "Check squares, flowers and bolls for damage and look for sucking pests on leaves.",
+    "hi": "कलियों, फूलों और डोडों में नुकसान देखें और पत्तियों पर रस चूसक कीट खोजें।",
+    "mr": "पाते, फुले व बोंडांमध्ये नुकसान तपासा आणि पानांवर रसशोषक कीड पाहा."
+   },
+   "dayOffset": 10,
+   "repeatEvery": 7,
+   "repeatUntil": 150
+  },
+  {
+   "key": "top_dress_65",
+   "type": "fertilizer",
+   "titleKey": "cal.task.top_dress_65",
+   "notesKey": "cal.task.top_dress_65.notes",
+   "title": {
+    "en": "Top-dressing timing",
+    "hi": "टॉप-ड्रेसिंग का समय",
+    "mr": "वरखत देण्याची वेळ"
+   },
+   "notes": {
+    "en": "Time for a top-dressing round if the crop needs it; postpone if heavy rain is forecast. Ask local guidance for amounts.",
+    "hi": "फसल को ज़रूरत हो तो टॉप-ड्रेसिंग का समय; भारी बारिश का पूर्वानुमान हो तो टालें। मात्रा के लिए स्थानीय सलाह लें।",
+    "mr": "पिकाला गरज असल्यास वरखताची वेळ; जोरदार पावसाचा अंदाज असल्यास पुढे ढकला. प्रमाणासाठी स्थानिक सल्ला घ्या."
+   },
+   "dayOffset": 65
+  },
+  {
+   "key": "spray_review_75",
+   "type": "spray",
+   "titleKey": "cal.task.spray_review_75",
+   "notesKey": "cal.task.spray_review_75.notes",
+   "title": {
+    "en": "Crop protection review",
+    "hi": "फसल सुरक्षा समीक्षा",
+    "mr": "पीक संरक्षण आढावा"
+   },
+   "notes": {
+    "en": "Spray only if scouting shows a real problem, and avoid windy or rainy hours. Follow local guidance and label instructions.",
+    "hi": "निरीक्षण में वास्तविक समस्या दिखे तभी छिड़काव करें; तेज हवा या बारिश के समय न करें। स्थानीय सलाह और लेबल निर्देश मानें।",
+    "mr": "पाहणीत खरी समस्या दिसली तरच फवारणी करा; वारा किंवा पावसाच्या वेळी टाळा. स्थानिक सल्ला व लेबलच्या सूचना पाळा."
+   },
+   "dayOffset": 75
+  },
+  {
+   "key": "cotton_picking",
+   "type": "harvest",
+   "titleKey": "cal.task.cotton_picking",
+   "notesKey": "cal.task.cotton_picking.notes",
+   "title": {
+    "en": "Cotton picking round",
+    "hi": "कपास चुनाई",
+    "mr": "कापूस वेचणी"
+   },
+   "notes": {
+    "en": "Pick fully opened bolls in dry weather; keep clean and graded.",
+    "hi": "पूरी खिले डोडे सूखे मौसम में चुनें; साफ और अलग-अलग ग्रेड में रखें।",
+    "mr": "पूर्ण उमललेली बोंडे कोरड्या हवामानात वेचा; स्वच्छ व प्रतवारी करून ठेवा."
+   },
+   "dayOffset": 150,
+   "repeatEvery": 15,
+   "repeatUntil": 195
+  }
+ ],
+ "soybean": [
+  {
+   "key": "basal_fert",
+   "type": "fertilizer",
+   "titleKey": "cal.task.basal_fert",
+   "notesKey": "cal.task.basal_fert.notes",
+   "title": {
+    "en": "Basal nutrition check",
+    "hi": "बेसल पोषण जाँच",
+    "mr": "पायाभूत अन्नद्रव्य तपासणी"
+   },
+   "notes": {
+    "en": "Confirm basal nutrients were applied as per your soil test and local guidance.",
+    "hi": "मिट्टी जाँच और स्थानीय सलाह के अनुसार बेसल पोषक तत्व दिए गए हैं, यह सुनिश्चित करें।",
+    "mr": "माती तपासणी व स्थानिक सल्ल्यानुसार पायाभूत अन्नद्रव्ये दिली आहेत याची खात्री करा."
+   },
+   "dayOffset": 0
+  },
+  {
+   "key": "weeding",
+   "type": "scouting",
+   "titleKey": "cal.task.weeding",
+   "notesKey": "cal.task.weeding.notes",
+   "title": {
+    "en": "First weeding",
+    "hi": "पहली निराई",
+    "mr": "पहिली निंदणी"
+   },
+   "notes": {
+    "en": "Remove weeds early; they compete most in the first weeks.",
+    "hi": "खरपतवार जल्दी हटाएँ; शुरुआती हफ्तों में वे सबसे अधिक प्रतिस्पर्धा करते हैं।",
+    "mr": "तण लवकर काढा; सुरुवातीच्या आठवड्यांत ते सर्वाधिक स्पर्धा करतात."
+   },
+   "dayOffset": 20
+  },
+  {
+   "key": "scouting",
+   "type": "scouting",
+   "titleKey": "cal.task.scouting",
+   "notesKey": "cal.task.scouting.notes",
+   "title": {
+    "en": "Field scouting",
+    "hi": "खेत का निरीक्षण",
+    "mr": "शेताची पाहणी"
+   },
+   "notes": {
+    "en": "Walk the field, check leaves for spots, pests or wilting; scan a leaf in the Disease tool if unsure.",
+    "hi": "खेत में घूमें, पत्तियों पर धब्बे, कीट या मुरझाना देखें; संदेह हो तो रोग टूल में पत्ती स्कैन करें।",
+    "mr": "शेतात फिरून पानांवर ठिपके, कीड किंवा मर तपासा; शंका असल्यास रोग साधनात पान स्कॅन करा."
+   },
+   "dayOffset": 14,
+   "repeatEvery": 10,
+   "repeatUntil": 110
+  },
+  {
+   "key": "irrigation_check",
+   "type": "irrigation",
+   "titleKey": "cal.task.irrigation_check",
+   "notesKey": "cal.task.irrigation_check.notes",
+   "title": {
+    "en": "Soil moisture and irrigation check",
+    "hi": "मिट्टी की नमी और सिंचाई जाँच",
+    "mr": "मातीतील ओलावा व सिंचन तपासणी"
+   },
+   "notes": {
+    "en": "Check soil moisture and use the Irrigation tool for a simulated estimate.",
+    "hi": "मिट्टी की नमी जाँचें और अनुमान के लिए सिंचाई टूल देखें।",
+    "mr": "मातीतील ओलावा तपासा आणि अंदाजासाठी सिंचन साधन पाहा."
+   },
+   "dayOffset": 10,
+   "repeatEvery": 10
+  },
+  {
+   "key": "spray_review_45",
+   "type": "spray",
+   "titleKey": "cal.task.spray_review_45",
+   "notesKey": "cal.task.spray_review_45.notes",
+   "title": {
+    "en": "Crop protection review",
+    "hi": "फसल सुरक्षा समीक्षा",
+    "mr": "पीक संरक्षण आढावा"
+   },
+   "notes": {
+    "en": "Spray only if scouting shows a real problem, and avoid windy or rainy hours. Follow local guidance and label instructions.",
+    "hi": "निरीक्षण में वास्तविक समस्या दिखे तभी छिड़काव करें; तेज हवा या बारिश के समय न करें। स्थानीय सलाह और लेबल निर्देश मानें।",
+    "mr": "पाहणीत खरी समस्या दिसली तरच फवारणी करा; वारा किंवा पावसाच्या वेळी टाळा. स्थानिक सल्ला व लेबलच्या सूचना पाळा."
+   },
+   "dayOffset": 45
+  },
+  {
+   "key": "pod_fill_water",
+   "type": "irrigation",
+   "titleKey": "cal.task.pod_fill_water",
+   "notesKey": "cal.task.pod_fill_water.notes",
+   "title": {
+    "en": "Pod-filling moisture check",
+    "hi": "फली भरने के समय नमी जाँच",
+    "mr": "शेंगा भरताना ओलावा तपासणी"
+   },
+   "notes": {
+    "en": "Water stress during flowering and pod filling reduces yield; check moisture carefully.",
+    "hi": "फूल और फली भरने के समय पानी की कमी उपज घटाती है; नमी ध्यान से जाँचें।",
+    "mr": "फुलोरा व शेंगा भरताना पाण्याचा ताण उत्पादन घटवतो; ओलावा काळजीपूर्वक तपासा."
+   },
+   "dayOffset": 65
+  },
+  {
+   "key": "harvest",
+   "type": "harvest",
+   "titleKey": "cal.task.harvest",
+   "notesKey": "cal.task.harvest.notes",
+   "title": {
+    "en": "Harvest window",
+    "hi": "कटाई का समय",
+    "mr": "काढणीचा कालावधी"
+   },
+   "notes": {
+    "en": "Expected harvest period for this crop (typical duration). Check maturity in the field.",
+    "hi": "इस फसल की अपेक्षित कटाई अवधि (सामान्य अवधि)। खेत में परिपक्वता जाँचें।",
+    "mr": "या पिकाचा अपेक्षित काढणी कालावधी (सामान्य कालावधी). शेतात परिपक्वता तपासा."
+   },
+   "atEnd": true
+  }
+ ],
+ "_default": [
+  {
+   "key": "basal_fert",
+   "type": "fertilizer",
+   "titleKey": "cal.task.basal_fert",
+   "notesKey": "cal.task.basal_fert.notes",
+   "title": {
+    "en": "Basal nutrition check",
+    "hi": "बेसल पोषण जाँच",
+    "mr": "पायाभूत अन्नद्रव्य तपासणी"
+   },
+   "notes": {
+    "en": "Confirm basal nutrients were applied as per your soil test and local guidance.",
+    "hi": "मिट्टी जाँच और स्थानीय सलाह के अनुसार बेसल पोषक तत्व दिए गए हैं, यह सुनिश्चित करें।",
+    "mr": "माती तपासणी व स्थानिक सल्ल्यानुसार पायाभूत अन्नद्रव्ये दिली आहेत याची खात्री करा."
+   },
+   "dayOffset": 0
+  },
+  {
+   "key": "irrigation_check",
+   "type": "irrigation",
+   "titleKey": "cal.task.irrigation_check",
+   "notesKey": "cal.task.irrigation_check.notes",
+   "title": {
+    "en": "Soil moisture and irrigation check",
+    "hi": "मिट्टी की नमी और सिंचाई जाँच",
+    "mr": "मातीतील ओलावा व सिंचन तपासणी"
+   },
+   "notes": {
+    "en": "Check soil moisture and use the Irrigation tool for a simulated estimate.",
+    "hi": "मिट्टी की नमी जाँचें और अनुमान के लिए सिंचाई टूल देखें।",
+    "mr": "मातीतील ओलावा तपासा आणि अंदाजासाठी सिंचन साधन पाहा."
+   },
+   "dayOffset": 7,
+   "repeatEvery": 7
+  },
+  {
+   "key": "scouting",
+   "type": "scouting",
+   "titleKey": "cal.task.scouting",
+   "notesKey": "cal.task.scouting.notes",
+   "title": {
+    "en": "Field scouting",
+    "hi": "खेत का निरीक्षण",
+    "mr": "शेताची पाहणी"
+   },
+   "notes": {
+    "en": "Walk the field, check leaves for spots, pests or wilting; scan a leaf in the Disease tool if unsure.",
+    "hi": "खेत में घूमें, पत्तियों पर धब्बे, कीट या मुरझाना देखें; संदेह हो तो रोग टूल में पत्ती स्कैन करें।",
+    "mr": "शेतात फिरून पानांवर ठिपके, कीड किंवा मर तपासा; शंका असल्यास रोग साधनात पान स्कॅन करा."
+   },
+   "dayOffset": 10,
+   "repeatEvery": 10
+  },
+  {
+   "key": "top_dress_30",
+   "type": "fertilizer",
+   "titleKey": "cal.task.top_dress_30",
+   "notesKey": "cal.task.top_dress_30.notes",
+   "title": {
+    "en": "Top-dressing timing",
+    "hi": "टॉप-ड्रेसिंग का समय",
+    "mr": "वरखत देण्याची वेळ"
+   },
+   "notes": {
+    "en": "Time for a top-dressing round if the crop needs it; postpone if heavy rain is forecast. Ask local guidance for amounts.",
+    "hi": "फसल को ज़रूरत हो तो टॉप-ड्रेसिंग का समय; भारी बारिश का पूर्वानुमान हो तो टालें। मात्रा के लिए स्थानीय सलाह लें।",
+    "mr": "पिकाला गरज असल्यास वरखताची वेळ; जोरदार पावसाचा अंदाज असल्यास पुढे ढकला. प्रमाणासाठी स्थानिक सल्ला घ्या."
+   },
+   "dayOffset": 30
+  },
+  {
+   "key": "spray_review_50",
+   "type": "spray",
+   "titleKey": "cal.task.spray_review_50",
+   "notesKey": "cal.task.spray_review_50.notes",
+   "title": {
+    "en": "Crop protection review",
+    "hi": "फसल सुरक्षा समीक्षा",
+    "mr": "पीक संरक्षण आढावा"
+   },
+   "notes": {
+    "en": "Spray only if scouting shows a real problem, and avoid windy or rainy hours. Follow local guidance and label instructions.",
+    "hi": "निरीक्षण में वास्तविक समस्या दिखे तभी छिड़काव करें; तेज हवा या बारिश के समय न करें। स्थानीय सलाह और लेबल निर्देश मानें।",
+    "mr": "पाहणीत खरी समस्या दिसली तरच फवारणी करा; वारा किंवा पावसाच्या वेळी टाळा. स्थानिक सल्ला व लेबलच्या सूचना पाळा."
+   },
+   "dayOffset": 50
+  },
+  {
+   "key": "harvest",
+   "type": "harvest",
+   "titleKey": "cal.task.harvest",
+   "notesKey": "cal.task.harvest.notes",
+   "title": {
+    "en": "Harvest window",
+    "hi": "कटाई का समय",
+    "mr": "काढणीचा कालावधी"
+   },
+   "notes": {
+    "en": "Expected harvest period for this crop (typical duration). Check maturity in the field.",
+    "hi": "इस फसल की अपेक्षित कटाई अवधि (सामान्य अवधि)। खेत में परिपक्वता जाँचें।",
+    "mr": "या पिकाचा अपेक्षित काढणी कालावधी (सामान्य कालावधी). शेतात परिपक्वता तपासा."
+   },
+   "atEnd": true
+  }
+ ]
+}
