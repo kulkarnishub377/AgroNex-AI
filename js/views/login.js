@@ -1,49 +1,59 @@
-/* AgroNex AI - sign-in view. Demo-account quick-fill and the "not secure" notice appear in demo mode only. */
+/* AgroNex AI v4 - Compact sign-in view with password visibility toggle and one-click demo accounts. */
 (function (g) {
   'use strict';
   var AN = g.AgroNex, U = AN.util, esc = U.escapeHtml, ui = AN.ui;
   function t(k, p) { return AN.i18n.t(k, p); }
 
   var unbind = null, offMode = null;
-
   function isDemo() { return AN.http.dataMode() !== 'remote'; }
 
   function demoHtml() {
-    if (!isDemo()) return '';
+    if (!isDemo()) {
+      return '<div class="an-banner an-banner-ok mt-3">' + ui.icon('server') + '<span>' + esc(t('auth.backendLogin')) + '</span></div>';
+    }
     var accts = (AN.config.DEMO_ACCOUNTS || []).map(function (a) {
       var label = t(a.role === 'admin' ? 'auth.demoAdmin' : 'auth.demoFarmer');
-      return '<button type="button" class="an-btn an-btn-sm" data-action="fillDemo" data-phone="' + esc(a.phone) + '" data-password="' + esc(a.password) +
-        '" aria-label="' + esc(t('auth.demoFill', { label: label })) + '">' + ui.icon(a.role === 'admin' ? 'shield' : 'user') + '<span>' + esc(label) + '</span></button>';
-    }).join(' ');
-    return '<div class="mt-4"><h2 class="an-section-title">' + esc(t('auth.demoTitle')) + '</h2><p class="an-muted text-sm mb-2">' + esc(t('auth.demoHint')) + '</p>' +
-      '<div class="flex flex-wrap gap-2">' + accts + '</div></div>';
+      return '<button type="button" class="an-auth-demo-card" data-action="fillDemo" data-phone="' + esc(a.phone) + '" data-password="' + esc(a.password) + '" aria-label="' + esc(t('auth.demoFill', { label: label })) + '">' +
+        '<span class="an-qa-ico ' + (a.role === 'admin' ? 'an-qa-amber' : 'an-qa-green') + '">' + ui.icon(a.role === 'admin' ? 'shield' : 'user') + '</span>' +
+        '<span><strong>' + esc(label) + '</strong><small class="an-mono">' + esc(a.phone) + '</small></span></button>';
+    }).join('');
+    return '<div class="mt-3"><div class="an-section-title" style="margin-top:0">' + esc(t('auth.demoTitle')) + '</div>' +
+      '<p class="an-muted text-xs">' + esc(t('auth.demoHint')) + '</p>' +
+      '<div class="an-auth-demo-grid">' + accts + '</div>' +
+      '<div class="an-banner an-banner-sample mt-2" style="margin-bottom:0">' + ui.icon('info') + '<span class="text-xs">' + esc(t('auth.demoInsecure')) + '</span></div></div>';
   }
 
   function formHtml(vals, errs, topError) {
     vals = vals || {}; errs = errs || {};
-    return (topError ? '<div class="mb-3">' + topError + '</div>' : '') +
+    return (topError ? '<div class="mb-2">' + topError + '</div>' : '') +
       '<form data-action="login" novalidate autocomplete="on">' +
       ui.formField({ id: 'login_phone', name: 'phone', label: t('auth.phone'), type: 'tel', value: vals.phone || '', placeholder: t('auth.phonePlaceholder'),
         required: true, error: errs.phone, autocomplete: 'username', attrs: 'inputmode="numeric" maxlength="10"' }) +
       ui.formField({ id: 'login_password', name: 'password', label: t('auth.password'), type: 'password', value: '', required: true,
-        error: errs.password, autocomplete: 'current-password' }) +
+        error: errs.password, autocomplete: 'current-password', togglePassword: true }) +
       '<button type="submit" class="an-btn an-btn-primary w-full mt-2" id="login_submit">' + esc(t('auth.loginBtn')) + '</button></form>';
   }
 
-  var V = AN.views.login = {
+  AN.views.login = {
     render: function (el, params, query) {
       query = query || {};
-      var next = AN.router.safeNext(query.next);
-      var busy = false;
+      var next = AN.router.safeNext(query.next), busy = false;
 
       function paint(vals, errs, topError) {
-        el.innerHTML = '<div class="an-auth">' + ui.authAside() + '<section class="an-card"><h1 class="text-2xl font-bold mb-1" tabindex="-1">' + esc(t('auth.loginTitle')) + '</h1>' +
-          '<p class="an-muted mb-4">' + esc(t('auth.loginSubtitle')) + '</p>' +
-          (next ? '<p class="an-muted text-xs mb-3">' + esc(t('auth.nextHint')) + '</p>' : '') +
-          '<div id="login_form">' + formHtml(vals, errs, topError) + '</div><div id="login_demo">' + demoHtml() + '</div>' +
-          '<p class="mt-4 text-sm">' + esc(t('auth.noAccount')) + ' <a href="#/register' + (next ? '?next=' + encodeURIComponent(next) : '') + '">' + esc(t('auth.registerLink')) + '</a></p></section></div>';
+        el.innerHTML = '<div class="an-auth-wrap">' + ui.authAside() +
+          '<section class="an-auth-body"><h1 tabindex="-1">' + esc(t('auth.loginTitle')) + '</h1>' +
+          '<p class="an-muted text-sm mb-3">' + esc(t('auth.loginSubtitle')) + '</p>' +
+          (next ? '<div class="an-banner an-banner-info mb-2">' + ui.icon('info') + '<span>' + esc(t('auth.nextHint')) + '</span></div>' : '') +
+          '<div id="login_form">' + formHtml(vals, errs, topError) + '</div>' +
+          '<div id="login_demo">' + demoHtml() + '</div>' +
+          '<p class="mt-3 text-sm an-muted">' + esc(t('auth.noAccount')) + ' <a class="font-semibold" href="#/register' + (next ? '?next=' + encodeURIComponent(next) : '') + '">' + esc(t('auth.registerLink')) + '</a></p></section></div>';
       }
       paint();
+
+      function focusFirst(errs) {
+        var f = el.querySelector('#' + (errs.phone ? 'login_phone' : 'login_password'));
+        if (f) f.focus();
+      }
 
       function submit(form) {
         if (busy) return;
@@ -72,10 +82,6 @@
           focusFirst(fe);
         });
       }
-      function focusFirst(errs) {
-        var id = errs.phone ? 'login_phone' : errs.password ? 'login_password' : 'login_password';
-        var f = el.querySelector('#' + id); if (f) f.focus();
-      }
 
       if (unbind) unbind();
       unbind = U.bindActions(el, {
@@ -88,7 +94,10 @@
         retry: function () { var f = el.querySelector('form'); if (f) submit(f); }
       });
       if (offMode) offMode();
-      offMode = AN.events.on('backend:mode', function () { var d = el.querySelector('#login_demo'); if (d) d.innerHTML = demoHtml(); });
+      offMode = AN.events.on('backend:mode', function () {
+        var d = el.querySelector('#login_demo');
+        if (d) d.innerHTML = demoHtml();
+      });
     },
     destroy: function () {
       if (unbind) { unbind(); unbind = null; }
