@@ -81,7 +81,7 @@ def test_predict_shape_and_sample_flag(ctx):
     assert p == sorted(p, reverse=True) and 0.45 <= p[0] <= 0.80
     assert {"classLabel", "cropKey", "diseaseKey", "isHealthy", "probability"} <= set(d["topK"][0])
     assert d["topK"][0]["cropKey"] == "tomato"  # mock favours the hinted crop
-    assert d["uncertainty"]["level"] in ("medium", "inconclusive")
+    assert d["uncertainty"]["level"] in ("medium", "high")  # website scale: high = very uncertain
     assert all({"code", "text"} <= set(e) for e in d["explanation"]) and any(e["code"] == "mock_model" for e in d["explanation"])
     assert set(d["advice"]) == {"confirmSteps", "organic", "chemical", "prevention"}
     assert d["imageThumb"].startswith("data:image/jpeg;base64,") and "sample result" in d["disclaimer"].lower()

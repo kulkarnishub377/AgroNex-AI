@@ -1,11 +1,8 @@
 """POST /api/disease/predict (multipart image) and GET /api/disease/history."""
 import base64
-import json
 import warnings
 from datetime import datetime, timezone
-from functools import lru_cache
 from io import BytesIO
-from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -16,7 +13,10 @@ from ..db import get_db
 from ..envelope import ApiError, ok
 from ..models import DiseaseRecord, Farm, User, _id
 from ..security import current_user
-from ..services import label_map, model_registry, uncertainty
+from ..services import agronomy, label_map, model_registry, uncertainty
+from ..services.jsnum import rnd
+from ..services.decision import disease_name
+from ..services.predictions import prediction_out
 
 router = APIRouter(prefix="/api/disease", tags=["disease"])
 
@@ -29,17 +29,22 @@ DISCLAIMER = ("This is an automated, possible match from a photo, not a diagnosi
 MOCK_DISCLAIMER = "Sample result, not a real prediction. " + DISCLAIMER
 
 _GENERIC_ADVICE = {
-    "confirmSteps": [{"en": "Compare with a trusted photo guide and show the plant to your local agriculture office or KVK before acting."}],
-    "organic": [{"en": "Remove and destroy badly affected leaves and keep tools clean; ask your local office for options for this crop."}],
-    "chemical": [{"en": "If confirmed and spreading, consult your local agriculture officer or KVK for approved products and safe use. No product names or dosages are given here."}],
-    "prevention": [{"en": "Use healthy planting material, avoid wetting leaves late in the day, rotate crops and scout weekly."}],
+    "confirmSteps": [{"en": "Compare with a trusted photo guide and show the plant to your local agriculture office or KVK before acting.",
+                      "hi": "भरोसेमंद फोटो गाइड से मिलान करें और कुछ भी करने से पहले पौधा स्थानीय कृषि कार्यालय या KVK को दिखाएँ।",
+                      "mr": "विश्वासार्ह फोटो मार्गदर्शकाशी तुलना करा आणि काहीही करण्यापूर्वी झाड स्थानिक कृषी कार्यालय किंवा KVK ला दाखवा."}],
+    "organic": [{"en": "Remove and destroy badly affected leaves and keep tools clean; ask your local office for options for this crop.",
+                 "hi": "ज्यादा प्रभावित पत्तियाँ हटाकर नष्ट करें और औजार साफ रखें; इस फसल के विकल्पों के लिए स्थानीय कार्यालय से पूछें।",
+                 "mr": "जास्त बाधित पाने काढून नष्ट करा आणि अवजारे स्वच्छ ठेवा; या पिकासाठीचे पर्याय स्थानिक कार्यालयाला विचारा."}],
+    "chemical": [{"en": "If confirmed and spreading, consult your local agriculture officer or KVK for approved products and safe use. No product names or dosages are given here.",
+                  "hi": "समस्या पक्की हो और फैल रही हो तो स्वीकृत उत्पादों और सुरक्षित उपयोग के लिए स्थानीय कृषि अधिकारी या KVK से सलाह लें। यहाँ उत्पाद का नाम या मात्रा नहीं दी जाती।",
+                  "mr": "समस्येची खात्री झाली आणि ती पसरत असेल तर मान्यताप्राप्त उत्पादने व सुरक्षित वापरासाठी स्थानिक कृषी अधिकारी किंवा KVK चा सल्ला घ्या. येथे उत्पादनाचे नाव किंवा प्रमाण दिले जात नाही."}],
+    "prevention": [{"en": "Use healthy planting material, avoid wetting leaves late in the day, rotate crops and scout weekly.",
+                    "hi": "स्वस्थ बीज या पौध लगाएँ, शाम को पत्तियाँ गीली न करें, फसल चक्र अपनाएँ और हर हफ्ते खेत देखें।",
+                    "mr": "निरोगी बियाणे किंवा रोपे वापरा, संध्याकाळी पाने ओली करू नका, पीक फेरपालट करा आणि दर आठवड्याला पाहणी करा."}],
 }
-_RETAKE = {"en": "Retake a sharp, well-lit photo of a single affected leaf against a plain background and try again."}
-
-
-@lru_cache(maxsize=1)
-def _knowledge() -> dict:
-    return json.loads((Path(__file__).resolve().parent.parent / "data" / "diseases.json").read_text(encoding="utf8"))
+_RETAKE = {"en": "Retake a sharp, well-lit photo of a single affected leaf against a plain background and try again.",
+           "hi": "एक ही प्रभावित पत्ती की साफ, अच्छी रोशनी वाली फोटो सादी पृष्ठभूमि पर दोबारा लें और फिर कोशिश करें।",
+           "mr": "एकाच बाधित पानाचा स्पष्ट, चांगल्या प्रकाशातील फोटो साध्या पार्श्वभूमीवर पुन्हा घ्या आणि पुन्हा प्रयत्न करा."}
 
 
 def _open_image(data: bytes, content_type: str | None) -> Image.Image:
@@ -73,17 +78,12 @@ def _thumb(img: Image.Image) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def _name(label: str) -> str:
-    k = _knowledge().get(label)
-    return k["name"]["en"] if k else label.replace("___", " - ").replace("_", " ")
-
-
 def _crop_name(key: str | None) -> str:
     return (key or "unknown crop").replace("_", " ")
 
 
 def _advice(top_label: str, level: str) -> dict:
-    k = _knowledge().get(top_label)
+    k = agronomy.diseases().get(top_label)
     adv = k["advice"] if k else _GENERIC_ADVICE
     if level == "inconclusive":
         return {"confirmSteps": [_RETAKE] + list(adv["confirmSteps"]), "organic": [], "chemical": [], "prevention": []}
@@ -91,31 +91,35 @@ def _advice(top_label: str, level: str) -> dict:
 
 
 def _explanation(top: list[dict], unc: dict, crop_hint: str | None, model) -> list[dict]:
-    t1 = top[0]
-    ex = [{"code": "top_match", "text": f"Closest match: {_name(t1['classLabel'])} on {_crop_name(t1['cropKey'])} "
-                                         f"(model score {t1['probability'] * 100:.0f}%)."}]
+    """Why the result looks the way it does. `text` is English; the website translates by code with the params (dz.ex.<code>)."""
+    t1, ex = top[0], []
+
+    def add(code: str, text: str, **params):
+        ex.append({"code": code, "text": text, "params": params})
+
+    p1, gap = rnd(t1["probability"] * 100), rnd(unc["margin"] * 100)
+    add("top_match", f"Closest match: {disease_name(t1['classLabel'])} on {_crop_name(t1['cropKey'])} (model score {p1}%).",
+        classLabel=t1["classLabel"], cropKey=t1["cropKey"], pct=min(99, p1))
     if len(top) > 1:
-        ex.append({"code": "margin", "text": f"Runner-up: {_name(top[1]['classLabel'])} ({top[1]['probability'] * 100:.0f}%); "
-                                              f"gap between first and second is {unc['margin'] * 100:.0f} points."})
-    ex.append({"code": f"uncertainty_{unc['level']}", "text": unc["note"]})
-    if crop_hint:
-        if t1["cropKey"] == crop_hint:
-            ex.append({"code": "crop_hint_match", "text": f"The top match is on the crop you selected ({crop_hint})."})
-        else:
-            ex.append({"code": "crop_hint_mismatch",
-                       "text": f"You selected {crop_hint} but the top match is on {_crop_name(t1['cropKey'])}. "
-                               "Check the crop and the photo; the hint does not change the model's score."})
+        p2 = rnd(top[1]["probability"] * 100)
+        add("margin", f"Runner-up: {disease_name(top[1]['classLabel'])} ({p2}%); gap between first and second is {gap} points.",
+            classLabel=top[1]["classLabel"], pct=p2, gap=min(99, gap))
+    add(f"uncertainty_{unc['level']}", unc["note"])
+    if crop_hint and t1["cropKey"] == crop_hint:
+        add("crop_hint_match", f"The top match is on the crop you selected ({crop_hint}).", cropKey=crop_hint)
+    elif crop_hint:
+        add("crop_hint_mismatch", f"You selected {crop_hint} but the top match is on {_crop_name(t1['cropKey'])}. "
+                                  "Check the crop and the photo; the hint does not change the model's score.", cropKey=crop_hint)
     if t1["isHealthy"]:
-        ex.append({"code": "healthy_prediction",
-                   "text": "The model sees no clear disease pattern. Early or hidden problems may not show in one photo."})
+        add("healthy_prediction", "The model sees no clear disease pattern. Early or hidden problems may not show in one photo.")
     if not label_map.is_known(t1["classLabel"]):
-        ex.append({"code": "class_unmapped", "text": "The model's top label could not be matched to a known PlantVillage class."})
-    elif t1["classLabel"] not in _knowledge():
-        ex.append({"code": "advice_generic", "text": "No detailed guidance is stored for this class yet; general advice is shown."})
-    ex.append({"code": "single_image", "text": "The model only sees this one photo; it was trained on PlantVillage lab-style leaf "
-                                                 "photos and can be unreliable on field photos."})
+        add("class_unmapped", "The model's top label could not be matched to a known PlantVillage class.")
+    elif t1["classLabel"] not in agronomy.diseases():
+        add("advice_generic", "No detailed guidance is stored for this class yet; general advice is shown.")
+    add("single_image", "The model only sees this one photo; it was trained on PlantVillage lab-style leaf photos and can be "
+                        "unreliable on field photos.")
     if model.is_mock:
-        ex.append({"code": "mock_model", "text": "No trained model is loaded; this output is a deterministic sample, not a real prediction."})
+        add("mock_model", "No trained model is loaded; this output is a deterministic sample, not a real prediction.")
     return ex
 
 
@@ -165,7 +169,7 @@ def predict(
     }
     db.add(DiseaseRecord(id=rec_id, user_id=user.id, farm_id=farmId or None, payload=prediction))
     db.commit()
-    return ok(prediction, is_sample=bool(model.is_mock))
+    return ok(prediction_out(prediction), is_sample=bool(model.is_mock))
 
 
 @router.get("/history")
@@ -175,5 +179,5 @@ def history(limit: int = Query(default=50, ge=1, le=200), farmId: str | None = Q
     if farmId:
         q = q.where(DiseaseRecord.farm_id == farmId)
     rows = db.scalars(q.order_by(DiseaseRecord.created_at.desc(), DiseaseRecord.id).limit(limit)).all()
-    items = [r.payload for r in rows]
+    items = [prediction_out(r.payload) for r in rows]
     return ok(items, is_sample=any(p.get("model", {}).get("isMock") for p in items))
