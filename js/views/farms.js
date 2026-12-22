@@ -1,6 +1,4 @@
-/* AgroNex AI - farms list view + shared farmer-view helpers (AgroNex.fv), used by dashboard, farm-detail, advisor,
-   health, etc. (they only use fv at render time, so script order does not matter).
-   Data only via AgroNex.api.* Envelopes. All dynamic text is escaped. */
+/* AgroNex AI v4 - Farms list view + shared AgroNex.fv helpers. */
 (function (g) {
   'use strict';
   var AN = g.AgroNex, U = AN.util, esc = U.escapeHtml, ui = AN.ui;
@@ -11,7 +9,6 @@
   var fv = AN.fv = AN.fv || {};
   fv.SOILS = SOILS; fv.METHODS = METHODS;
 
-  /* ---------- API access that never throws ---------- */
   function failEnv(code, msg) { return { ok: false, error: { code: code, message: msg || '' }, meta: {} }; }
   fv.call = function (path, args) {
     try {
@@ -23,14 +20,12 @@
       }, function () { return failEnv('NETWORK'); });
     } catch (e) { return Promise.resolve(failEnv('NETWORK')); }
   };
-  /** Array out of an Envelope data value ([] or {prop: []}). */
   fv.arr = function (data, prop) {
     if (Array.isArray(data)) return data;
     if (data && prop && Array.isArray(data[prop])) return data[prop];
     return [];
   };
 
-  /* ---------- names and labels ---------- */
   fv.cropName = function (key) {
     var c = AN.data && AN.data.cropsCatalog && AN.data.cropsCatalog[key];
     return c ? AN.tName(c.name) : String(key == null ? '' : key);
@@ -40,7 +35,7 @@
     if (d && d.name) return AN.tName(d.name);
     return String(label || '').replace(/___/g, ' - ').replace(/_/g, ' ').trim();
   };
-  fv.cropOptions = function (selected) {
+  fv.cropOptions = function () {
     var cat = (AN.data && AN.data.cropsCatalog) || {};
     var keys = Object.keys(cat).sort(function (a, b) { return fv.cropName(a).localeCompare(fv.cropName(b), AN.i18n.locale()); });
     return keys.map(function (k) { return { value: k, label: fv.cropName(k) }; });
@@ -54,7 +49,6 @@
   fv.plantingLabel = function (c) { return fv.cropName(c.cropKey) + ' - ' + U.formatDate(c.sowingDate); };
   fv.statusTone = function (s) { return s === 'growing' ? 'ok' : s === 'planned' ? 'info' : 'neutral'; };
 
-  /* ---------- decision text (items are {code,text,params}; translate dec.<kind>.<code> when available) ---------- */
   function prepParams(p, kind) {
     var o = {}, k;
     for (k in (p || {})) o[k] = p[k];
@@ -80,9 +74,7 @@
   };
   fv.priorityTone = function (p) { return p === 'high' ? 'bad' : p === 'medium' ? 'warn' : 'info'; };
 
-  /* ---------- error helpers ---------- */
   fv.errBox = function (env, retryAction) { return ui.errorBox(env && env.error, retryAction ? { retryAction: retryAction } : null); };
-  /** Show an Envelope error on a named form field (falls back to the banner slot). Returns true if placed on a field. */
   fv.fieldError = function (root, field, message) {
     var form = root.querySelector('form'), ctl = form && field ? form.elements[field] : null;
     if (!ctl || !ctl.parentNode) return false;
@@ -99,42 +91,38 @@
     Array.prototype.forEach.call(root.querySelectorAll('[aria-invalid]'), function (n) { n.removeAttribute('aria-invalid'); });
     var b = root.querySelector('#fm-form-banner'); if (b) b.innerHTML = '';
   };
-  /** Place a failed envelope on its field (VALIDATION) or in the banner (everything else). */
   fv.showFailure = function (root, env) {
-    var err = env.error || {};
-    var msg = ui.errorMessage(err);
+    var err = env.error || {}, msg = ui.errorMessage(err);
     if (err.code === 'VALIDATION' && err.field && fv.fieldError(root, err.field, msg)) return;
     var b = root.querySelector('#fm-form-banner');
     if (b) b.innerHTML = ui.errorBox(msg + (err.code === 'NETWORK' ? ' ' + t('fm.retryHint') : ''));
   };
 
-  /* ---------- farm form (modal) ---------- */
   function num(v) { var s = String(v == null ? '' : v).trim().replace(',', '.'); return s === '' ? NaN : Number(s); }
   function two(n) { return n < 10 ? '0' + n : '' + n; }
 
   fv.farmFormHtml = function (f) {
     f = f || {};
-    if (!f.id) { // new farm: prefill the default location (editable, and "Use my location" replaces it)
+    if (!f.id) {
       var L = (AN.config && AN.config.DEFAULT_LOCATION) || {};
       f = Object.assign({ village: L.village, district: L.district, lat: L.lat, lon: L.lon }, f);
     }
     var st = f.soilTest || {};
-    var grid = function (a, b) { return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">' + a + b + '</div>'; };
+    var grid = function (a, b) { return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">' + a + b + '</div>'; };
     return '<form id="fm-farm-form" novalidate><div id="fm-form-banner"></div>' +
       ui.formField({ name: 'name', label: t('farms.name'), value: f.name, required: true }) +
       grid(ui.formField({ name: 'village', label: t('farms.village'), value: f.village }),
         ui.formField({ name: 'district', label: t('farms.district'), value: f.district })) +
       grid(ui.formField({ name: 'lat', label: t('farms.lat'), type: 'number', step: 'any', value: f.lat, required: true }),
         ui.formField({ name: 'lon', label: t('farms.lon'), type: 'number', step: 'any', value: f.lon, required: true })) +
-      '<div class="mb-3"><button type="button" class="an-btn an-btn-sm" data-geo="1">' + ui.icon('farm') + '<span>' + esc(t('fm.useMyLocation')) + '</span></button>' +
-      ' <span class="an-muted text-xs" id="fm-geo-note"></span></div>' +
+      '<div class="mb-2"><button type="button" class="an-btn an-btn-sm" data-geo="1">' + ui.icon('pin') + '<span>' + esc(t('fm.useMyLocation')) + '</span></button> <span class="an-muted text-xs" id="fm-geo-note"></span></div>' +
       grid(ui.formField({ name: 'areaAcres', label: t('farms.area'), type: 'number', step: 'any', min: 0, value: f.areaAcres, required: true }),
         ui.formField({ name: 'waterSource', label: t('farms.waterSource'), value: f.waterSource })) +
       grid(ui.formField({ name: 'soilType', label: t('farms.soilType'), type: 'select', value: f.soilType || 'loam',
         options: SOILS.map(function (k) { return { value: k, label: t('farms.soil.' + k) }; }) }),
         ui.formField({ name: 'irrigationMethod', label: t('farms.irrigationMethod'), type: 'select', value: f.irrigationMethod || 'flood',
           options: METHODS.map(function (k) { return { value: k, label: t('farms.method.' + k) }; }) })) +
-      '<fieldset class="an-card" style="padding:.75rem"><legend class="an-section-title" style="margin:0 .25rem">' + esc(t('farms.soilTest') + ' (' + t('common.optional') + ')') + '</legend>' +
+      '<fieldset class="an-card an-card-tight an-card-flat"><legend class="text-xs font-bold">' + esc(t('farms.soilTest') + ' (' + t('common.optional') + ')') + '</legend>' +
       '<p class="an-muted text-xs mb-2">' + esc(t('fm.soilTestAllOrNone')) + '</p>' +
       grid(ui.formField({ name: 'soilTest.N', label: t('farms.nitrogen'), type: 'number', step: 'any', min: 0, value: st.N }),
         ui.formField({ name: 'soilTest.P', label: t('farms.phosphorus'), type: 'number', step: 'any', min: 0, value: st.P })) +
@@ -144,7 +132,6 @@
       '</fieldset></form>';
   };
 
-  /** Read + validate the farm form. Returns {payload} or {field, message}. */
   fv.readFarmForm = function (form) {
     var d = U.formData(form), out = {};
     function bad(field, key) { return { field: field, message: t(key || 'fm.err.number') }; }
@@ -189,7 +176,6 @@
     }, function () { if (note) note.textContent = t('fm.geoUnavailable'); }, { timeout: 8000, maximumAge: 600000 });
   }
 
-  /** Open the create/edit farm modal. onSaved(farm) is called after a successful save. */
   fv.farmModal = function (farm, onSaved) {
     var m = ui.modal({
       title: t(farm ? 'farms.edit' : 'farms.add'), html: fv.farmFormHtml(farm),
@@ -211,40 +197,48 @@
         });
       }
     });
-    m.el.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('[data-geo]')) geolocate(m.el);
-    });
+    m.el.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-geo]')) geolocate(m.el); });
     return m;
   };
 
-  /* ---------- farms list view ---------- */
-  var unbind = null, dead = false, host = null;
+  var unbind = null, dead = false, host = null, farms = [];
+
+  function statsRow(list) {
+    var acres = list.reduce(function (a, f) { return a + (Number(f.areaAcres) || 0); }, 0);
+    var crops = list.reduce(function (a, f) { return a + (f.crops || []).length; }, 0);
+    var tested = list.filter(function (f) { return !!f.soilTest; }).length;
+    return '<div class="an-grid an-grid-4 mb-3">' +
+      ui.statTile({ label: t('nav.farms'), value: U.formatNumber(list.length, { maximumFractionDigits: 0 }), icon: 'farm' }) +
+      ui.statTile({ label: t('v4.farms.totalAcres'), value: U.formatNumber(acres, { maximumFractionDigits: 1 }) + ' ' + t('common.acres'), icon: 'layers' }) +
+      ui.statTile({ label: t('v4.farms.totalCrops'), value: U.formatNumber(crops, { maximumFractionDigits: 0 }), icon: 'sprout' }) +
+      ui.statTile({ label: t('v4.farms.soilTested'), value: tested + '/' + list.length, icon: 'chart' }) + '</div>';
+  }
 
   function cardHtml(f, activeId) {
     var crops = f.crops || [], active = f.id === activeId;
-    var body = '<p class="an-muted text-sm">' + esc([f.village, f.district].filter(Boolean).join(', ') || t('common.notAvailable')) + '</p>' +
-      '<div class="flex flex-wrap gap-2 my-2">' +
+    var body = '<div class="an-muted text-xs mb-2">' + ui.icon('pin') + ' ' + esc([f.village, f.district].filter(Boolean).join(', ') || t('common.notAvailable')) + '</div>' +
+      '<div class="flex flex-wrap gap-1 mb-2">' +
       ui.badge(U.formatNumber(f.areaAcres) + ' ' + t('common.acres'), 'neutral') +
-      ui.badge(t('farms.soil.' + f.soilType), 'neutral') + ui.badge(t('farms.method.' + f.irrigationMethod), 'neutral') +
+      ui.badge(t('farms.soil.' + f.soilType), 'neutral') +
+      ui.badge(t('farms.method.' + f.irrigationMethod), 'info') +
       ui.badge(f.soilTest ? t('farms.soilTest') : t('farms.soilTestNone'), f.soilTest ? 'ok' : 'warn') + '</div>' +
-      '<p class="text-sm">' + esc(t('farms.crops')) + ': ' + (crops.length ? esc(crops.map(function (c) { return fv.cropName(c.cropKey); }).join(', ')) : '<span class="an-muted">' + esc(t('farms.noCrops')) + '</span>') + '</p>';
-    var foot = '<div class="flex flex-wrap gap-2"><a class="an-btn an-btn-primary an-btn-sm" href="#/farms/' + esc(encodeURIComponent(f.id)) + '">' + esc(t('farms.open')) + '</a>' +
+      '<p class="text-xs"><strong>' + esc(t('farms.crops')) + ':</strong> ' + (crops.length ? esc(crops.map(function (c) { return fv.cropName(c.cropKey); }).join(', ')) : '<span class="an-muted">' + esc(t('farms.noCrops')) + '</span>') + '</p>';
+    var foot = '<div class="flex flex-wrap gap-1">' +
+      '<a class="an-btn an-btn-primary an-btn-sm" href="#/farms/' + esc(encodeURIComponent(f.id)) + '">' + esc(t('farms.open')) + '</a>' +
       (active ? '' : '<button type="button" class="an-btn an-btn-sm" data-action="activate" data-id="' + esc(f.id) + '">' + esc(t('fm.setActive')) + '</button>') +
       '<button type="button" class="an-btn an-btn-sm" data-action="editFarm" data-id="' + esc(f.id) + '">' + esc(t('common.edit')) + '</button>' +
       '<button type="button" class="an-btn an-btn-sm an-btn-danger" data-action="deleteFarm" data-id="' + esc(f.id) + '">' + esc(t('common.delete')) + '</button></div>';
-    return ui.card({ title: f.name, subtitle: f.waterSource ? t('farms.waterSource') + ': ' + f.waterSource : '', html: body, footerHtml: foot,
-      actionsHtml: active ? ui.badge(t('fm.activeBadge'), 'ok') : '' });
+    return ui.card({ title: f.name, subtitle: f.waterSource ? t('farms.waterSource') + ': ' + f.waterSource : '', html: body, footerHtml: foot, actionsHtml: active ? ui.badge(t('fm.activeBadge'), 'ok') : '' });
   }
 
-  fv.farmsListHtml = function (farms, activeId) {
-    if (!farms.length) {
-      return ui.emptyState({ icon: 'farm', title: t('farms.empty'), text: t('farms.emptyText'),
-        actionHtml: '<button type="button" class="an-btn an-btn-primary" data-action="addFarm">' + esc(t('farms.add')) + '</button>' });
+  fv.farmsListHtml = function (list, activeId) {
+    if (!list.length) {
+      return ui.card({ html: ui.emptyState({ icon: 'farm', title: t('farms.empty'), text: t('farms.emptyText'),
+        actionHtml: '<button type="button" class="an-btn an-btn-primary" data-action="addFarm">' + esc(t('farms.add')) + '</button>' }) });
     }
-    return '<div class="an-grid an-grid-3">' + farms.map(function (f) { return cardHtml(f, activeId); }).join('') + '</div>';
+    return statsRow(list) + '<div class="an-grid an-grid-3">' + list.map(function (f) { return cardHtml(f, activeId); }).join('') + '</div>';
   };
 
-  var farms = [];
   function load() {
     var box = host.querySelector('#fm-farms-body');
     box.innerHTML = ui.loading();
@@ -259,10 +253,10 @@
   AN.views.farms = {
     render: function (el) {
       dead = false; host = el;
-      el.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2 mb-4"><div><h1 tabindex="-1">' + esc(t('farms.title')) + '</h1>' +
-        '<p class="an-muted">' + esc(t('farms.subtitle')) + '</p></div>' +
-        '<button type="button" class="an-btn an-btn-primary" data-action="addFarm">' + ui.icon('plus') + '<span>' + esc(t('farms.add')) + '</span></button></div>' +
-        '<div id="fm-farms-body"></div>';
+      el.innerHTML = ui.pageHead({
+        title: t('farms.title'), subtitle: t('farms.subtitle'),
+        actionsHtml: '<button type="button" class="an-btn an-btn-primary" data-action="addFarm">' + ui.icon('plus') + '<span>' + esc(t('farms.add')) + '</span></button>'
+      }) + '<div id="fm-farms-body"></div>';
       unbind = U.bindActions(el, {
         retry: function () { load(); },
         addFarm: function () { fv.farmModal(null, function () { load(); }); },
@@ -270,7 +264,7 @@
           var f = farms.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
           if (f) fv.farmModal(f, function () { load(); });
         },
-        activate: function (b) { AN.store.setActiveFarmId(b.getAttribute('data-id')); load(); AN.shell.renderTopbar(); },
+        activate: function (b) { AN.store.setActiveFarmId(b.getAttribute('data-id')); load(); AN.shell.render(); },
         deleteFarm: function (b) {
           var id = b.getAttribute('data-id');
           ui.confirm(t('farms.deleteConfirm'), { danger: true, okLabel: t('common.delete') }).then(function (ok) {

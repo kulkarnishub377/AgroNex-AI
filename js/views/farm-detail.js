@@ -1,4 +1,4 @@
-/* AgroNex AI - farm detail: summary, soil test, crops table with add/edit/remove, links to calendar/irrigation/advisor. */
+/* AgroNex AI v4 - Compact farm detail with quick-simulate links and one-tap irrigation logging. */
 (function (g) {
   'use strict';
   var AN = g.AgroNex, U = AN.util, esc = U.escapeHtml, ui = AN.ui, fv = AN.fv;
@@ -9,12 +9,12 @@
 
   function cropFormHtml(c) {
     c = c || {};
-    var grid = function (a, b) { return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">' + a + b + '</div>'; };
+    var grid = function (a, b) { return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">' + a + b + '</div>'; };
     return '<form id="fm-crop-form" novalidate><div id="fm-form-banner"></div>' +
       ui.formField({ name: 'cropKey', label: t('farms.crop'), type: 'select', value: c.cropKey || 'tomato', required: true, options: fv.cropOptions() }) +
       grid(ui.formField({ name: 'variety', label: t('farms.variety') + ' (' + t('common.optional') + ')', value: c.variety }),
         ui.formField({ name: 'areaAcres', label: t('farms.cropArea'), type: 'number', step: 'any', min: 0, value: c.areaAcres != null ? c.areaAcres : (farm && farm.areaAcres), required: true })) +
-      grid(ui.formField({ name: 'sowingDate', label: t('farms.sowingDate'), type: 'date', value: c.sowingDate, required: true }),
+      grid(ui.formField({ name: 'sowingDate', label: t('farms.sowingDate'), type: 'date', value: c.sowingDate || U.isoDate(), required: true }),
         ui.formField({ name: 'status', label: t('common.status'), type: 'select', value: c.status || 'growing',
           options: STATUSES.map(function (s) { return { value: s, label: t('farms.status.' + s) }; }) })) +
       grid(ui.formField({ name: 'lastIrrigationDate', label: t('farms.lastIrrigation') + ' (' + t('common.optional') + ')', type: 'date', value: c.lastIrrigationDate }),
@@ -68,21 +68,20 @@
   }
 
   function infoRow(label, value) {
-    return '<div><div class="an-muted text-xs">' + esc(label) + '</div><div>' + esc(value) + '</div></div>';
+    return '<div><div class="an-muted text-xs">' + esc(label) + '</div><div class="text-sm font-semibold">' + esc(value) + '</div></div>';
   }
 
   function paint() {
     var f = farm, crops = f.crops || [], st = f.soilTest;
-    var links = '<a class="an-btn an-btn-sm" href="#/calendar">' + ui.icon('calendar') + '<span>' + esc(t('nav.calendar')) + '</span></a>' +
-      '<a class="an-btn an-btn-sm" href="#/irrigation">' + ui.icon('drop') + '<span>' + esc(t('nav.irrigation')) + '</span></a>' +
-      '<a class="an-btn an-btn-sm" href="#/advisor">' + ui.icon('bulb') + '<span>' + esc(t('nav.advisor')) + '</span></a>';
-    var summary = '<div class="an-grid an-grid-4">' +
+    var summary = '<div class="an-grid an-grid-3">' +
       infoRow(t('farms.location'), [f.village, f.district].filter(Boolean).join(', ') + ' (' + U.formatNumber(f.lat, { maximumFractionDigits: 3 }) + ', ' + U.formatNumber(f.lon, { maximumFractionDigits: 3 }) + ')') +
-      infoRow(t('farms.area'), U.formatNumber(f.areaAcres)) + infoRow(t('farms.soilType'), t('farms.soil.' + f.soilType)) +
-      infoRow(t('farms.irrigationMethod'), t('farms.method.' + f.irrigationMethod)) + infoRow(t('farms.waterSource'), f.waterSource || t('common.notAvailable')) + '</div>';
+      infoRow(t('farms.area'), U.formatNumber(f.areaAcres) + ' ' + t('common.acres')) +
+      infoRow(t('farms.soilType'), t('farms.soil.' + f.soilType)) +
+      infoRow(t('farms.irrigationMethod'), t('farms.method.' + f.irrigationMethod)) +
+      infoRow(t('farms.waterSource'), f.waterSource || t('common.notAvailable')) + '</div>';
     var soil = st ? '<div class="an-grid an-grid-4">' + infoRow(t('farms.nitrogen'), st.N) + infoRow(t('farms.phosphorus'), st.P) +
-        infoRow(t('farms.potassium'), st.K) + infoRow(t('farms.ph'), st.ph) + infoRow(t('farms.testedOn'), U.formatDate(st.testedOn)) + '</div>'
-      : '<p class="an-muted">' + esc(t('farms.soilTestNone')) + '</p>';
+      infoRow(t('farms.potassium'), st.K) + infoRow(t('farms.ph'), st.ph) + infoRow(t('farms.testedOn'), U.formatDate(st.testedOn)) + '</div>'
+      : '<p class="an-muted text-sm">' + esc(t('farms.soilTestNone')) + '</p>';
     var table = ui.table({
       emptyText: t('farms.noCrops'), caption: t('farms.crops'), rows: crops,
       columns: [
@@ -91,19 +90,27 @@
         { key: 'sowingDate', label: t('farms.sowingDate'), render: function (c) { return esc(U.formatDate(c.sowingDate)); } },
         { key: 'status', label: t('common.status'), render: function (c) { return ui.badge(t('farms.status.' + c.status), fv.statusTone(c.status)); } },
         { key: 'lastIrrigationDate', label: t('farms.lastIrrigation'), render: function (c) { return esc(c.lastIrrigationDate ? U.formatDate(c.lastIrrigationDate) : '–'); } },
-        { key: 'soilMoisturePct', label: t('farms.soilMoisture'), align: 'right', render: function (c) { return esc(c.soilMoisturePct != null ? U.formatNumber(c.soilMoisturePct) : '–'); } },
+        { key: 'soilMoisturePct', label: t('farms.soilMoisture'), align: 'right', render: function (c) { return esc(c.soilMoisturePct != null ? U.formatNumber(c.soilMoisturePct) + '%' : '–'); } },
         { key: 'id', label: t('common.actions'), render: function (c) {
-          return '<div class="flex gap-1"><button type="button" class="an-btn an-btn-sm" data-action="editCrop" data-id="' + esc(c.id) + '">' + esc(t('common.edit')) + '</button>' +
+          return '<div class="flex flex-wrap gap-1">' +
+            '<a class="an-btn an-btn-sm an-btn-soft" href="#/irrigation?planting=' + esc(encodeURIComponent(c.id)) + '">' + esc(t('v4.bn.water')) + '</a>' +
+            '<button type="button" class="an-btn an-btn-sm" data-action="waterToday" data-id="' + esc(c.id) + '">' + esc(t('v4.health.logWater')) + '</button>' +
+            '<button type="button" class="an-btn an-btn-sm" data-action="editCrop" data-id="' + esc(c.id) + '">' + esc(t('common.edit')) + '</button>' +
             '<button type="button" class="an-btn an-btn-sm an-btn-danger" data-action="deleteCrop" data-id="' + esc(c.id) + '">' + esc(t('common.delete')) + '</button></div>';
         } }
       ]
     });
-    host.innerHTML = '<div class="mb-2"><a href="#/farms">&larr; ' + esc(t('nav.farms')) + '</a></div>' +
-      '<div class="flex flex-wrap items-center justify-between gap-2 mb-4"><div><h1 tabindex="-1">' + esc(f.name) + '</h1></div>' +
-      '<div class="flex flex-wrap gap-2">' + links + '<button type="button" class="an-btn an-btn-sm an-btn-primary" data-action="editFarm">' + esc(t('farms.edit')) + '</button></div></div>' +
-      '<div class="an-grid an-grid-2">' + ui.card({ title: t('farms.title'), html: summary }) + ui.card({ title: t('farms.soilTest'), html: soil }) + '</div>' +
-      '<div class="mt-4">' + ui.card({ title: t('farms.crops'), html: table,
-        actionsHtml: '<button type="button" class="an-btn an-btn-sm an-btn-primary" data-action="addCrop">' + ui.icon('plus') + '<span>' + esc(t('farms.addCrop')) + '</span></button>' }) + '</div>';
+    host.innerHTML = '<div class="mb-2"><a class="text-xs font-semibold" href="#/farms">&larr; ' + esc(t('nav.farms')) + '</a></div>' +
+      ui.pageHead({
+        title: f.name,
+        actionsHtml: '<a class="an-btn an-btn-sm" href="#/calendar">' + ui.icon('calendar') + esc(t('nav.calendar')) + '</a>' +
+          '<a class="an-btn an-btn-sm" href="#/irrigation">' + ui.icon('drop') + esc(t('v4.farms.quickSim')) + '</a>' +
+          '<a class="an-btn an-btn-sm" href="#/advisor">' + ui.icon('bulb') + esc(t('nav.advisor')) + '</a>' +
+          '<button type="button" class="an-btn an-btn-sm an-btn-primary" data-action="editFarm">' + esc(t('farms.edit')) + '</button>'
+      }) +
+      '<div class="an-grid an-grid-2 mb-3">' + ui.card({ title: t('farms.title'), html: summary }) + ui.card({ title: t('farms.soilTest'), html: soil }) + '</div>' +
+      ui.card({ title: t('farms.crops'), html: table,
+        actionsHtml: '<button type="button" class="an-btn an-btn-sm an-btn-primary" data-action="addCrop">' + ui.icon('plus') + esc(t('farms.addCrop')) + '</button>' });
   }
 
   function load() {
@@ -118,8 +125,8 @@
         return;
       }
       farm = env.data;
-      AN.store.setActiveFarmId(farm.id); // calendar / irrigation / advisor links follow the farm being viewed
-      AN.shell.renderTopbar();
+      AN.store.setActiveFarmId(farm.id);
+      AN.shell.render();
       paint();
     });
   }
@@ -131,6 +138,15 @@
         retry: function () { load(); },
         editFarm: function () { fv.farmModal(farm, function () { load(); }); },
         addCrop: function () { cropModal(null); },
+        waterToday: function (b) {
+          var id = b.getAttribute('data-id');
+          b.disabled = true;
+          fv.call('farms.updateCrop', [farmId, id, { lastIrrigationDate: U.isoDate() }]).then(function (env) {
+            if (!env.ok) { b.disabled = false; ui.toast(ui.errorMessage(env.error), 'error'); return; }
+            ui.toast(t('v4.health.waterLogged'), 'success');
+            load();
+          });
+        },
         editCrop: function (b) {
           var c = (farm.crops || []).filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
           if (c) cropModal(c);
