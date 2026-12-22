@@ -6,7 +6,7 @@
   var AN = g.AgroNex, U = AN.util, esc = U.escapeHtml, ui = AN.ui;
   function t(k, p) { return AN.i18n.t(k, p); }
 
-  var STAGE_COLORS = { ini: '#3b82f6', dev: '#10b981', mid: '#f59e0b', late: '#8b5cf6' };
+  var STAGE_COLORS = { ini: 'var(--stage-ini)', dev: 'var(--stage-dev)', mid: 'var(--stage-mid)', late: 'var(--stage-late)' };
   var TONE = { due: 'warn', upcoming: 'info', done: 'ok', overdue: 'bad' };
   var TONE_VAR = { due: 'var(--accent)', upcoming: 'var(--water)', done: 'var(--ok)', overdue: 'var(--bad)' };
   var S = { unbind: null, token: 0, farm: null, plantingId: '', cal: null, meta: null, mode: 'list', statusFilter: '', month: null, el: null, busy: {} };
@@ -35,7 +35,7 @@
     var td = today();
     var bar = '<div style="display:flex;gap:3px;border-radius:var(--r-sm);overflow:hidden" role="list">' + st.map(function (s, i) {
       var active = td >= s.start && td <= s.end;
-      return '<div role="listitem" style="flex:' + spans[i] + ' 1 0;min-width:3rem;background:' + (STAGE_COLORS[s.key] || '#888') + ';color:#fff;padding:.35rem .45rem;font-size:.73rem;opacity:' + (active ? '1' : '0.68') + ';' + (active ? 'box-shadow:inset 0 0 0 2px rgba(255,255,255,0.85)' : '') + '">' +
+      return '<div role="listitem" style="flex:' + spans[i] + ' 1 0;min-width:3rem;background:' + (STAGE_COLORS[s.key] || '#888') + ';color:#fff;padding:.35rem .45rem;font-size:.73rem;' + (active ? 'box-shadow:inset 0 -4px 0 var(--soil-accent)' : '') + '">' +
         '<strong>' + esc(AN.i18n.has('calendar.stage.' + s.key) ? t('calendar.stage.' + s.key) : s.key) + '</strong>' +
         '<div>' + esc(spans[i]) + 'd · Kc ' + esc(U.formatNumber(s.kc, { maximumFractionDigits: 2 })) + '</div></div>';
     }).join('') + '</div>';
