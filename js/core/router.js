@@ -115,15 +115,17 @@
     document.title = title + AN.config.APP_NAME;
 
     var view = AN.views[def.view] || AN.views.notfound || placeholderView(def.view || loc.path);
-    activeView = view;
+    if (AN.ui) el.innerHTML = AN.ui.loading();
 
-    var done;
-    try {
-      var res = view.render(el, params, loc.query);
-      done = res && typeof res.then === 'function' ? res : Promise.resolve();
-    } catch (e) { done = Promise.reject(e); }
-
-    return done.catch(function (e) {
+    // server sessions: signed-in pages need the farm list before they render (see api.js farms)
+    var ready = def.auth ? AN.api.farms.ensure() : Promise.resolve(null);
+    return ready.then(function (env) {
+      if (my !== token) return;
+      if (env && !env.ok) return farmsFailed(el, env.error);
+      el.innerHTML = '';
+      activeView = view;
+      return view.render(el, params, loc.query);
+    }).catch(function (e) {
       console.error('[router] view render failed', e);
       if (my === token) el.innerHTML = AN.ui ? AN.ui.errorBox(AN.t('common.errorGeneric')) : '<p>Error</p>';
     }).then(function () {
@@ -134,5 +136,11 @@
       g.scrollTo(0, 0);
       AN.events.emit('route', current);
     });
+  }
+
+  function farmsFailed(el, error) {
+    if (error.code === 'AUTH') return; // the auth:expired event already sends the user to the login page
+    el.innerHTML = AN.ui.errorBox(error, { retryAction: 'routeRetry' });
+    el.querySelector('[data-action="routeRetry"]').addEventListener('click', function () { R.reload(); });
   }
 })(typeof window !== 'undefined' ? window : globalThis);

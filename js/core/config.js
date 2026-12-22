@@ -19,7 +19,9 @@
 
     // API adapter settings (consumed by js/api/api.js).
     API: {
-      baseUrl: (typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname))
+      // Opened from the AgroNex server (this computer or the local network): same address. Otherwise try this computer.
+      baseUrl: (typeof location !== 'undefined' && /^https?:$/.test(location.protocol) &&
+        /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname))
         ? location.origin
         : 'http://localhost:8000',
       healthPath: '/api/health',
@@ -34,7 +36,7 @@
       //  local  = pure client engine
       modes: {
         auth: 'auto', farms: 'auto', disease: 'auto', crop: 'auto', irrigation: 'auto',
-        weather: 'live', calendar: 'local', assistant: 'auto', decision: 'auto',
+        weather: 'live', calendar: 'auto', assistant: 'auto', decision: 'auto',
         admin: 'auto', notifications: 'auto', knowledge: 'local', health: 'local'
       },
       mockLatencyMs: [120, 280]

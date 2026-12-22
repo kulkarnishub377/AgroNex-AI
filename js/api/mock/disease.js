@@ -124,7 +124,7 @@
           createdAt: new Date().toISOString(), cropHint: req.cropHint || null, imageThumb: th
         }, res);
         saveEntry(entry, opts);
-        return H.ok(entry, { source: 'mock', isSample: true, latencyMs: Date.now() - started });
+        return H.ok(entry, { source: 'mock', isSample: true, notSaved: !!(opts && opts.noSave), latencyMs: Date.now() - started });
       });
     }).catch(function (e) {
       var known = e && /^(VALIDATION|AUTH|NOT_FOUND|NETWORK|SERVER)$/.test(e.code || '');
@@ -134,7 +134,7 @@
   };
 
   /** Instant offline sample simulation without needing a user file. */
-  M.samplePredict = function (classLabel, farmId) {
+  M.samplePredict = function (classLabel, farmId, opts) {
     var started = Date.now();
     return U.sleep(H.latency() + 260).then(function () {
       var d = AN.data.diseases && AN.data.diseases[classLabel];
@@ -145,8 +145,8 @@
         id: U.uid('dh'), userId: user ? user.id : null, farmId: farmId || null,
         createdAt: new Date().toISOString(), cropHint: d.cropKey, imageThumb: makeSampleThumb(classLabel)
       }, res);
-      saveEntry(entry, {});
-      return H.ok(entry, { source: 'mock', isSample: true, latencyMs: Date.now() - started });
+      saveEntry(entry, opts);
+      return H.ok(entry, { source: 'mock', isSample: true, notSaved: !!(opts && opts.noSave), latencyMs: Date.now() - started });
     }).catch(function (e) {
       return H.fail(e.code || 'SERVER', e && e.message, e && e.field, { source: 'mock', isSample: true });
     });

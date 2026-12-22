@@ -30,7 +30,7 @@
       if (!planting) throw H.err('NOT_FOUND', 'Crop planting not found', 'cropPlantingId');
       var cropDef = (AN.data.cropsCatalog || {})[planting.cropKey] || null;
       return AN.api.mock.weather.fetch(farm.lat, farm.lon).then(function (weather) {
-        var irrigation = null, calendar = null;
+        var irrigation = null;
         try {
           irrigation = AN.engine.irrigation.recommend({
             cropKey: planting.cropKey, sowingDate: planting.sowingDate, soilType: farm.soilType, areaAcres: planting.areaAcres,
@@ -38,12 +38,9 @@
             lastIrrigationDate: planting.lastIrrigationDate, weather: weather
           });
         } catch (e) { irrigation = null; }
-        try {
-          calendar = AN.api.mock.calendar.build({ cropKey: planting.cropKey, sowingDate: planting.sowingDate, cropPlantingId: planting.id, farmId: farm.id });
-        } catch (e) { calendar = null; }
-        var histP = AN.api.disease ? AN.api.disease.history({ farmId: farm.id, limit: 1 }) : Promise.resolve({ ok: false });
-        return histP.then(function (h) {
-          var latest = h && h.ok && h.data && h.data[0] || null;
+        return Promise.all([AN.api.disease.history({ farmId: farm.id, limit: 1 }),
+          AN.api.calendar.get({ farmId: farm.id, cropPlantingId: planting.id })]).then(function (r) {
+          var latest = r[0].ok && r[0].data[0] || null, calendar = r[1].ok ? r[1].data : null;
           var ctx = { farm: farm, planting: planting, cropDef: cropDef, weather: weather, irrigation: irrigation,
             latestDisease: latest, calendar: calendar, soilTest: farm.soilTest || null };
           var report = AN.engine.decision.evaluate(ctx);

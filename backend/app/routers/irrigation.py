@@ -49,6 +49,8 @@ def recommend(body: IrrigationRequest, user: User = Depends(current_user), db: S
     if body.farmId:
         farm = own_farm(db, user, body.farmId)
         saved = {**advice.irrigation_request(farm, own_planting(farm, body.cropPlantingId)), "lat": farm.lat, "lon": farm.lon}
+        if body.cropKey:  # values typed by hand: an empty optional field was left empty on purpose
+            saved = {k: saved[k] for k in ("sowingDate", "soilType", "areaAcres", "method", "lat", "lon")}
         req.update({k: v for k, v in saved.items() if req[k] is None})
     for k in ("cropKey", "sowingDate", "soilType", "lat", "lon"):
         if req[k] is None:

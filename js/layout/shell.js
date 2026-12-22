@@ -58,9 +58,10 @@
     nav: NAV,
 
     myFarms: function () {
-      var u = user(), farms = AN.store.get('db.farms', []) || [];
+      var u = user();
       if (!u) return [];
-      return u.role === 'admin' ? farms : farms.filter(function (f) { return f.ownerId === u.id; });
+      if (AN.http.dataMode() === 'remote') return AN.api.farms.cached() || []; // loaded by the router before the page renders
+      return (AN.store.get('db.farms', []) || []).filter(function (f) { return f.ownerId === u.id; });
     },
     activeFarm: function () {
       var farms = Shell.myFarms(), id = AN.store.getActiveFarmId();
@@ -348,6 +349,7 @@
     if (u) Shell.refreshUnread();
   });
   AN.events.on('langchange', function () { if (root) Shell.render(); });
+  AN.events.on('farms:changed', function () { if (root) Shell.renderRail(); });
   AN.events.on('notifications:changed', function () { Shell.refreshUnread(); });
   AN.store.subscribe('session', function () { if (root) { Shell.render(); Shell.refreshUnread(); } });
   AN.store.subscribe('db.farms', function () { if (root) Shell.renderRail(); });

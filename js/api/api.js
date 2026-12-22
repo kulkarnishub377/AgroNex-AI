@@ -1,10 +1,7 @@
 /* AgroNex AI v4 - API facade. Every function returns Promise<Envelope>, never throws.
-   Fixes all FastAPI backend contract mismatches:
-   - notifications.markRead('all') -> POST /api/notifications/read-all
-   - weather scenario override always runs cleanly offline for interactive testing
-   - irrigation fills DEFAULT_LOCATION lat/lon when sent remotely without a farm
-   - decision passes latestDisease & calendarTasks to backend and normalizes response format
-   - disease.samplePredict() exposed for instant offline leaf testing */
+   A server session talks to the FastAPI backend, a demo session to the browser mocks (js/api/mock/*).
+   compute() modules fall back to the local engine when the server is unreachable; data() modules never do,
+   so a farmer's own records are never replaced by sample records. */
 (function (g) {
   'use strict';
   var AN = g.AgroNex, H = AN.http, S = AN.store, U = AN.util;
@@ -130,16 +127,40 @@
   };
 
   // ---------------- farms ----------------
-  var FM = MK.farms;
+  // Pages read the farm list synchronously (AN.shell.myFarms). In server sessions it comes from this cache, which the
+  // router fills before a page renders (ensure) and every farm or crop change refreshes.
+  var FM = MK.farms, farmCache = null; // {token, farms}
+  function loadFarms() {
+    var tok = H.token();
+    return H.request('GET', '/api/farms').then(function (env) {
+      if (env.ok && tok === H.token()) {
+        farmCache = { token: tok, farms: env.data };
+        if (AN.events) AN.events.emit('farms:changed');
+      }
+      return env;
+    });
+  }
+  function farmWrite(method, path, json) {
+    return H.request(method, '/api/farms' + path, json === undefined ? {} : { json: json }).then(function (env) {
+      if (!env.ok) return env;
+      farmCache = null; // if the reload fails, the next page load tries again
+      return loadFarms().then(function () { return env; });
+    });
+  }
+  function cachedFarms() { return farmCache && farmCache.token === H.token() ? farmCache.farms : null; }
   API.farms = {
-    list: function () { return data('farms', function () { return H.request('GET', '/api/farms'); }, function () { return FM.list(); }); },
+    /** Farm list of a server session as last loaded, or null (demo session, or not loaded yet). */
+    cached: function () { return remote('farms') ? cachedFarms() : null; },
+    /** Loads the list if a server session does not have it yet. Resolves to null when nothing was needed, else the envelope. */
+    ensure: function () { return remote('farms') && H.token() && !cachedFarms() ? guard(loadFarms) : Promise.resolve(null); },
+    list: function () { return data('farms', loadFarms, function () { return FM.list(); }); },
     get: function (id) { return data('farms', function () { return H.request('GET', '/api/farms/' + enc(id)); }, function () { return FM.get(id); }); },
-    create: function (b) { return data('farms', function () { return H.request('POST', '/api/farms', { json: b }); }, function () { return FM.create(b); }); },
-    update: function (id, p) { return data('farms', function () { return H.request('PATCH', '/api/farms/' + enc(id), { json: p }); }, function () { return FM.update(id, p); }); },
-    remove: function (id) { return data('farms', function () { return H.request('DELETE', '/api/farms/' + enc(id)); }, function () { return FM.remove(id); }); },
-    addCrop: function (fid, b) { return data('farms', function () { return H.request('POST', '/api/farms/' + enc(fid) + '/crops', { json: b }); }, function () { return FM.addCrop(fid, b); }); },
-    updateCrop: function (fid, cid, p) { return data('farms', function () { return H.request('PATCH', '/api/farms/' + enc(fid) + '/crops/' + enc(cid), { json: p }); }, function () { return FM.updateCrop(fid, cid, p); }); },
-    removeCrop: function (fid, cid) { return data('farms', function () { return H.request('DELETE', '/api/farms/' + enc(fid) + '/crops/' + enc(cid)); }, function () { return FM.removeCrop(fid, cid); }); }
+    create: function (b) { return data('farms', function () { return farmWrite('POST', '', b); }, function () { return FM.create(b); }); },
+    update: function (id, p) { return data('farms', function () { return farmWrite('PATCH', '/' + enc(id), p); }, function () { return FM.update(id, p); }); },
+    remove: function (id) { return data('farms', function () { return farmWrite('DELETE', '/' + enc(id)); }, function () { return FM.remove(id); }); },
+    addCrop: function (fid, b) { return data('farms', function () { return farmWrite('POST', '/' + enc(fid) + '/crops', b); }, function () { return FM.addCrop(fid, b); }); },
+    updateCrop: function (fid, cid, p) { return data('farms', function () { return farmWrite('PATCH', '/' + enc(fid) + '/crops/' + enc(cid), p); }, function () { return FM.updateCrop(fid, cid, p); }); },
+    removeCrop: function (fid, cid) { return data('farms', function () { return farmWrite('DELETE', '/' + enc(fid) + '/crops/' + enc(cid)); }, function () { return FM.removeCrop(fid, cid); }); }
   };
 
   // ---------------- disease ----------------
@@ -161,7 +182,7 @@
       }, function () { return MK.disease.predict(req, { noSave: remote('disease') }); });
     },
     samplePredict: function (classLabel, farmId) {
-      return guard(function () { return MK.disease.samplePredict(classLabel, farmId); });
+      return guard(function () { return MK.disease.samplePredict(classLabel, farmId, { noSave: remote('disease') }); });
     },
     history: function (q) {
       q = q || {};
@@ -191,9 +212,11 @@
       if (sc && sc !== 'auto') {
         return guard(function () { return MK.irrigation.recommend(r); });
       }
-      var defLoc = AN.config.DEFAULT_LOCATION || { lat: 19.62, lon: 74.65 };
-      if (r.lat == null) r.lat = defLoc.lat;
-      if (r.lon == null) r.lon = defLoc.lon;
+      if (!r.farmId) { // with a farm id the location comes from the farm record
+        var defLoc = AN.config.DEFAULT_LOCATION;
+        if (r.lat == null) r.lat = defLoc.lat;
+        if (r.lon == null) r.lon = defLoc.lon;
+      }
       return compute('irrigation', function () {
         return H.request('POST', '/api/irrigation/recommend', { json: r });
       }, function () { return MK.irrigation.recommend(r); });
@@ -219,8 +242,15 @@
 
   // ---------------- calendar ----------------
   API.calendar = {
-    get: function (o) { return guard(function () { return MK.calendar.get(o); }); },
-    setTaskStatus: function (o) { return guard(function () { return MK.calendar.setTaskStatus(o); }); }
+    get: function (o) {
+      return data('calendar', function () { return H.request('GET', '/api/calendar', { query: { farmId: o.farmId, cropPlantingId: o.cropPlantingId } }); },
+        function () { return MK.calendar.get(o); });
+    },
+    setTaskStatus: function (o) {
+      return data('calendar', function () {
+        return H.request('POST', '/api/calendar/status', { json: { farmId: o.farmId, cropPlantingId: o.cropPlantingId, taskId: o.taskId, status: o.status } });
+      }, function () { return MK.calendar.setTaskStatus(o); });
+    }
   };
 
   // ---------------- assistant ----------------
@@ -231,57 +261,14 @@
     }
   };
 
-  // ---------------- decision (normalizes remote backend shape) ----------------
-  function normalizeDecision(env) {
-    if (!env || !env.ok || !env.data) return env;
-    var r = env.data;
-    if (Array.isArray(r.recommendations)) {
-      r.recommendations = r.recommendations.map(function (rec) {
-        var o = Object.assign({}, rec);
-        if (Array.isArray(o.reasoning)) {
-          o.reasoning = o.reasoning.map(function (x) { return typeof x === 'string' ? { text: x } : x; });
-        }
-        if (Array.isArray(o.actions)) {
-          o.actions = o.actions.map(function (x) { return typeof x === 'string' ? { text: x } : x; });
-        }
-        if (Array.isArray(o.caveats)) {
-          o.caveats = o.caveats.map(function (x) { return typeof x === 'string' ? { text: x } : x; });
-        }
-        if (Array.isArray(o.alternativesConsidered)) {
-          o.alternativesConsidered = o.alternativesConsidered.map(function (a) {
-            if (a && typeof a.whyNotChosen === 'string') {
-              return Object.assign({}, a, { whyNotChosen: { text: a.whyNotChosen } });
-            }
-            return a;
-          });
-        }
-        return o;
-      });
-    }
-    if (typeof r.completeness !== 'number') {
-      var miss = Array.isArray(r.missingInfo) ? r.missingInfo.length : 0;
-      r.completeness = Math.max(0.2, (5 - Math.min(4, miss)) / 5);
-    }
-    return env;
-  }
-
+  // ---------------- decision ----------------
   API.decision = {
     evaluate: function (req) {
       req = req || {};
       var sc = MK.weather && MK.weather.getScenario ? MK.weather.getScenario() : 'auto';
-      if (sc && sc !== 'auto') {
-        return guard(function () { return MK.decision.evaluate(req); });
-      }
-      return compute('decision', function () {
-        var histP = API.disease.history({ farmId: req.farmId, limit: 1 });
-        var calP = API.calendar.get({ farmId: req.farmId, cropPlantingId: req.cropPlantingId });
-        return Promise.all([histP, calP]).then(function (arr) {
-          var body = Object.assign({}, req);
-          if (arr[0] && arr[0].ok && arr[0].data && arr[0].data[0]) body.latestDisease = arr[0].data[0];
-          if (arr[1] && arr[1].ok && arr[1].data && arr[1].data.tasks) body.calendarTasks = arr[1].data.tasks;
-          return H.request('POST', '/api/decision/evaluate', { json: body }).then(normalizeDecision);
-        });
-      }, function () { return MK.decision.evaluate(req); });
+      if (sc && sc !== 'auto') return guard(function () { return MK.decision.evaluate(req); });
+      return compute('decision', function () { return H.request('POST', '/api/decision/evaluate', { json: req }); },
+        function () { return MK.decision.evaluate(req); });
     }
   };
 
