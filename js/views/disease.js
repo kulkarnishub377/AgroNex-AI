@@ -1,15 +1,21 @@
-/* AgroNex AI - Leaf disease detection view.
-   Data: AgroNex.api.disease.predict({image:File, cropHint, farmId}) / history({farmId}) -> Envelope<DiseasePrediction | DiseasePrediction[]>.
-   Wording rule: "possible condition / possible match" only - never "diagnosed" or "guaranteed". */
+/* AgroNex AI v4 - Leaf Disease Detection view.
+   Includes instant offline sample-leaf simulation chips + real 5 MB JPG/PNG/WebP upload & drag-drop. */
 (function (g) {
   'use strict';
   var AN = g.AgroNex, U = AN.util, esc = U.escapeHtml, ui = AN.ui;
   function t(k, p) { return AN.i18n.t(k, p); }
   function pct(p) { var n = Number(p) || 0; if (n > 1) n = n / 100; return Math.max(0, Math.min(99, Math.round(n * 100))); }
 
-  var MAX_BYTES = 5 * 1024 * 1024;
+  var MAX_BYTES = (AN.config && AN.config.MAX_IMAGE_BYTES) || (5 * 1024 * 1024);
   var OK_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
   var TABS = ['confirmSteps', 'organic', 'chemical', 'prevention'];
+  var SAMPLES = [
+    'Tomato___Late_blight',
+    'Tomato___Early_blight',
+    'Potato___Late_blight',
+    'Corn_(maize)___Common_rust_',
+    'Soybean___healthy'
+  ];
   var S = { unbind: null, token: 0, file: null, previewUrl: null, farm: null, history: [], current: null, tab: 'confirmSteps', offDnd: null };
 
   function cropName(key) {
@@ -18,11 +24,11 @@
   }
   function className(item) {
     if (!item) return '';
-    var d = AN.data && AN.data.diseases && AN.data.diseases[item.classLabel];
+    var label = typeof item === 'string' ? item : item.classLabel;
+    var d = AN.data && AN.data.diseases && AN.data.diseases[label];
     if (d && d.name) return AN.tName(d.name);
-    return String(item.classLabel || '').replace(/___/g, ' - ').replace(/_/g, ' ');
+    return String(label || '').replace(/___/g, ' - ').replace(/_/g, ' ');
   }
-  /** advice/explanation items: string | {en,hi,mr} | {key,params} | {text}. Returns plain text. */
   function itemText(x) {
     if (x === null || x === undefined) return '';
     if (typeof x !== 'object') return String(x);
@@ -32,13 +38,14 @@
   }
   function safeThumb(s) { return typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s) ? s : null; }
   function thumbImg(s, alt, size) {
-    var u = safeThumb(s), px = size || 64;
-    return u ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" width="' + px + '" height="' + px + '" style="object-fit:cover;border-radius:.5rem;width:' + px + 'px;height:' + px + 'px">' :
-      '<div class="an-muted" style="width:' + px + 'px;height:' + px + 'px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--border);border-radius:.5rem" aria-hidden="true">' + ui.icon('leaf') + '</div>';
+    var u = safeThumb(s), px = size || 52;
+    return u
+      ? '<img src="' + esc(u) + '" alt="' + esc(alt) + '" width="' + px + '" height="' + px + '" style="object-fit:cover;border-radius:var(--r-sm);width:' + px + 'px;height:' + px + 'px;flex:none">'
+      : '<div class="an-muted" style="width:' + px + 'px;height:' + px + 'px;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface-2);border-radius:var(--r-sm);flex:none" aria-hidden="true">' + ui.icon('leaf') + '</div>';
   }
   function levelToConf(u) { return u === 'low' ? 'high' : u === 'high' ? 'low' : 'medium'; }
 
-  function cropOptions(selected) {
+  function cropOptions() {
     var cat = (AN.data && AN.data.cropsCatalog) || {}, dz = (AN.data && AN.data.diseases) || {};
     var withModel = {}; Object.keys(dz).forEach(function (k) { if (dz[k].cropKey) withModel[dz[k].cropKey] = 1; });
     var keys = Object.keys(cat).filter(function (k) { return withModel[k]; });
@@ -47,23 +54,35 @@
     return [{ value: '', label: t('disease.anyCrop') }].concat(opts);
   }
 
+  function sampleButtonsHtml() {
+    return '<div class="mt-3 an-card an-card-tight an-card-flat">' +
+      '<div class="text-xs font-bold mb-1">' + ui.icon('spark') + ' ' + esc(t('v4.dz.simSamples')) + '</div>' +
+      '<p class="an-muted text-xs mb-2">' + esc(t('v4.dz.simHint')) + '</p>' +
+      '<div class="an-preset-row">' + SAMPLES.filter(function (k) { return AN.data.diseases && AN.data.diseases[k]; }).map(function (k) {
+        var d = AN.data.diseases[k];
+        return '<button type="button" class="an-btn an-btn-sm" data-action="sampleLeaf" data-label="' + esc(k) + '">' + esc(cropName(d.cropKey)) + ': ' + esc(className(k)) + '</button>';
+      }).join('') + '</div></div>';
+  }
+
   function pageHtml(selectedCrop) {
-    return '<h1 class="text-2xl font-bold">' + esc(t('disease.title')) + '</h1><p class="an-muted mb-3">' + esc(t('disease.subtitle')) + '</p>' +
+    return ui.pageHead({ title: t('disease.title'), subtitle: t('disease.subtitle') }) +
       '<div class="an-grid an-grid-2">' +
       ui.card({
         title: t('disease.upload'),
-        html: '<div class="an-dropzone" id="dz-zone"><div aria-hidden="true">' + ui.icon('upload', 'mx-auto') + '</div><p>' + esc(t('disease.dropHint')) + '</p>' +
+        html: '<div class="an-dropzone" id="dz-zone">' + ui.icon('upload') +
+          '<p class="text-xs">' + esc(t('disease.dropHint')) + '</p>' +
           '<div class="flex flex-wrap justify-center gap-2">' +
-          '<button type="button" class="an-btn" data-action="pick">' + ui.icon('upload') + esc(t('disease.upload')) + '</button>' +
-          '<button type="button" class="an-btn" data-action="camera">' + ui.icon('scan') + esc(t('dz.camera')) + '</button></div>' +
-          '<input type="file" id="dz-file" class="sr-only" accept="image/*" data-action="file" aria-label="' + esc(t('disease.upload')) + '" tabindex="-1">' +
+          '<button type="button" class="an-btn an-btn-sm" data-action="pick">' + ui.icon('upload') + esc(t('disease.upload')) + '</button>' +
+          '<button type="button" class="an-btn an-btn-sm" data-action="camera">' + ui.icon('camera') + esc(t('dz.camera')) + '</button></div>' +
+          '<input type="file" id="dz-file" class="sr-only" accept="image/jpeg,image/png,image/webp" data-action="file" aria-label="' + esc(t('disease.upload')) + '" tabindex="-1">' +
           '<input type="file" id="dz-cam" class="sr-only" accept="image/*" capture="environment" data-action="file" aria-label="' + esc(t('dz.camera')) + '" tabindex="-1"></div>' +
-          '<div id="dz-error" role="alert"></div><div id="dz-preview" class="mt-3"></div>' +
-          '<div class="mt-3">' + ui.formField({ id: 'dz_crop', name: 'cropHint', label: t('disease.cropHint'), type: 'select', value: selectedCrop || '', options: cropOptions() }) + '</div>' +
-          '<button type="button" class="an-btn an-btn-primary" id="dz-analyze" data-action="analyze">' + ui.icon('scan') + esc(t('disease.analyze')) + '</button>'
+          '<div id="dz-error" role="alert"></div><div id="dz-preview" class="mt-2"></div>' +
+          '<div class="mt-2">' + ui.formField({ id: 'dz_crop', name: 'cropHint', label: t('disease.cropHint'), type: 'select', value: selectedCrop || '', options: cropOptions() }) + '</div>' +
+          '<button type="button" class="an-btn an-btn-primary w-full" id="dz-analyze" data-action="analyze">' + ui.icon('scan') + esc(t('disease.analyze')) + '</button>' +
+          sampleButtonsHtml()
       }) +
       '<div id="dz-result" aria-live="polite">' + ui.card({ html: ui.emptyState({ icon: 'leaf', title: t('disease.result'), text: t('dz.resultEmpty') }) }) + '</div></div>' +
-      '<div class="mt-4" id="dz-history"></div>';
+      '<div class="mt-3" id="dz-history"></div>';
   }
 
   function advicePanels(advice) {
@@ -73,25 +92,25 @@
     }).join('') + '</div>';
     var panels = TABS.map(function (k) {
       var items = (advice[k] || []).map(itemText).filter(Boolean);
-      return '<div data-panel="' + k + '"' + (S.tab === k ? '' : ' hidden') + ' class="mt-3">' +
-        (items.length ? '<ul class="an-list">' + items.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '<p class="an-muted">' + esc(t('common.none')) + '</p>') +
-        (k === 'chemical' ? '<p class="an-muted text-sm">' + esc(t('dz.chemicalNote')) + '</p>' : '') + '</div>';
+      return '<div data-panel="' + k + '"' + (S.tab === k ? '' : ' hidden') + ' class="mt-2">' +
+        (items.length ? '<ul class="an-list">' + items.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '<p class="an-muted text-sm">' + esc(t('common.none')) + '</p>') +
+        (k === 'chemical' ? '<p class="an-muted text-xs mt-1">' + esc(t('dz.chemicalNote')) + '</p>' : '') + '</div>';
     }).join('');
     return '<div class="an-section-title">' + esc(t('dz.adviceTitle')) + '</div>' + head + panels;
   }
 
   function compareHtml(cur, prev) {
-    if (!cur || !prev) return '<p class="an-muted">' + esc(t('dz.noPrevious')) + '</p>';
+    if (!cur || !prev) return '<p class="an-muted text-xs">' + esc(t('dz.noPrevious')) + '</p>';
     var a = cur.topK && cur.topK[0], b = prev.topK && prev.topK[0];
-    if (!a || !b) return '<p class="an-muted">' + esc(t('dz.noPrevious')) + '</p>';
+    if (!a || !b) return '<p class="an-muted text-xs">' + esc(t('dz.noPrevious')) + '</p>';
     var same = a.classLabel === b.classLabel, delta = pct(a.probability) - pct(b.probability);
     var side = function (p, it, label) {
-      return '<div class="an-card" style="padding:.8rem"><div class="an-stat-label">' + esc(label) + ' · ' + esc(U.formatDate(p.createdAt)) + '</div>' +
-        '<div class="flex gap-2 items-center mt-1">' + thumbImg(p.imageThumb, label, 72) + '<div><strong>' + esc(className(it)) + '</strong><div class="an-muted text-sm">' + esc(t('disease.probability')) + ': ' + pct(it.probability) + '%</div></div></div></div>';
+      return '<div class="an-card an-card-tight an-card-flat"><div class="text-xs font-bold an-muted">' + esc(label) + ' · ' + esc(U.formatDate(p.createdAt)) + '</div>' +
+        '<div class="flex gap-2 items-center mt-1">' + thumbImg(p.imageThumb, label, 48) + '<div><strong class="text-sm">' + esc(className(it)) + '</strong><div class="an-muted text-xs">' + esc(t('disease.probability')) + ': ' + pct(it.probability) + '%</div></div></div></div>';
     };
     return '<div class="an-grid an-grid-2">' + side(prev, b, t('dz.previous')) + side(cur, a, t('dz.latest')) + '</div>' +
-      '<p class="mt-2">' + esc(same ? t('dz.sameCondition', { delta: (delta > 0 ? '+' : '') + delta }) : t('dz.changedCondition', { from: className(b), to: className(a) })) + '</p>' +
-      '<p class="an-muted text-sm">' + esc(t('dz.compareNote')) + '</p>';
+      '<p class="text-xs font-semibold mt-2">' + esc(same ? t('dz.sameCondition', { delta: (delta > 0 ? '+' : '') + delta }) : t('dz.changedCondition', { from: className(b), to: className(a) })) + '</p>' +
+      '<p class="an-muted text-xs">' + esc(t('dz.compareNote')) + '</p>';
   }
 
   function previousOf(p) {
@@ -108,23 +127,23 @@
     var title = !t1 ? t('common.notAvailable') : inconclusive ? t('dz.inconclusive') :
       (t1.isHealthy ? t('dz.possibleHealthy') : t('dz.possibleCondition', { name: className(t1) }));
     var list = top.slice(0, 3).map(function (it, i) {
-      return '<li style="list-style:none;margin:.5rem 0"><div class="flex justify-between gap-2"><span>' + (i + 1) + '. ' + esc(className(it)) +
+      return '<li style="list-style:none;margin:.38rem 0"><div class="flex justify-between gap-2 text-sm"><span><strong>' + (i + 1) + '.</strong> ' + esc(className(it)) +
         (it.isHealthy ? ' ' + ui.badge(t('disease.healthy'), 'ok') : '') + '</span></div>' +
-        (i === 0 ? ui.confidenceMeter(it.probability, levelToConf(unc)) :
-          '<div class="an-meter"><div class="an-meter-top"><span>' + esc(t('disease.probability')) + '</span><strong>' + pct(it.probability) + '%</strong></div><div class="an-meter-track"><div class="an-meter-fill medium" style="width:' + pct(it.probability) + '%"></div></div></div>') + '</li>';
+        (i === 0 ? ui.confidenceMeter(it.probability, levelToConf(unc))
+          : '<div class="an-meter"><div class="an-meter-top"><span>' + esc(t('disease.probability')) + '</span><strong class="an-mono">' + pct(it.probability) + '%</strong></div><div class="an-meter-track"><div class="an-meter-fill medium" style="width:' + pct(it.probability) + '%"></div></div></div>') + '</li>';
     }).join('');
     var expl = (p.explanation || []).map(itemText).filter(Boolean);
-    return (sample ? ui.sampleBanner({ isSample: true, source: meta.source }) : ui.sampleBanner(meta)) +
+    return ui.sampleBanner(sample ? { isSample: true, source: meta.source || 'mock' } : meta) +
       ui.card({
-        title: title, subtitle: (p.cropHint ? t('disease.cropHint') + ': ' + cropName(p.cropHint) : '') ,
+        title: title, subtitle: p.cropHint ? t('disease.cropHint') + ': ' + cropName(p.cropHint) : '',
         actionsHtml: ui.badge(t('disease.uncertainty.' + unc), unc === 'low' ? 'ok' : unc === 'medium' ? 'warn' : 'bad'),
-        html: '<div class="an-section-title">' + esc(t('disease.topPredictions')) + '</div><ul style="padding:0;margin:0">' + list + '</ul>' +
-          '<div class="an-section-title">' + esc(t('disease.uncertainty')) + '</div><p>' + esc(t('disease.uncertainty.' + unc)) +
+        html: '<div class="an-section-title" style="margin-top:0">' + esc(t('disease.topPredictions')) + '</div><ul class="an-list-plain">' + list + '</ul>' +
+          '<div class="an-section-title">' + esc(t('disease.uncertainty')) + '</div><p class="text-xs">' + esc(t('disease.uncertainty.' + unc)) +
           (p.uncertainty && p.uncertainty.margin != null ? ' · ' + esc(t('dz.margin', { pts: pct(p.uncertainty.margin) })) : '') + '</p>' +
-          (inconclusive ? '<div class="an-banner an-banner-error" role="note">' + ui.icon('alert') + '<div>' + esc(t('disclaimer.lowConfidence')) + '</div></div>' : '') +
+          (inconclusive ? '<div class="an-banner an-banner-error mt-2" role="note">' + ui.icon('alert') + '<div>' + esc(t('disclaimer.lowConfidence')) + '</div></div>' : '') +
           ui.reasoningList(expl, t('disease.explanation')) + advicePanels(p.advice) +
-          '<div class="mt-3"><button type="button" class="an-btn an-btn-sm" data-action="compare-current">' + esc(t('dz.compare')) + '</button></div><div id="dz-compare-current" class="mt-2"></div>',
-        footerHtml: '<p class="an-muted text-xs">' + esc(t('common.confidenceCapped')) + '</p>'
+          '<div class="mt-2"><button type="button" class="an-btn an-btn-sm" data-action="compare-current">' + esc(t('dz.compare')) + '</button></div><div id="dz-compare-current" class="mt-2"></div>',
+        footerHtml: '<p class="an-muted text-xs">' + esc(t('disease.notDiagnosis')) + ' · ' + esc(t('common.confidenceCapped')) + '</p>'
       });
   }
 
@@ -132,13 +151,15 @@
     if (!list.length) return ui.card({ title: t('disease.history'), html: ui.emptyState({ icon: 'scan', title: t('disease.noHistory') }) });
     var rows = list.slice(0, 20).map(function (h) {
       var it = h.topK && h.topK[0];
-      return '<li class="flex gap-3 items-center" style="list-style:none;padding:.6rem 0;border-top:1px solid var(--border)">' + thumbImg(h.imageThumb, it ? className(it) : '', 56) +
-        '<div style="flex:1;min-width:0"><div><strong>' + esc(it ? className(it) : '-') + '</strong> ' + (it ? '<span class="an-muted text-sm">' + pct(it.probability) + '%</span>' : '') + '</div>' +
-        '<div class="an-muted text-sm">' + esc(U.formatDateTime(h.createdAt)) + (h.cropHint ? ' · ' + esc(cropName(h.cropHint)) : '') + '</div></div>' +
-        '<button type="button" class="an-btn an-btn-sm" data-action="compare" data-id="' + esc(h.id) + '">' + esc(t('dz.compare')) + '</button></li>' +
-        '<li style="list-style:none" id="dz-cmp-' + esc(h.id) + '"></li>';
+      return '<li style="list-style:none;padding:.45rem 0;border-top:1px solid var(--border)">' +
+        '<div class="flex gap-2 items-center">' + thumbImg(h.imageThumb, it ? className(it) : '', 44) +
+        '<div class="flex-1" style="min-width:0"><div class="text-sm"><strong>' + esc(it ? className(it) : '-') + '</strong> ' +
+        (it ? ui.badge(pct(it.probability) + '%', it.isHealthy ? 'ok' : 'warn') : '') + '</div>' +
+        '<div class="an-muted text-xs">' + esc(U.formatDateTime(h.createdAt)) + (h.cropHint ? ' · ' + esc(cropName(h.cropHint)) : '') + '</div></div>' +
+        '<button type="button" class="an-btn an-btn-sm" data-action="compare" data-id="' + esc(h.id) + '">' + esc(t('dz.compare')) + '</button></div>' +
+        '<div id="dz-cmp-' + esc(h.id) + '" class="mt-2"></div></li>';
     }).join('');
-    return ui.card({ title: t('disease.history'), html: '<ul style="padding:0;margin:0">' + rows + '</ul>' });
+    return ui.card({ title: t('disease.history'), html: '<ul class="an-list-plain">' + rows + '</ul>' });
   }
 
   function loadHistory(el) {
@@ -151,7 +172,6 @@
       if (!env || !env.ok) { host.innerHTML = ui.errorBox(env && env.error, { retryAction: env && env.error && env.error.code === 'NETWORK' ? 'reload-history' : null }); return; }
       S.history = (env.data || []).slice().sort(function (a, b) { return String(b.createdAt) < String(a.createdAt) ? -1 : 1; });
       host.innerHTML = historyHtml(S.history);
-      AN.i18n.applyDom(host);
     });
   }
 
@@ -159,7 +179,7 @@
 
   function validateFile(f) {
     if (!f) return t('disease.imageRequired');
-    if (!f.type || f.type.indexOf('image/') !== 0 || OK_TYPES.indexOf(f.type) < 0) return t('disease.imageType');
+    if (!f.type || OK_TYPES.indexOf(f.type) < 0) return t('disease.imageType');
     if (f.size > MAX_BYTES) return t('disease.imageTooBig');
     return null;
   }
@@ -168,12 +188,28 @@
     showError(el, err);
     if (S.previewUrl && g.URL) { try { URL.revokeObjectURL(S.previewUrl); } catch (e) { /* ignore */ } S.previewUrl = null; }
     var pv = el.querySelector('#dz-preview');
-    if (err) { S.file = null; if (pv) pv.innerHTML = ''; return; }
+    if (err || !f) { S.file = null; if (pv) pv.innerHTML = ''; return; }
     S.file = f;
     if (pv && g.URL && URL.createObjectURL) {
       S.previewUrl = URL.createObjectURL(f);
-      pv.innerHTML = '<img src="' + esc(S.previewUrl) + '" alt="' + esc(t('dz.previewAlt')) + '" style="max-height:14rem;max-width:100%;border-radius:.75rem"><div class="an-muted text-sm">' + esc(f.name) + '</div>';
-    } else if (pv) pv.innerHTML = '<div class="an-muted text-sm">' + esc(f.name) + '</div>';
+      pv.innerHTML = '<div class="flex items-center gap-2 an-card an-card-tight an-card-flat">' +
+        '<img src="' + esc(S.previewUrl) + '" alt="' + esc(t('dz.previewAlt')) + '" style="width:4rem;height:4rem;object-fit:cover;border-radius:var(--r-sm)">' +
+        '<div class="flex-1 text-xs" style="min-width:0;overflow:hidden;text-overflow:ellipsis"><strong>' + esc(f.name) + '</strong><div class="an-muted">' + esc(U.formatNumber(f.size / 1024, { maximumFractionDigits: 0 })) + ' KB</div></div>' +
+        '<button type="button" class="an-btn an-btn-sm" data-action="clearFile">' + esc(t('v4.dz.clearPhoto')) + '</button></div>';
+    }
+  }
+
+  function showPrediction(el, my, promise) {
+    return Promise.resolve(promise).then(function (env) {
+      if (my !== S.token) return;
+      var btn = el.querySelector('#dz-analyze'); if (btn) btn.disabled = false;
+      var out = el.querySelector('#dz-result'); if (!out) return;
+      if (!env || !env.ok) { out.innerHTML = ui.errorBox(env && env.error, { retryAction: env && env.error && env.error.code === 'NETWORK' ? 'analyze' : null }); return; }
+      S.current = env.data; S.tab = 'confirmSteps';
+      out.innerHTML = resultHtml(env);
+      ui.toast(t('disease.saved'), 'success');
+      return loadHistory(el);
+    });
   }
 
   function analyze(el) {
@@ -186,17 +222,7 @@
     if (btn) btn.disabled = true;
     var req = { image: S.file, cropHint: hint || undefined };
     if (S.farm) req.farmId = S.farm.id;
-    return Promise.resolve(AN.api.disease.predict(req)).then(function (env) {
-      if (my !== S.token) return;
-      btn = el.querySelector('#dz-analyze'); if (btn) btn.disabled = false;
-      out = el.querySelector('#dz-result'); if (!out) return;
-      if (!env || !env.ok) { out.innerHTML = ui.errorBox(env && env.error, { retryAction: env && env.error && env.error.code === 'NETWORK' ? 'analyze' : null }); return; }
-      S.current = env.data; S.tab = 'confirmSteps';
-      out.innerHTML = resultHtml(env);
-      AN.i18n.applyDom(out);
-      ui.toast(t('disease.saved'), 'success');
-      return loadHistory(el);
-    });
+    return showPrediction(el, my, AN.api.disease.predict(req));
   }
 
   AN.views.disease = {
@@ -211,7 +237,14 @@
         pick: function () { var i = el.querySelector('#dz-file'); if (i) i.click(); },
         camera: function () { var i = el.querySelector('#dz-cam'); if (i) i.click(); },
         file: function (inp) { setFile(el, inp.files && inp.files[0]); inp.value = ''; },
+        clearFile: function () { setFile(el, null); },
         analyze: function () { analyze(el); },
+        sampleLeaf: function (b) {
+          var label = b.getAttribute('data-label'), my = ++S.token;
+          var out = el.querySelector('#dz-result');
+          if (out) out.innerHTML = ui.card({ html: ui.loading(t('disease.analyzing')) });
+          showPrediction(el, my, AN.api.disease.samplePredict(label, S.farm ? S.farm.id : undefined));
+        },
         tab: function (b) {
           S.tab = b.getAttribute('data-tab');
           Array.prototype.forEach.call(el.querySelectorAll('[data-action="tab"]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
@@ -229,16 +262,10 @@
         },
         'reload-history': function () { loadHistory(el); }
       });
-      // drag & drop (delegated; element content is static so listeners stay valid)
       var zone = function (e) { return e.target.closest && e.target.closest('#dz-zone'); };
       var over = function (e) { var z = zone(e); if (z) { e.preventDefault(); z.classList.add('drag'); } };
       var leave = function (e) { var z = zone(e); if (z) z.classList.remove('drag'); };
-      var drop = function (e) {
-        var z = zone(e); if (!z) return;
-        e.preventDefault(); z.classList.remove('drag');
-        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        setFile(el, f);
-      };
+      var drop = function (e) { var z = zone(e); if (!z) return; e.preventDefault(); z.classList.remove('drag'); setFile(el, e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); };
       el.addEventListener('dragover', over); el.addEventListener('dragleave', leave); el.addEventListener('drop', drop);
       S.offDnd = function () { el.removeEventListener('dragover', over); el.removeEventListener('dragleave', leave); el.removeEventListener('drop', drop); };
       return loadHistory(el);
@@ -249,7 +276,6 @@
       if (S.offDnd) { S.offDnd(); S.offDnd = null; }
       if (S.previewUrl && g.URL) { try { URL.revokeObjectURL(S.previewUrl); } catch (e) { /* ignore */ } S.previewUrl = null; }
     },
-    _resultHtml: resultHtml, _historyHtml: historyHtml, _compareHtml: compareHtml, _validateFile: validateFile,
-    _setHistory: function (h) { S.history = h; }
+    _resultHtml: resultHtml, _historyHtml: historyHtml, _compareHtml: compareHtml, _validateFile: validateFile
   };
 })(typeof window !== 'undefined' ? window : globalThis);
