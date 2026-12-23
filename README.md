@@ -2,7 +2,7 @@
 
 **Intelligent Agriculture. Smarter Decisions.**
 
-**Live demo:** <https://shubhamkulkarni.me/AgroNex-AI/> (demo mode, sample results) · **Slides:** [docs/presentation/AgroNex_AI_Presentation_v4.pptx](docs/presentation/AgroNex_AI_Presentation_v4.pptx)
+**Live demo:** <https://shubhamkulkarni.me/AgroNex-AI/> (demo mode, sample results) · **Slides:** [docs/presentation/AgroNex_AI_Presentation.pptx](docs/presentation/AgroNex_AI_Presentation.pptx)
 
 A software-only, AI-assisted smart-agriculture and farmer decision-support platform (English / हिन्दी / मराठी). Built as a research project on top of the earlier [JalTantra](reference/JalTantra) prototype.
 
