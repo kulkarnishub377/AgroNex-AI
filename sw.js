@@ -4,7 +4,7 @@
    Server answers (/api/), weather and market prices are never stored here: old data must not pass as current. */
 'use strict';
 var CACHE = 'agronex-v1';
-var LIBRARIES = /^https:\/\/(cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
+var LIBRARIES = /^https:\/\/(cdn\.tailwindcss\.com|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)(\/|$)/;
 
 /** index.html lists every script and stylesheet, so the list to store is read from it. */
 function siteFiles(html) {
